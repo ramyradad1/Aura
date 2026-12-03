@@ -511,8 +511,8 @@ export default function PerfumeDetails() {
                   </p>
                 </div>
                 <div className="text-center p-3 bg-white rounded-xl border border-outline-variant/10 shadow-xs">
-                  <p className="text-[11px] font-bold text-primary uppercase tracking-wider">{t('أصلي 100%')}</p>
-                  <p className="text-[10px] text-on-surface/40 mt-0.5">{t('ضمان الثبات والفوحان')}</p>
+                  <p className="text-[11px] font-bold text-primary uppercase tracking-wider">{t('مستوحى بجودة عالية')}</p>
+                  <p className="text-[10px] text-on-surface/40 mt-0.5">{t('رائحة قريبة من العطر العالمي')}</p>
                 </div>
                 <div className="text-center p-3 bg-white rounded-xl border border-outline-variant/10 shadow-xs">
                   <p className="text-[11px] font-bold text-primary uppercase tracking-wider">{t('معاينة عند الاستلام')}</p>
