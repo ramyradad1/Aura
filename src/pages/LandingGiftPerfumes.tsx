@@ -25,7 +25,7 @@ export default function LandingGiftPerfumes() {
   const landingSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'أفضل عطور هدايا في مصر 2025',
+    name: 'أفضل عطور هدايا في مصر 2026',
     description: 'اكتشف أفضل العطور المناسبة كهدايا للرجال والنساء في مصر. عطور فاخرة بتغليف أنيق.',
     url: 'https://www.aura-perfumes.online/عطور-هدايا',
   };
