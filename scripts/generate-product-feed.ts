@@ -1,8 +1,4 @@
-/**
- * Google Merchant Center Product Feed Generator
- *
- * Generates a Google-compatible product feed (XML/RSS) for Google Shopping.
- * Run: `tsx scripts/generate-product-feed.ts`
+import { mockPerfumes } from '../src/data/mockData';
 /**
  * Google Merchant Center Product Feed Generator
  *
