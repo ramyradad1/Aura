@@ -25,7 +25,7 @@ export default function LandingWomenPerfumes() {
   const landingSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'أجمل عطور نسائية فاخرة في مصر 2025',
+    name: 'أجمل عطور نسائية فاخرة في مصر 2026',
     description: 'اكتشفي أجمل العطور النسائية المستوحاة من Baccarat Rouge 540 و Chanel No. 5. عطور فاخرة بأسعار مناسبة.',
     url: 'https://www.aura-perfumes.online/عطور-نسائية-فاخرة',
   };
@@ -49,9 +49,9 @@ export default function LandingWomenPerfumes() {
   return (
     <div className="min-h-screen bg-surface" dir={dir}>
       <SEOHead
-        title="عطور نسائية فاخرة 2025 | Aura Perfumes | عرايس ومناسبات"
+        title="عطور نسائية فاخرة 2026 | Aura Perfumes | عرايس ومناسبات"
         description="تسوقي أفضل العطور النسائية الفاخرة المستوحاة من الماركات العالمية. عطور ثابتة وفواحة للعرايس والمناسبات بأفضل سعر في مصر. توصيل سريع."
-        keywords="عطور نسائية فاخرة مصر, أفضل عطور نسائي 2025, عطور عرايس مصر, عطر باكارا روج مصر, عطور نسائية مستوحاة, عطور شانيل مصر, برفانات حريمي, برفان حريمي ثابت, احسن برفان حريمي, عطور حريمي تركيب, fragrances, fragrance, scents, scent, luxury fragrances, aura fragrances, برفانات, برفيوز, برفيومز, محاكاه, ريحه, برفان تركيب, برفان, برفيوم, برفيوم محاكاه, دار محاكاه, دور محاكاه, اورا, اورا للبرفانات, اورا برفيوم, اورا برفيومز, هاله"
+        keywords="عطور نسائية فاخرة مصر, أفضل عطور نسائي 2026, عطور عرايس مصر, عطر باكارا روج مصر, عطور نسائية مستوحاة, عطور شانيل مصر, برفانات حريمي, برفان حريمي ثابت, احسن برفان حريمي, عطور حريمي تركيب, fragrances, fragrance, scents, scent, luxury fragrances, aura fragrances, برفانات, برفيوز, برفيومز, محاكاه, ريحه, برفان تركيب, برفان, برفيوم, برفيوم محاكاه, دار محاكاه, دور محاكاه, اورا, اورا للبرفانات, اورا برفيوم, اورا برفيومز, هاله"
         ogUrl="/women-perfumes-egypt"
         canonicalUrl="/عطور-نسائية-فاخرة"
         schema={[breadcrumbSchema, landingSchema, faqSchema]}
