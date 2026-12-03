@@ -1,3 +1,4 @@
+import { mockPerfumes } from '../src/data/mockData';
 /**
  * Dynamic Sitemap Generator
  * 
@@ -9,6 +10,7 @@ import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, getDocs } from 'firebase/firestore';
 import { writeFileSync } from 'fs';
 import { resolve } from 'path';
+import { generateProductSlug } from '../src/utils/slugUtils';
 
 const SITE_URL = 'https://www.aura-perfumes.online';
 
@@ -70,6 +72,7 @@ async function generateSitemap() {
   try {
     const snapshot = await getDocs(collection(db, 'perfumes'));
     products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    if (products.length === 0) products = mockPerfumes.map(m => ({ ...m })) as any[]; // storefront falls back to mock data when Firestore is empty/denied
     console.log(`   Found ${products.length} products in Firestore`);
   } catch (err) {
     console.warn('   ⚠️  Could not fetch products from Firestore, using static pages only');
@@ -107,13 +110,13 @@ async function generateSitemap() {
       
       xml += `
   <url>
-    <loc>${SITE_URL}/perfume/${product.id}</loc>
+    <loc>${SITE_URL}/perfume/${generateProductSlug(product.name || '', product.id)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="${SITE_URL}/perfume/${product.id}" />
-    <xhtml:link rel="alternate" hreflang="ar" href="${SITE_URL}/perfume/${product.id}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/perfume/${product.id}" />`;
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="${SITE_URL}/perfume/${generateProductSlug(product.name || '', product.id)}" />
+    <xhtml:link rel="alternate" hreflang="ar" href="${SITE_URL}/perfume/${generateProductSlug(product.name || '', product.id)}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/perfume/${generateProductSlug(product.name || '', product.id)}" />`;
 
       // Add image data if available
       if (product.imageUrl) {

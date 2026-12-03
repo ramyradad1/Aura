@@ -99,7 +99,7 @@ export default function PerfumeDetails() {
         if (docSnap.exists()) {
           fetchedPerfume = { id: docSnap.id, ...docSnap.data() };
         } else {
-          fetchedPerfume = mockPerfumes.find(p => p.id === id) || mockPerfumes[0];
+          fetchedPerfume = mockPerfumes.find(p => p.id === id) || null; // unknown ids must show the not-found state, not product #1
         }
 
         if (fetchedPerfume) {

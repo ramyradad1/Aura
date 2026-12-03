@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from '../context/TranslationContext';
 
@@ -36,11 +37,22 @@ export default function SEOHead({
   const defaultTitleSuffix = t('عطور مستوحاة بجودة عالمية وثبات عالي');
 
   const fullTitle = translatedTitle ? `${translatedTitle} | ${SITE_NAME}` : `${SITE_NAME} | ${defaultTitleSuffix}`;
-  const fullUrl = ogUrl ? `${BASE_URL}${ogUrl}` : BASE_URL;
+  const fullUrl = ogUrl ? `${BASE_URL}${ogUrl}` : `${BASE_URL}/`;
   const canonical = canonicalUrl ? `${BASE_URL}${canonicalUrl}` : fullUrl;
 
   const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   const isArabic = language === 'ar';
+
+  // Pre-rendered pages ship static head tags (marked data-prerender) for crawlers
+  // that do not run JavaScript. Once React Helmet has applied the live tags, drop
+  // the static copies so each page has exactly one title/description/canonical.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      document.querySelectorAll('head [data-prerender]').forEach((el) => el.remove());
+      if (!document.querySelector('head title')) document.title = fullTitle;
+    });
+    return () => cancelAnimationFrame(id);
+  }, [fullTitle, canonical]);
 
   return (
     <Helmet>
@@ -58,7 +70,6 @@ export default function SEOHead({
       {/* hreflang */}
       <link rel="alternate" hrefLang="ar-EG" href={canonical} />
       <link rel="alternate" hrefLang="ar" href={canonical} />
-      <link rel="alternate" hrefLang="en" href={canonical} />
       <link rel="alternate" hrefLang="x-default" href={canonical} />
 
       {/* Geo / Regional tags for Local SEO */}

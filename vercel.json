@@ -1,8 +1,36 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/shop/:category",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/perfume/:slug",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/cart",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/wishlist",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/app-shell.html"
     }
   ],
   "headers": [
@@ -52,6 +80,19 @@
           "value": "public, max-age=2592000"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "aura-perfumes.online"
+        }
+      ],
+      "destination": "https://www.aura-perfumes.online/$1",
+      "permanent": true
     }
   ]
 }
