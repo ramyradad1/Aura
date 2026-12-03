@@ -109,13 +109,14 @@ export default function Footer() {
                   <div className="w-9 h-9 bg-surface-container-low border border-outline-variant/20 rounded-lg flex items-center justify-center shrink-0">
                     <Phone className="h-4 w-4 text-primary/40" />
                   </div>
-                  <a href="tel:+201000000000" className="text-sm text-on-surface-variant hover:text-primary transition-colors" dir="ltr">+20 100 000 0000</a>
+                  <a href="tel:+201030769960" className="text-sm text-on-surface-variant hover:text-primary transition-colors" dir="ltr">+20 103 076 9960</a>
+                  <a href="https://wa.me/201030769960" target="_blank" rel="noopener noreferrer" className="text-sm text-on-surface-variant hover:text-primary transition-colors ms-3">{t('واتساب')}</a>
                 </li>
                 <li className="flex items-center gap-3">
                   <div className="w-9 h-9 bg-surface-container-low border border-outline-variant/20 rounded-lg flex items-center justify-center shrink-0">
                     <Mail className="h-4 w-4 text-primary/40" />
                   </div>
-                  <a href="mailto:contact@aura-perfumes.com" className="text-sm text-on-surface-variant hover:text-primary transition-colors">contact@aura-perfumes.com</a>
+                  <a href="mailto:ramyradad10@gmail.com" className="text-sm text-on-surface-variant hover:text-primary transition-colors">ramyradad10@gmail.com</a>
                 </li>
               </ul>
             </address>

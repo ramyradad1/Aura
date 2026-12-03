@@ -4,6 +4,8 @@ import { Star, Check, X, ChevronDown, ArrowLeft } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import Breadcrumbs, { generateBreadcrumbSchema } from '../components/Breadcrumbs';
 import { useTranslation } from '../context/TranslationContext';
+import { mockPerfumes } from '../data/mockData';
+import { generateProductSlug } from '../utils/slugUtils';
 
 const comparisons = [
   {
@@ -171,6 +173,33 @@ export default function PerfumeComparison() {
           </motion.div>
         </section>
       ))}
+
+      {/* All Aura perfumes vs the originals they are inspired by */}
+      <section className="pb-16 px-6 md:px-12 max-w-[1000px] mx-auto">
+        <h2 className="text-3xl font-serif text-primary mb-3 text-center">{t('كل عطور Aura ومقارنتها بالأصلي')}</h2>
+        <p className="text-on-surface-variant text-sm text-center max-w-2xl mx-auto mb-8 leading-relaxed">
+          {t('كل عطر من Aura مستوحى من عطر عالمي مشهور. اضغط على اسم العطر لتشوف النوتات والسعر والتقييمات.')}
+        </p>
+        <div className="bg-white rounded-2xl overflow-hidden border border-outline-variant/10">
+          <div className="grid grid-cols-3 bg-primary text-white text-center text-xs font-bold py-3">
+            <div>{t('عطر Aura')}</div>
+            <div>{t('مستوحى من')}</div>
+            <div>{t('السعر')}</div>
+          </div>
+          {mockPerfumes.map((p, i) => (
+            <div key={p.id} className={`grid grid-cols-3 text-center text-sm py-3 ${i % 2 === 0 ? 'bg-surface-container-low' : ''}`}>
+              <Link to={`/perfume/${generateProductSlug(p.name, p.id)}`} className="font-bold text-primary hover:underline">{p.name}</Link>
+              <div className="text-on-surface/70">{p.inspiredBy}</div>
+              <div className="text-green-600 font-bold">{p.price} {t('ج.م')}</div>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap justify-center gap-3 mt-6 text-sm">
+          <Link to="/blog/الفرق-بين-العطر-الاصلي-والمستوحى" className="text-primary underline">{t('الفرق بين العطر الأصلي والمستوحى')}</Link>
+          <Link to="/blog/مقارنة-عطور-رجالي-مستوحاة-بالاصلية" className="text-primary underline">{t('مقارنة عطور رجالي')}</Link>
+          <Link to="/blog/افضل-عطور-2026-في-مصر" className="text-primary underline">{t('أفضل عطور 2026 في مصر')}</Link>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="pb-20 px-6 md:px-12 max-w-[800px] mx-auto">
