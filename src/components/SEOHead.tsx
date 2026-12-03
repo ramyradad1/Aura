@@ -1,10 +1,4 @@
-import { Helmet } from 'react-helmet-async';
-import { useTranslation } from '../context/TranslationContext';
-
-interface SEOHeadProps {
-  title?: string;
-  description?: string;
-  keywords?: string;
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from '../context/TranslationContext';
 
