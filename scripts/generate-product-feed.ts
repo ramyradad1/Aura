@@ -3,6 +3,11 @@
  *
  * Generates a Google-compatible product feed (XML/RSS) for Google Shopping.
  * Run: `tsx scripts/generate-product-feed.ts`
+/**
+ * Google Merchant Center Product Feed Generator
+ *
+ * Generates a Google-compatible product feed (XML/RSS) for Google Shopping.
+ * Run: `tsx scripts/generate-product-feed.ts`
  */
 
 import { initializeApp } from 'firebase/app';
@@ -34,6 +39,7 @@ async function generateProductFeed() {
   try {
     const snapshot = await getDocs(collection(db, 'perfumes'));
     products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    if (products.length === 0) products = mockPerfumes.map(m => ({ ...m })) as any[]; // storefront falls back to mock data when Firestore is empty/denied
     console.log(`   Found ${products.length} products`);
   } catch (err) {
     console.warn('   ⚠️  Could not fetch products, generating empty feed');
