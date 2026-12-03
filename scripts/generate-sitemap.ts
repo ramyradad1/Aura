@@ -1,38 +1,4 @@
-/**
- * Dynamic Sitemap Generator
- * 
- * Fetches all products from Firestore and generates a comprehensive sitemap.xml
- * Runs at build time: `tsx scripts/generate-sitemap.ts`
- */
-
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, getDocs } from 'firebase/firestore';
-import { writeFileSync } from 'fs';
-import { resolve } from 'path';
-
-const SITE_URL = 'https://www.aura-perfumes.online';
-
-const firebaseConfig = {
-  projectId: 'gen-lang-client-0122523488',
-  appId: '1:855051927733:web:b529ce82f7d44f71f07efc',
-  apiKey: 'AIzaSyDh0SNxRrcd3btOxgfIDnX8Uzf5YRsurTo',
-  authDomain: 'gen-lang-client-0122523488.firebaseapp.com',
-  storageBucket: 'gen-lang-client-0122523488.firebasestorage.app',
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app, 'ai-studio-59a2416c-b76e-42b3-aa2f-20bea9c00712');
-
-// Static pages with their priorities and change frequencies
-const STATIC_PAGES = [
-  { path: '/',           priority: '1.0', changefreq: 'weekly' },
-  { path: '/shop/all',   priority: '0.9', changefreq: 'daily' },
-  { path: '/shop/men',   priority: '0.9', changefreq: 'daily' },
-  { path: '/shop/women', priority: '0.9', changefreq: 'daily' },
-  { path: '/shop/unisex',priority: '0.9', changefreq: 'daily' },
-  { path: '/ai-studio',  priority: '0.7', changefreq: 'monthly' },
-  { path: '/quiz',        priority: '0.7', changefreq: 'monthly' },
-  { path: '/compare',     priority: '0.5', changefreq: 'monthly' },
+import { mockPerfumes } from '../src/data/mockData';
 /**
  * Dynamic Sitemap Generator
  * 
