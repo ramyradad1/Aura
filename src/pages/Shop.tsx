@@ -11,6 +11,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { handleFirestoreError, OperationType } from '../utils/firebaseUtils';
 import { useTranslation } from '../context/TranslationContext';
 import { mockPerfumes } from '../data/mockData';
+import { generateProductSlug } from '../utils/slugUtils';
+import { SITE_URL } from '../utils/absoluteUrl';
 
 function SkeletonCard() {
   return (
@@ -233,7 +235,7 @@ export default function Shop() {
       '@type': 'ListItem',
       position: index + 1,
       name: p.name,
-      url: `https://auraperfumes.eg/perfume/${p.id}`,
+      url: `${SITE_URL}/perfume/${generateProductSlug(p.name, p.id)}`,
     })),
   };
 

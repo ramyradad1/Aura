@@ -47,7 +47,7 @@ export default function Wishlist() {
 
   return (
     <div className="min-h-screen bg-surface py-12 px-4" dir="rtl">
-      <SEOHead title="قائمة الأمنيات" description="العطور المفضلة لديك في Aura Perfumes — احفظ عطورك المفضلة لشرائها لاحقاً" ogUrl="/wishlist" />
+      <SEOHead title="قائمة الأمنيات" description="العطور المفضلة لديك في Aura Perfumes — احفظ عطورك المفضلة لشرائها لاحقاً" ogUrl="/wishlist" noindex={true} />
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center gap-4 mb-8">
           <div className="p-3 bg-red-500/10 rounded-2xl border border-red-500/20">

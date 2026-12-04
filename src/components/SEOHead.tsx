@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from '../context/TranslationContext';
+import { absoluteUrl, SITE_URL } from '../utils/absoluteUrl';
 
 interface SEOHeadProps {
   title?: string;
@@ -16,8 +17,8 @@ interface SEOHeadProps {
 
 const SITE_NAME = 'Aura Perfumes';
 const DEFAULT_DESCRIPTION = 'Aura Perfumes — متجر عطور مستوحاة من أشهر الماركات العالمية بجودة عالية وثبات يدوم. عطور رجالية ونسائية بأسعار مناسبة وشحن سريع لمصر.';
-const DEFAULT_IMAGE = 'https://www.aura-perfumes.online/og-image.jpg';
-const BASE_URL = 'https://www.aura-perfumes.online';
+const DEFAULT_IMAGE = absoluteUrl('/og-image.jpg');
+const BASE_URL = SITE_URL;
 
 export default function SEOHead({
   title,
@@ -39,6 +40,7 @@ export default function SEOHead({
   const fullTitle = translatedTitle ? `${translatedTitle} | ${SITE_NAME}` : `${SITE_NAME} | ${defaultTitleSuffix}`;
   const fullUrl = ogUrl ? `${BASE_URL}${ogUrl}` : `${BASE_URL}/`;
   const canonical = canonicalUrl ? `${BASE_URL}${canonicalUrl}` : fullUrl;
+  const image = absoluteUrl(ogImage, DEFAULT_IMAGE);
 
   const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   const isArabic = language === 'ar';
@@ -82,7 +84,7 @@ export default function SEOHead({
       <meta property="og:url" content={fullUrl} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={translatedDesc} />
-      <meta property="og:image" content={ogImage} />
+      <meta property="og:image" content={image} />
       <meta property="og:locale" content={isArabic ? 'ar_EG' : 'en_US'} />
       <meta property="og:site_name" content={SITE_NAME} />
 
@@ -90,7 +92,7 @@ export default function SEOHead({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={translatedDesc} />
-      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image" content={image} />
 
       {/* JSON-LD Schemas */}
       {schemas.map((s, i) => (
