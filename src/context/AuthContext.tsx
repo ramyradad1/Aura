@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
   User, onAuthStateChanged, signInWithPopup, signInWithRedirect,
-  getRedirectResult, GoogleAuthProvider, signOut,
+  getRedirectResult, GoogleAuthProvider, signOut, browserPopupRedirectResolver,
   signInWithEmailAndPassword, createUserWithEmailAndPassword,
   sendPasswordResetEmail, updateProfile
 } from 'firebase/auth';
@@ -126,13 +126,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Check for redirect result first (for mobile/fallback login)
-    getRedirectResult(auth).then((result) => {
-      if (result?.user) {
-        checkAndSetUserRole(result.user);
-      }
-    }).catch((error) => {
-      console.error('Redirect login error:', error);
-    });
+    // Deferred so the Google auth iframe does not block first load.
+    const redirectTimer = setTimeout(() => {
+      getRedirectResult(auth, browserPopupRedirectResolver).then((result) => {
+        if (result?.user) {
+          checkAndSetUserRole(result.user);
+        }
+      }).catch((error) => {
+        console.error('Redirect login error:', error);
+      });
+    }, 4000);
 
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
@@ -145,7 +148,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     });
 
-    return unsubscribe;
+    return () => { clearTimeout(redirectTimer); unsubscribe(); };
   }, []);
 
   if (authError) {
@@ -157,14 +160,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const provider = new GoogleAuthProvider();
     try {
       // Try popup first (works on desktop)
-      await signInWithPopup(auth, provider);
+      await signInWithPopup(auth, provider, browserPopupRedirectResolver);
     } catch (error: any) {
       const code = error?.code || '';
 
       // If popup blocked or unauthorized domain, try redirect
       if (code === 'auth/popup-blocked' || code === 'auth/unauthorized-domain') {
         try {
-          await signInWithRedirect(auth, provider);
+          await signInWithRedirect(auth, provider, browserPopupRedirectResolver);
           return; // redirect will handle the rest
         } catch (redirectError: any) {
           const msg = getArabicErrorMessage(redirectError?.code || '');
