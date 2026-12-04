@@ -1,11 +1,4 @@
 {
-  "images": {
-    "sizes": [640, 1200],
-    "qualities": [70],
-    "formats": ["image/webp"],
-    "minimumCacheTTL": 31536000,
-    "localPatterns": [{ "pathname": "/images/**" }]
-  },
   "rewrites": [
     {
       "source": "/perfume/:slug",
