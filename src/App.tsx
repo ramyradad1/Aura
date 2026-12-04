@@ -12,11 +12,11 @@ import { TranslationProvider } from './context/TranslationContext';
 import { StoreSettingsProvider } from './context/StoreSettingsContext';
 
 import Navbar from './components/Navbar';
-import Chatbot from './components/Chatbot';
 import WhatsAppButton from './components/WhatsAppButton';
 import { lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
+const Chatbot = lazy(() => import('./components/Chatbot'));
 const Home = lazy(() => import('./pages/Home'));
 const Shop = lazy(() => import('./pages/Shop'));
 const Cart = lazy(() => import('./pages/Cart'));
@@ -98,7 +98,7 @@ function AppContent() {
           </AnimatePresence>
         </Suspense>
       </main>
-      {!isAdminRoute && <Chatbot />}
+      {!isAdminRoute && <Suspense fallback={null}><Chatbot /></Suspense>}
       {!isAdminRoute && <WhatsAppButton />}
       {!isAdminRoute && <Footer />}
     </div>
