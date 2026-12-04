@@ -13,7 +13,7 @@ import { StoreSettingsProvider } from './context/StoreSettingsContext';
 
 import Navbar from './components/Navbar';
 import WhatsAppButton from './components/WhatsAppButton';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
 const Chatbot = lazy(() => import('./components/Chatbot'));
@@ -53,6 +53,12 @@ import Footer from './components/Footer';
 function AppContent() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
+  const [chatReady, setChatReady] = useState(false);
+  useEffect(() => {
+    const start = () => { setTimeout(() => setChatReady(true), 3000); };
+    if (document.readyState === 'complete') start();
+    else { window.addEventListener('load', start, { once: true }); return () => window.removeEventListener('load', start); }
+  }, []);
 
   return (
     <div className="min-h-screen bg-surface flex flex-col font-sans text-on-surface transition-colors duration-300">
@@ -98,7 +104,7 @@ function AppContent() {
           </AnimatePresence>
         </Suspense>
       </main>
-      {!isAdminRoute && <Suspense fallback={null}><Chatbot /></Suspense>}
+      {!isAdminRoute && chatReady && <Suspense fallback={null}><Chatbot /></Suspense>}
       {!isAdminRoute && <WhatsAppButton />}
       {!isAdminRoute && <Footer />}
     </div>
