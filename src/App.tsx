@@ -42,7 +42,7 @@ const LandingGiftPerfumes = lazy(() => import('./pages/LandingGiftPerfumes'));
 const PerfumeComparison = lazy(() => import('./pages/PerfumeComparison'));
 
 const FallbackLoader = () => (
-  <div className="min-h-[60vh] flex items-center justify-center">
+  <div className="min-h-screen flex items-center justify-center">
     <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
   </div>
 );
