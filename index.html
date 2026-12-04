@@ -42,7 +42,7 @@
   </noscript>
 
   <!-- Preload LCP hero image -->
-  <link rel="preload" as="image" href="/images/hero_bg.png" fetchpriority="high" />
+  <link rel="preload" as="image" href="/images/hero_bg.webp" imagesrcset="/images/hero_bg-640.webp 640w, /images/hero_bg.webp 1200w" imagesizes="100vw" fetchpriority="high" />
 
   <!-- AI/LLM Discovery -->
   <link rel="author" href="/llms.txt" type="text/plain" title="LLM-readable site info" />
@@ -134,12 +134,23 @@
     </script>
 
   <!-- Google Analytics 4 (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W2XTT80RG2"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-W2XTT80RG2');
+    // Load gtag.js after the page has loaded so it does not compete with first paint.
+    (function () {
+      function loadGA() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W2XTT80RG2';
+        document.head.appendChild(s);
+      }
+      function later() { setTimeout(loadGA, 1500); }
+      if (document.readyState === 'complete') later();
+      else window.addEventListener('load', later, { once: true });
+    })();
   </script>
 
   <!-- Facebook Pixel is not installed. Do not add a placeholder ID. -->

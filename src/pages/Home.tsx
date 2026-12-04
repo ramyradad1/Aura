@@ -15,6 +15,21 @@ const HeroSparkles = lazy(() => import('../components/HeroSparkles'));
 
 export default function Home() {
   const { t } = useTranslation();
+  // Decorative Lottie only on large screens, after the page has loaded and gone idle.
+  const [showSparkles, setShowSparkles] = useState(false);
+  useEffect(() => {
+    if (!window.matchMedia('(min-width: 1024px)').matches) return;
+    let timer: number;
+    const start = () => {
+      timer = window.setTimeout(() => setShowSparkles(true), 3000);
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('load', start);
+    };
+  }, []);
 
   const faqItems = [
     {
@@ -151,7 +166,12 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-l from-[#1a0a2e]/90 via-[#1a0a2e]/75 to-[#1a0a2e]/40 z-10" />
           <img
-            src="/images/hero_bg.png?v=aura_identity"
+            src="/images/hero_bg.webp"
+            srcSet="/images/hero_bg-640.webp 640w, /images/hero_bg.webp 1200w"
+            sizes="100vw"
+            width={1200}
+            height={670}
+            decoding="async"
             alt="عطور فاخرة مستوحاة من أشهر الماركات العالمية - Aura Perfumes"
             className="w-full h-full object-cover"
             loading="eager"
@@ -162,7 +182,7 @@ export default function Home() {
         {/* Lottie Overlay — deferred so it never blocks the hero paint */}
         <div className="absolute inset-0 z-10 pointer-events-none opacity-50 mix-blend-screen flex items-center justify-center">
           <Suspense fallback={null}>
-            <HeroSparkles />
+            {showSparkles && <HeroSparkles />}
           </Suspense>
         </div>
 
@@ -225,7 +245,10 @@ export default function Home() {
               <img
                 alt="عطور نسائية — مجموعة عطور نسائية فاخرة من Aura Perfumes"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                src="/images/category_women.png?v=aura_identity"
+                src="/images/category_women.webp"
+                width={720}
+                height={964}
+                decoding="async"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-500" />
@@ -250,7 +273,10 @@ export default function Home() {
                 <img
                   alt="عطور رجالية — مجموعة عطور رجالية قوية من Aura Perfumes"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  src="/images/category_men.png?v=aura_identity"
+                  src="/images/category_men.webp"
+                width={900}
+                height={502}
+                decoding="async"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -273,7 +299,10 @@ export default function Home() {
                 <img
                   alt="عطور للجنسين — مجموعة عطور يونيسكس من Aura Perfumes"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  src="/images/category_unisex.png?v=aura_identity"
+                  src="/images/category_unisex.webp"
+                width={900}
+                height={502}
+                decoding="async"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
