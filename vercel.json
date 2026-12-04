@@ -1,16 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/shop/:category",
-      "destination": "/app-shell.html"
-    },
-    {
       "source": "/perfume/:slug",
-      "destination": "/app-shell.html"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/app-shell.html"
+      "destination": "/api/perfume-alias?slug=:slug"
     },
     {
       "source": "/cart",
@@ -80,6 +72,15 @@
           "value": "public, max-age=2592000"
         }
       ]
+    },
+    {
+      "source": "/(cart|checkout|wishlist|admin|profile)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -92,7 +93,36 @@
         }
       ],
       "destination": "https://www.aura-perfumes.online/$1",
-      "permanent": true
-    }
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "aura-perfumes-vert.vercel.app"
+        }
+      ],
+      "destination": "https://www.aura-perfumes.online/$1",
+      "statusCode": 301
+    },
+    { "source": "/perfume/aura-noir", "destination": "/perfume/aura-noir--1", "statusCode": 301 },
+    { "source": "/perfume/aura-noir-1", "destination": "/perfume/aura-noir--1", "statusCode": 301 },
+    { "source": "/perfume/1", "destination": "/perfume/aura-noir--1", "statusCode": 301 },
+    { "source": "/perfume/aura-rose", "destination": "/perfume/aura-rose--2", "statusCode": 301 },
+    { "source": "/perfume/aura-rose-2", "destination": "/perfume/aura-rose--2", "statusCode": 301 },
+    { "source": "/perfume/2", "destination": "/perfume/aura-rose--2", "statusCode": 301 },
+    { "source": "/perfume/aura-oud", "destination": "/perfume/aura-oud--3", "statusCode": 301 },
+    { "source": "/perfume/aura-oud-3", "destination": "/perfume/aura-oud--3", "statusCode": 301 },
+    { "source": "/perfume/3", "destination": "/perfume/aura-oud--3", "statusCode": 301 },
+    { "source": "/perfume/aura-blanc", "destination": "/perfume/aura-blanc--4", "statusCode": 301 },
+    { "source": "/perfume/aura-blanc-4", "destination": "/perfume/aura-blanc--4", "statusCode": 301 },
+    { "source": "/perfume/4", "destination": "/perfume/aura-blanc--4", "statusCode": 301 },
+    { "source": "/perfume/aura-bleu", "destination": "/perfume/aura-bleu--5", "statusCode": 301 },
+    { "source": "/perfume/aura-bleu-5", "destination": "/perfume/aura-bleu--5", "statusCode": 301 },
+    { "source": "/perfume/5", "destination": "/perfume/aura-bleu--5", "statusCode": 301 },
+    { "source": "/perfume/aura-gold", "destination": "/perfume/aura-gold--6", "statusCode": 301 },
+    { "source": "/perfume/aura-gold-6", "destination": "/perfume/aura-gold--6", "statusCode": 301 },
+    { "source": "/perfume/6", "destination": "/perfume/aura-gold--6", "statusCode": 301 }
   ]
 }

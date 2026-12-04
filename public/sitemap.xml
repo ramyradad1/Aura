@@ -3,10 +3,9 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
-  <!-- ========== Static Pages ========== -->
   <url>
     <loc>https://www.aura-perfumes.online/</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/" />
@@ -15,7 +14,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/shop/all</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/shop/all" />
@@ -24,7 +23,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/shop/men</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/shop/men" />
@@ -33,7 +32,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/shop/women</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/shop/women" />
@@ -42,7 +41,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/shop/unisex</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/shop/unisex" />
@@ -51,7 +50,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/ai-studio</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/ai-studio" />
@@ -60,7 +59,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/quiz</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/quiz" />
@@ -69,7 +68,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/compare</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/compare" />
@@ -78,7 +77,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/about</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/about" />
@@ -87,7 +86,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/contact</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/contact" />
@@ -96,7 +95,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/privacy</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/privacy" />
@@ -105,7 +104,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/terms</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/terms" />
@@ -114,7 +113,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/refund</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/refund" />
@@ -123,7 +122,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/blog</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/blog" />
@@ -132,7 +131,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/blog/افضل-عطور-رجالي-2025</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/blog/افضل-عطور-رجالي-2025" />
@@ -141,7 +140,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/blog/دليل-اختيار-العطر-المناسب</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/blog/دليل-اختيار-العطر-المناسب" />
@@ -150,7 +149,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/blog/عطور-نسائية-فاخرة-2025</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/blog/عطور-نسائية-فاخرة-2025" />
@@ -159,7 +158,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/blog/افضل-عطور-صيف-2025</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/blog/افضل-عطور-صيف-2025" />
@@ -168,7 +167,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/blog/عطور-مناسبات-وافراح-مصر</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/blog/عطور-مناسبات-وافراح-مصر" />
@@ -176,8 +175,35 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/blog/عطور-مناسبات-وافراح-مصر" />
   </url>
   <url>
+    <loc>https://www.aura-perfumes.online/blog/مقارنة-عطور-رجالي-مستوحاة-بالاصلية</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/blog/مقارنة-عطور-رجالي-مستوحاة-بالاصلية" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.aura-perfumes.online/blog/مقارنة-عطور-رجالي-مستوحاة-بالاصلية" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/blog/مقارنة-عطور-رجالي-مستوحاة-بالاصلية" />
+  </url>
+  <url>
+    <loc>https://www.aura-perfumes.online/blog/الفرق-بين-العطر-الاصلي-والمستوحى</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/blog/الفرق-بين-العطر-الاصلي-والمستوحى" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.aura-perfumes.online/blog/الفرق-بين-العطر-الاصلي-والمستوحى" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/blog/الفرق-بين-العطر-الاصلي-والمستوحى" />
+  </url>
+  <url>
+    <loc>https://www.aura-perfumes.online/blog/افضل-عطور-2026-في-مصر</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/blog/افضل-عطور-2026-في-مصر" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.aura-perfumes.online/blog/افضل-عطور-2026-في-مصر" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/blog/افضل-عطور-2026-في-مصر" />
+  </url>
+  <url>
     <loc>https://www.aura-perfumes.online/عطور-رجالي-مصر</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/عطور-رجالي-مصر" />
@@ -186,7 +212,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/عطور-نسائية-فاخرة</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/عطور-نسائية-فاخرة" />
@@ -195,7 +221,7 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/عطور-هدايا</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/عطور-هدايا" />
@@ -204,11 +230,95 @@
   </url>
   <url>
     <loc>https://www.aura-perfumes.online/مقارنة-العطور</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/مقارنة-العطور" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.aura-perfumes.online/مقارنة-العطور" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/مقارنة-العطور" />
+  </url>
+  <url>
+    <loc>https://www.aura-perfumes.online/perfume/aura-noir--1</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/perfume/aura-noir--1" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.aura-perfumes.online/perfume/aura-noir--1" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/perfume/aura-noir--1" />
+    <image:image>
+      <image:loc>https://www.aura-perfumes.online/images/perfumes/aura_noir.png</image:loc>
+      <image:title>Aura Noir</image:title>
+      <image:caption>عطر Aura Noir من Aura Perfumes — مستوحى من Creed Aventus</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.aura-perfumes.online/perfume/aura-rose--2</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/perfume/aura-rose--2" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.aura-perfumes.online/perfume/aura-rose--2" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/perfume/aura-rose--2" />
+    <image:image>
+      <image:loc>https://www.aura-perfumes.online/images/perfumes/aura_rose.png</image:loc>
+      <image:title>Aura Rose</image:title>
+      <image:caption>عطر Aura Rose من Aura Perfumes — مستوحى من Baccarat Rouge 540</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.aura-perfumes.online/perfume/aura-oud--3</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/perfume/aura-oud--3" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.aura-perfumes.online/perfume/aura-oud--3" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/perfume/aura-oud--3" />
+    <image:image>
+      <image:loc>https://www.aura-perfumes.online/images/perfumes/aura_oud.png</image:loc>
+      <image:title>Aura Oud</image:title>
+      <image:caption>عطر Aura Oud من Aura Perfumes — مستوحى من Tom Ford Oud Wood</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.aura-perfumes.online/perfume/aura-blanc--4</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/perfume/aura-blanc--4" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.aura-perfumes.online/perfume/aura-blanc--4" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/perfume/aura-blanc--4" />
+    <image:image>
+      <image:loc>https://www.aura-perfumes.online/images/perfumes/aura_blanc.png</image:loc>
+      <image:title>Aura Blanc</image:title>
+      <image:caption>عطر Aura Blanc من Aura Perfumes — مستوحى من Chanel No. 5</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.aura-perfumes.online/perfume/aura-bleu--5</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/perfume/aura-bleu--5" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.aura-perfumes.online/perfume/aura-bleu--5" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/perfume/aura-bleu--5" />
+    <image:image>
+      <image:loc>https://www.aura-perfumes.online/images/perfumes/aura_bleu.png</image:loc>
+      <image:title>Aura Bleu</image:title>
+      <image:caption>عطر Aura Bleu من Aura Perfumes — مستوحى من Bleu de Chanel</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.aura-perfumes.online/perfume/aura-gold--6</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://www.aura-perfumes.online/perfume/aura-gold--6" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.aura-perfumes.online/perfume/aura-gold--6" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aura-perfumes.online/perfume/aura-gold--6" />
+    <image:image>
+      <image:loc>https://www.aura-perfumes.online/images/perfumes/aura_gold.png</image:loc>
+      <image:title>Aura Gold</image:title>
+      <image:caption>عطر Aura Gold من Aura Perfumes — مستوحى من Amouage Reflection</image:caption>
+    </image:image>
   </url>
 </urlset>

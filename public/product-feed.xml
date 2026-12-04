@@ -4,5 +4,107 @@
 <title>Aura Perfumes — منتجات العطور</title>
 <link>https://www.aura-perfumes.online</link>
 <description>تشكيلة فاخرة من العطور المستوحاة من أشهر الماركات العالمية</description>
+<item>
+  <g:id>AURA-1</g:id>
+  <g:title>Aura Noir</g:title>
+  <g:description>عطر رجالي فخم يجمع بين الأناقة والقوة.</g:description>
+  <g:link>https://www.aura-perfumes.online/perfume/aura-noir--1</g:link>
+  <g:image_link>https://www.aura-perfumes.online/images/perfumes/aura_noir.png</g:image_link>
+  <g:price>120.00 EGP</g:price>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Aura Perfumes</g:brand>
+  <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics &gt; Perfume &amp; Cologne</g:google_product_category>
+  <g:product_type>عطور رجالية</g:product_type>
+  <g:shipping>
+    <g:country>EG</g:country>
+    <g:price>50 EGP</g:price>
+  </g:shipping>
+</item>
+<item>
+  <g:id>AURA-2</g:id>
+  <g:title>Aura Rose</g:title>
+  <g:description>عطر نسائي رقيق بلمسات زهرية ساحرة.</g:description>
+  <g:link>https://www.aura-perfumes.online/perfume/aura-rose--2</g:link>
+  <g:image_link>https://www.aura-perfumes.online/images/perfumes/aura_rose.png</g:image_link>
+  <g:price>95.00 EGP</g:price>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Aura Perfumes</g:brand>
+  <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics &gt; Perfume &amp; Cologne</g:google_product_category>
+  <g:product_type>عطور نسائية</g:product_type>
+  <g:shipping>
+    <g:country>EG</g:country>
+    <g:price>50 EGP</g:price>
+  </g:shipping>
+</item>
+<item>
+  <g:id>AURA-3</g:id>
+  <g:title>Aura Oud</g:title>
+  <g:description>عطر شرقي أصيل يناسب الجنسين.</g:description>
+  <g:link>https://www.aura-perfumes.online/perfume/aura-oud--3</g:link>
+  <g:image_link>https://www.aura-perfumes.online/images/perfumes/aura_oud.png</g:image_link>
+  <g:price>150.00 EGP</g:price>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Aura Perfumes</g:brand>
+  <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics &gt; Perfume &amp; Cologne</g:google_product_category>
+  <g:product_type>عطور للجنسين</g:product_type>
+  <g:shipping>
+    <g:country>EG</g:country>
+    <g:price>50 EGP</g:price>
+  </g:shipping>
+</item>
+<item>
+  <g:id>AURA-4</g:id>
+  <g:title>Aura Blanc</g:title>
+  <g:description>عطر كلاسيكي ناعم.</g:description>
+  <g:link>https://www.aura-perfumes.online/perfume/aura-blanc--4</g:link>
+  <g:image_link>https://www.aura-perfumes.online/images/perfumes/aura_blanc.png</g:image_link>
+  <g:price>85.00 EGP</g:price>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Aura Perfumes</g:brand>
+  <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics &gt; Perfume &amp; Cologne</g:google_product_category>
+  <g:product_type>عطور نسائية</g:product_type>
+  <g:shipping>
+    <g:country>EG</g:country>
+    <g:price>50 EGP</g:price>
+  </g:shipping>
+</item>
+<item>
+  <g:id>AURA-5</g:id>
+  <g:title>Aura Bleu</g:title>
+  <g:description>عطر منعش وحيوي.</g:description>
+  <g:link>https://www.aura-perfumes.online/perfume/aura-bleu--5</g:link>
+  <g:image_link>https://www.aura-perfumes.online/images/perfumes/aura_bleu.png</g:image_link>
+  <g:price>110.00 EGP</g:price>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Aura Perfumes</g:brand>
+  <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics &gt; Perfume &amp; Cologne</g:google_product_category>
+  <g:product_type>عطور رجالية</g:product_type>
+  <g:shipping>
+    <g:country>EG</g:country>
+    <g:price>50 EGP</g:price>
+  </g:shipping>
+</item>
+<item>
+  <g:id>AURA-6</g:id>
+  <g:title>Aura Gold</g:title>
+  <g:description>عطر فاخر للمناسبات الخاصة.</g:description>
+  <g:link>https://www.aura-perfumes.online/perfume/aura-gold--6</g:link>
+  <g:image_link>https://www.aura-perfumes.online/images/perfumes/aura_gold.png</g:image_link>
+  <g:price>130.00 EGP</g:price>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:brand>Aura Perfumes</g:brand>
+  <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics &gt; Perfume &amp; Cologne</g:google_product_category>
+  <g:product_type>عطور للجنسين</g:product_type>
+  <g:shipping>
+    <g:country>EG</g:country>
+    <g:price>50 EGP</g:price>
+  </g:shipping>
+</item>
 </channel>
 </rss>

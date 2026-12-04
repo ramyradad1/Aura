@@ -5,6 +5,7 @@ import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 import { getSmartRecommendations, SmartRecommendationResult } from '../utils/geminiUtils';
 import { useUserPreferences } from '../context/UserPreferencesContext';
+import { mockPerfumes } from '../data/mockData';
 import { useCart } from '../context/CartContext';
 import PerfumeCard from './PerfumeCard';
 
@@ -49,21 +50,10 @@ export default function AIRecommendations({ variant, currentPerfumeId, perfumes:
         const snapshot = await getDocs(collection(db, 'perfumes'));
         const data = snapshot.docs.map(doc => ({ id: doc.id, ...(doc.data() as any) }));
         
-        if (data.length === 0) {
-          // Mock data fallback
-          setAllPerfumes([
-            { id: '1', name: 'Velvet Crimson', price: 85, category: 'women', inspiredBy: 'Baccarat Rouge 540', imageUrl: '/images/perfumes/aura_rose.png', notes: { top: 'Saffron, Jasmine', middle: 'Amberwood', base: 'Fir Resin, Cedar' } },
-            { id: '2', name: 'Imperial Oud', price: 92, category: 'men', inspiredBy: 'Tom Ford Oud Wood', imageUrl: '/images/perfumes/aura_oud.png', notes: { top: 'Rosewood, Cardamom', middle: 'Oud, Sandalwood', base: 'Tonka Bean, Amber' } },
-            { id: '3', name: 'Sovereign', price: 78, category: 'unisex', inspiredBy: 'Creed Aventus', imageUrl: '/images/perfumes/aura_noir.png', notes: { top: 'Pineapple, Bergamot', middle: 'Birch, Patchouli', base: 'Musk, Oakmoss' } },
-            { id: '4', name: "L'Eternel", price: 89, category: 'women', inspiredBy: 'Chanel No. 5', imageUrl: '/images/perfumes/aura_blanc.png', notes: { top: 'Aldehydes, Ylang-Ylang', middle: 'Rose, Jasmine', base: 'Sandalwood, Vanilla' } },
-            { id: '5', name: 'Midnight Bleu', price: 95, category: 'men', inspiredBy: 'Bleu de Chanel', imageUrl: '/images/perfumes/aura_bleu.png', notes: { top: 'Grapefruit, Lemon', middle: 'Ginger, Nutmeg', base: 'Incense, Cedar' } },
-            { id: '6', name: 'Aurelia Gold', price: 110, category: 'unisex', inspiredBy: 'Amouage Reflection', imageUrl: '/images/perfumes/aura_gold.png', notes: { top: 'Rosemary, Red Pepper', middle: 'Orris Root, Jasmine', base: 'Sandalwood, Vetiver' } },
-          ]);
-        } else {
-          setAllPerfumes(data);
-        }
+        setAllPerfumes(data.length > 0 ? data : mockPerfumes);
       } catch (error) {
         console.error('Failed to fetch perfumes for recommendations', error);
+        setAllPerfumes(mockPerfumes);
       }
     };
     fetchPerfumes();

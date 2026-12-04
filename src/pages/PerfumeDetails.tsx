@@ -15,6 +15,7 @@ import BackInStockModal from '../components/BackInStockModal';
 import { useUserPreferences } from '../context/UserPreferencesContext';
 import { handleFirestoreError, OperationType } from '../utils/firebaseUtils';
 import { extractIdFromSlug, generateProductSlug } from '../utils/slugUtils';
+import { absoluteUrl } from '../utils/absoluteUrl';
 import SEOHead from '../components/SEOHead';
 import Breadcrumbs, { generateBreadcrumbSchema } from '../components/Breadcrumbs';
 import { mockPerfumes } from '../data/mockData';
@@ -210,7 +211,7 @@ export default function PerfumeDetails() {
     '@type': 'Product',
     'name': perfume.name,
     'description': perfume.description || `عطر مستوحى من ${perfume.inspiredBy} — ${categoryLabel}`,
-    'image': allImages,
+    'image': allImages.map((src: string) => absoluteUrl(src)),
     'brand': { '@type': 'Brand', 'name': 'Aura Perfumes' },
     'url': `https://www.aura-perfumes.online/perfume/${generateProductSlug(perfume.name, perfume.id)}`,
     'sku': `AURA-${perfume.id}`,
@@ -294,7 +295,7 @@ export default function PerfumeDetails() {
         keywords={`${perfume.name}, ${perfume.inspiredBy}, عطر مستوحى, ${categoryLabel}, Aura Perfumes, عطور`}
         ogUrl={`/perfume/${generateProductSlug(perfume.name, perfume.id)}`}
         canonicalUrl={`/perfume/${generateProductSlug(perfume.name, perfume.id)}`}
-        ogImage={perfume.imageUrl}
+        ogImage={absoluteUrl(perfume.imageUrl || allImages[0])}
         ogType="product"
         schema={[breadcrumbSchema, productSchema, productFaqSchema]}
       />
