@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { translateText } from '../utils/geminiUtils';
 
 type Language = 'ar' | 'en';
 
@@ -321,7 +320,7 @@ export const TranslationProvider = ({ children }: { children: ReactNode }) => {
       localStorage.setItem(`fetching_${cacheKey}`, 'true');
 
       try {
-        const translated = await translateText(text, language);
+        const translated = await (await import('../utils/geminiUtils')).translateText(text, language);
         setCache(prev => {
           const newCache = { ...prev, [cacheKey]: translated };
           localStorage.setItem('translationCache', JSON.stringify(newCache));
