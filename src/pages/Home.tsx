@@ -2,13 +2,30 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import AIRecommendations from '../components/AIRecommendations';
 import PerfumeCard from '../components/PerfumeCard';
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 import { mockPerfumes } from '../data/mockData';
 import { useTranslation } from '../context/TranslationContext';
+
+const AIRecommendations = lazy(() => import('../components/AIRecommendations'));
+
+// Mounts its children only when near the viewport, so the Gemini SDK is not fetched on first paint.
+function RenderWhenVisible({ children, minHeight = 480 }: { children: React.ReactNode; minHeight?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') { setShow(true); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) { setShow(true); io.disconnect(); }
+    }, { rootMargin: '600px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} style={show ? undefined : { minHeight }}>{show ? <Suspense fallback={null}>{children}</Suspense> : null}</div>;
+}
 
 // Lottie player + its 65kB animation JSON are pulled in after the hero paints.
 const HeroSparkles = lazy(() => import('../components/HeroSparkles'));
@@ -356,7 +373,7 @@ export default function Home() {
       </section>
 
       {/* ══════════════ Section 4: AI Recommendations ══════════════ */}
-      <AIRecommendations variant="home" />
+      <RenderWhenVisible><AIRecommendations variant="home" /></RenderWhenVisible>
 
       {/* ══════════════ Section 5: FAQ ══════════════ */}
       <section className="py-20 md:py-32 px-6 md:px-12 max-w-[800px] mx-auto" aria-labelledby="faq-heading">
