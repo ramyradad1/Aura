@@ -166,11 +166,11 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-l from-[#1a0a2e]/90 via-[#1a0a2e]/75 to-[#1a0a2e]/40 z-10" />
           <img
-            src="/_vercel/image?url=%2Fimages%2Fhero_bg.png&w=1200&q=70"
-            srcSet="/_vercel/image?url=%2Fimages%2Fhero_bg.png&w=640&q=70 640w, /_vercel/image?url=%2Fimages%2Fhero_bg.png&w=1200&q=70 1200w"
+            src="/images/hero_bg.webp"
+            srcSet="/images/hero_bg-640.webp 640w, /images/hero_bg.webp 1200w"
             sizes="100vw"
-            width={1376}
-            height={768}
+            width={1200}
+            height={670}
             decoding="async"
             alt="عطور فاخرة مستوحاة من أشهر الماركات العالمية - Aura Perfumes"
             className="w-full h-full object-cover"
@@ -245,11 +245,9 @@ export default function Home() {
               <img
                 alt="عطور نسائية — مجموعة عطور نسائية فاخرة من Aura Perfumes"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                src="/_vercel/image?url=%2Fimages%2Fcategory_women.png&w=1200&q=70"
-                srcSet="/_vercel/image?url=%2Fimages%2Fcategory_women.png&w=640&q=70 640w, /_vercel/image?url=%2Fimages%2Fcategory_women.png&w=1200&q=70 1200w"
-                sizes="(min-width: 768px) 58vw, 100vw"
-                width={896}
-                height={1200}
+                src="/images/category_women.webp"
+                width={720}
+                height={964}
                 decoding="async"
                 loading="lazy"
               />
@@ -275,11 +273,9 @@ export default function Home() {
                 <img
                   alt="عطور رجالية — مجموعة عطور رجالية قوية من Aura Perfumes"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  src="/_vercel/image?url=%2Fimages%2Fcategory_men.png&w=1200&q=70"
-                srcSet="/_vercel/image?url=%2Fimages%2Fcategory_men.png&w=640&q=70 640w, /_vercel/image?url=%2Fimages%2Fcategory_men.png&w=1200&q=70 1200w"
-                sizes="(min-width: 768px) 40vw, 100vw"
-                width={1376}
-                height={768}
+                  src="/images/category_men.webp"
+                width={900}
+                height={502}
                 decoding="async"
                   loading="lazy"
                 />
@@ -303,11 +299,9 @@ export default function Home() {
                 <img
                   alt="عطور للجنسين — مجموعة عطور يونيسكس من Aura Perfumes"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  src="/_vercel/image?url=%2Fimages%2Fcategory_unisex.png&w=1200&q=70"
-                srcSet="/_vercel/image?url=%2Fimages%2Fcategory_unisex.png&w=640&q=70 640w, /_vercel/image?url=%2Fimages%2Fcategory_unisex.png&w=1200&q=70 1200w"
-                sizes="(min-width: 768px) 40vw, 100vw"
-                width={1376}
-                height={768}
+                  src="/images/category_unisex.webp"
+                width={900}
+                height={502}
                 decoding="async"
                   loading="lazy"
                 />
