@@ -1,13 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import {
-  User, onAuthStateChanged, signInWithPopup, signInWithRedirect,
-  getRedirectResult, GoogleAuthProvider, signOut, browserPopupRedirectResolver,
-  signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  sendPasswordResetEmail, updateProfile
-} from 'firebase/auth';
-import { doc, getDoc, setDoc, deleteDoc } from 'firebase/firestore';
-
-import { auth, db } from '../firebase';
+import type { User } from 'firebase/auth';
+import { loadFirebase, firebaseIfReady, whenIdle } from '../lib/firebaseLazy';
 import { handleFirestoreError, OperationType } from '../utils/firebaseUtils';
 import { Role, Permission, hasPermission, normalizeRole, canAccessAdminPanel } from '../config/roles';
 import { isBootstrapAdmin, isBootstrapSuperAdmin } from '../config/admins';
@@ -41,10 +34,11 @@ async function claimInvitedRole(email: string | null): Promise<Role | null> {
   if (!email) return null;
   const key = email.toLowerCase();
   try {
-    const inviteSnap = await getDoc(doc(db, 'roleInvites', key));
+    const { db, fs } = await loadFirebase();
+    const inviteSnap = await fs.getDoc(fs.doc(db, 'roleInvites', key));
     if (!inviteSnap.exists()) return null;
     const invitedRole = normalizeRole(inviteSnap.data().role);
-    await deleteDoc(doc(db, 'roleInvites', key)).catch(() => undefined);
+    await fs.deleteDoc(fs.doc(db, 'roleInvites', key)).catch(() => undefined);
     return invitedRole;
   } catch {
     return null;
@@ -73,8 +67,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         : 'user';
 
     try {
-      const userRef = doc(db, 'users', currentUser.uid);
-      const userSnap = await getDoc(userRef);
+      const { db, fs } = await loadFirebase();
+      const userRef = fs.doc(db, 'users', currentUser.uid);
+      const userSnap = await fs.getDoc(userRef);
 
       if (!userSnap.exists()) {
         // Only non-bootstrap accounts need to look at pending invites.
@@ -93,7 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (currentUser.displayName) userData.displayName = currentUser.displayName;
 
         try {
-          await setDoc(userRef, userData);
+          await fs.setDoc(userRef, userData);
         } catch (createError) {
           console.warn('Could not create user document:', createError);
         }
@@ -108,7 +103,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // This is the recovery path if a role was changed by mistake.
       if (bootstrapRole === 'superadmin' && storedRole !== 'superadmin') {
         try {
-          await setDoc(userRef, { role: 'superadmin' }, { merge: true });
+          await fs.setDoc(userRef, { role: 'superadmin' }, { merge: true });
         } catch (promoteError) {
           console.warn('Could not restore superadmin role:', promoteError);
         }
@@ -125,30 +120,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 
   useEffect(() => {
-    // Check for redirect result first (for mobile/fallback login)
-    // Deferred so the Google auth iframe does not block first load.
-    const redirectTimer = setTimeout(() => {
-      getRedirectResult(auth, browserPopupRedirectResolver).then((result) => {
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
+    const init = async () => {
+      const { auth, fa } = await loadFirebase();
+      if (cancelled) return;
+      fa.getRedirectResult(auth, fa.browserPopupRedirectResolver).then((result) => {
         if (result?.user) {
           checkAndSetUserRole(result.user);
         }
       }).catch((error) => {
         console.error('Redirect login error:', error);
       });
-    }, 4000);
-
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      setUser(currentUser);
-      if (currentUser) {
-        await checkAndSetUserRole(currentUser);
-      } else {
-        setRole('user');
-      }
-      setIsAuthReady(true);
-
-    });
-
-    return () => { clearTimeout(redirectTimer); unsubscribe(); };
+      unsubscribe = fa.onAuthStateChanged(auth, async (currentUser) => {
+        setUser(currentUser);
+        if (currentUser) {
+          await checkAndSetUserRole(currentUser);
+        } else {
+          setRole('user');
+        }
+        setIsAuthReady(true);
+      });
+    };
+    // Firebase loads after first paint, or on the first interaction.
+    const cancelIdle = whenIdle(() => { init(); });
+    return () => { cancelled = true; cancelIdle(); unsubscribe?.(); };
   }, []);
 
   if (authError) {
@@ -157,17 +153,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async () => {
     setLoginError(null);
-    const provider = new GoogleAuthProvider();
+    const { auth, fa } = firebaseIfReady() ?? await loadFirebase();
+    const provider = new fa.GoogleAuthProvider();
     try {
       // Try popup first (works on desktop)
-      await signInWithPopup(auth, provider, browserPopupRedirectResolver);
+      await fa.signInWithPopup(auth, provider, fa.browserPopupRedirectResolver);
     } catch (error: any) {
       const code = error?.code || '';
 
       // If popup blocked or unauthorized domain, try redirect
       if (code === 'auth/popup-blocked' || code === 'auth/unauthorized-domain') {
         try {
-          await signInWithRedirect(auth, provider, browserPopupRedirectResolver);
+          await fa.signInWithRedirect(auth, provider, fa.browserPopupRedirectResolver);
           return; // redirect will handle the rest
         } catch (redirectError: any) {
           const msg = getArabicErrorMessage(redirectError?.code || '');
@@ -187,7 +184,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = async () => {
     try {
-      await signOut(auth);
+      const { auth, fa } = await loadFirebase();
+      await fa.signOut(auth);
       setLoginError(null);
     } catch (error) {
       console.error("Logout failed", error);
@@ -197,7 +195,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const loginWithEmail = async (email: string, pass: string) => {
     setLoginError(null);
     try {
-      await signInWithEmailAndPassword(auth, email, pass);
+      const { auth, fa } = await loadFirebase();
+      await fa.signInWithEmailAndPassword(auth, email, pass);
     } catch (error: any) {
       const msg = getArabicErrorMessage(error?.code || '');
       setLoginError(msg);
@@ -208,11 +207,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const registerWithEmail = async (name: string, email: string, pass: string) => {
     setLoginError(null);
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
-      await updateProfile(userCredential.user, { displayName: name });
+      const { auth, db, fa, fs } = await loadFirebase();
+      const userCredential = await fa.createUserWithEmailAndPassword(auth, email, pass);
+      await fa.updateProfile(userCredential.user, { displayName: name });
 
       // Update firestore explicitly
-      const userRef = doc(db, 'users', userCredential.user.uid);
+      const userRef = fs.doc(db, 'users', userCredential.user.uid);
       const accountEmail = userCredential.user.email;
 
       let signupRole: Role = isBootstrapSuperAdmin(accountEmail)
@@ -234,7 +234,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (name) {
         userData.displayName = name;
       }
-      await setDoc(userRef, userData, { merge: true });
+      await fs.setDoc(userRef, userData, { merge: true });
     } catch (error: any) {
       const msg = getArabicErrorMessage(error?.code || '');
       setLoginError(msg);
@@ -244,7 +244,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const resetPassword = async (email: string) => {
     try {
-      await sendPasswordResetEmail(auth, email);
+      const { auth, fa } = await loadFirebase();
+      await fa.sendPasswordResetEmail(auth, email);
     } catch (error: any) {
       const msg = getArabicErrorMessage(error?.code || '');
       setLoginError(msg);
