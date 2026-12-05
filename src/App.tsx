@@ -14,7 +14,7 @@ import { StoreSettingsProvider } from './context/StoreSettingsContext';
 import Navbar from './components/Navbar';
 import WhatsAppButton from './components/WhatsAppButton';
 import { lazy, Suspense, useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, LazyMotion, domAnimation } from 'motion/react';
 
 const Chatbot = lazy(() => import('./components/Chatbot'));
 const Home = lazy(() => import('./pages/Home'));
@@ -113,6 +113,7 @@ function AppContent() {
 
 export default function App() {
   return (
+    <LazyMotion features={domAnimation} strict={false}>
     <ThemeProvider>
       <TranslationProvider>
         <StoreSettingsProvider>
@@ -130,6 +131,7 @@ export default function App() {
         </StoreSettingsProvider>
       </TranslationProvider>
     </ThemeProvider>
+    </LazyMotion>
   );
 }
 
