@@ -25,7 +25,9 @@ function escapeXml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function urlEntry(loc: string, lastmod: string, changefreq: string, priority: string, image?: { loc: string; title: string; caption: string }): string {
+function urlEntry(rawLoc: string, lastmod: string, changefreq: string, priority: string, image?: { loc: string; title: string; caption: string }): string {
+  // Percent-encode non-ASCII paths (Arabic slugs); Search Console flags raw Arabic in <loc> as invalid.
+  const loc = new URL(rawLoc).href;
   const links = ['ar-EG', 'ar', 'x-default']
     .map((lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${loc}" />`)
     .join('\n');
