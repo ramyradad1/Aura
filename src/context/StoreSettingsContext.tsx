@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
-import { doc, onSnapshot, setDoc } from 'firebase/firestore';
-import { db } from '../firebase';
+import { loadFirebase, whenIdle } from '../lib/firebaseLazy';
 import {
     DEFAULT_STORE_SETTINGS,
     STORE_SETTINGS_DOC,
@@ -38,20 +37,28 @@ export function StoreSettingsProvider({ children }: { children: ReactNode }) {
     const [isLoaded, setIsLoaded] = useState(false);
 
     useEffect(() => {
-        const ref = doc(db, STORE_SETTINGS_DOC.collection, STORE_SETTINGS_DOC.id);
-        const unsubscribe = onSnapshot(
-            ref,
-            snapshot => {
-                setSettings(snapshot.exists() ? mergeStoreSettings(snapshot.data()) : DEFAULT_STORE_SETTINGS);
-                setIsLoaded(true);
-            },
-            error => {
-                // Offline or rules denied: keep serving the defaults.
-                console.warn('Store settings unavailable, using defaults:', error);
-                setIsLoaded(true);
-            }
-        );
-        return unsubscribe;
+        let unsubscribe: (() => void) | undefined;
+        let cancelled = false;
+        const start = async () => {
+            const { db, fs } = await loadFirebase();
+            if (cancelled) return;
+            const ref = fs.doc(db, STORE_SETTINGS_DOC.collection, STORE_SETTINGS_DOC.id);
+            unsubscribe = fs.onSnapshot(
+                ref,
+                snapshot => {
+                    setSettings(snapshot.exists() ? mergeStoreSettings(snapshot.data()) : DEFAULT_STORE_SETTINGS);
+                    setIsLoaded(true);
+                },
+                error => {
+                    // Offline or rules denied: keep serving the defaults.
+                    console.warn('Store settings unavailable, using defaults:', error);
+                    setIsLoaded(true);
+                }
+            );
+        };
+        // Defaults render first; live settings load after first paint or first interaction.
+        const cancelIdle = whenIdle(() => { start(); });
+        return () => { cancelled = true; cancelIdle(); unsubscribe?.(); };
     }, []);
 
     const value = useMemo<StoreSettingsContextValue>(() => ({
@@ -62,8 +69,9 @@ export function StoreSettingsProvider({ children }: { children: ReactNode }) {
             if (typeof normalized.whatsappNumber === 'string') {
                 normalized.whatsappNumber = sanitizeWhatsAppNumber(normalized.whatsappNumber);
             }
-            await setDoc(
-                doc(db, STORE_SETTINGS_DOC.collection, STORE_SETTINGS_DOC.id),
+            const { db, fs } = await loadFirebase();
+            await fs.setDoc(
+                fs.doc(db, STORE_SETTINGS_DOC.collection, STORE_SETTINGS_DOC.id),
                 { ...normalized, updatedAt: new Date().toISOString() },
                 { merge: true }
             );
