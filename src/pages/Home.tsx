@@ -4,8 +4,7 @@ import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import PerfumeCard from '../components/PerfumeCard';
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { collection, getDocs } from 'firebase/firestore';
-import { db } from '../firebase';
+import { loadFirebase, whenIdle } from '../lib/firebaseLazy';
 import { mockPerfumes } from '../data/mockData';
 import { useTranslation } from '../context/TranslationContext';
 
@@ -156,14 +155,15 @@ export default function Home() {
   useEffect(() => {
     const fetchPerfumes = async () => {
       try {
-        const snapshot = await getDocs(collection(db, 'perfumes'));
+        const { db, fs } = await loadFirebase();
+        const snapshot = await fs.getDocs(fs.collection(db, 'perfumes'));
         const data = snapshot.docs.map(doc => ({ id: doc.id, ...(doc.data() as any) }));
         setCatalogPerfumes(data.length > 0 ? data : mockPerfumes);
       } catch {
         setCatalogPerfumes(mockPerfumes);
       }
     };
-    fetchPerfumes();
+    return whenIdle(() => { fetchPerfumes(); });
   }, []);
 
   return (
