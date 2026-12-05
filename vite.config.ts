@@ -6,7 +6,20 @@ import {defineConfig, loadEnv} from 'vite';
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      {
+        name: 'slim-motion',
+        enforce: 'pre',
+        resolveId(source, importer) {
+          if (source === 'motion/react' && importer && importer.includes('/src/') && !importer.includes('/src/lib/motion')) {
+            return path.resolve(__dirname, 'src/lib/motion.ts');
+          }
+          return null;
+        },
+      },
+      react(),
+      tailwindcss(),
+    ],
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
     },
