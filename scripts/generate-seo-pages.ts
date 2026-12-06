@@ -212,17 +212,12 @@ function productSchema(product: CatalogProduct) {
   return schema;
 }
 
-function productBody(product: CatalogProduct): string {
-  const notes = product.notes;
-  const noteList = notes
-    ? `<ul>
-        ${notes.top ? `<li>النوتات العليا: ${esc(notes.top)}</li>` : ''}
-        ${notes.middle ? `<li>نوتات القلب: ${esc(notes.middle)}</li>` : ''}
-        ${notes.base ? `<li>النوتات القاعدية: ${esc(notes.base)}</li>` : ''}
-      </ul>`
-    : '';
-  const sizes = product.sizes?.length ? `<p>الأحجام: ${esc(product.sizes.join('، '))}</p>` : '';
-  const faqs = [
+// Single source for the product FAQ: the same array feeds both the visible
+// prerendered FAQ (faqHtml) and the FAQPage JSON-LD (faqSchema), so the
+// markup can never disagree with the page. Keep it in sync with the
+// client-side FAQ in src/pages/PerfumeDetails.tsx when questions change.
+function productFaqs(product: CatalogProduct): { q: string; a: string }[] {
+  return [
     {
       q: `ما مدى ثبات عطر ${product.name}؟`,
       a: `عطر ${product.name} مصمم بتركيز Eau de Parfum عالٍ ليدوم طويلاً، حيث يصل ثباته من 8 إلى 12 ساعة على البشرة، ويدوم لفترة أطول على الملابس والأقمشة.`,
@@ -236,6 +231,19 @@ function productBody(product: CatalogProduct): string {
       a: 'نعم، نوفر سياسة إرجاع خلال 14 يوماً من استلام الطلب بشرط أن يكون المنتج في حالته الأصلية غير مستخدم وبالتغليف الكامل.',
     },
   ];
+}
+
+function productBody(product: CatalogProduct): string {
+  const notes = product.notes;
+  const noteList = notes
+    ? `<ul>
+        ${notes.top ? `<li>النوتات العليا: ${esc(notes.top)}</li>` : ''}
+        ${notes.middle ? `<li>نوتات القلب: ${esc(notes.middle)}</li>` : ''}
+        ${notes.base ? `<li>النوتات القاعدية: ${esc(notes.base)}</li>` : ''}
+      </ul>`
+    : '';
+  const sizes = product.sizes?.length ? `<p>الأحجام: ${esc(product.sizes.join('، '))}</p>` : '';
+  const faqs = productFaqs(product);
   return `<article>
     <p><a href="${categoryPath(product.category)}">${esc(categoryLabel(product.category))}</a></p>
     <h1>${esc(product.name)}</h1>
@@ -546,6 +554,7 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
       body: productBody(product),
       jsonLd: [
         productSchema(product),
+        faqSchema(productFaqs(product)),
         {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
