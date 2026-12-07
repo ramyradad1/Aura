@@ -242,7 +242,7 @@ function productBody(product: CatalogProduct): string {
     ${product.inspiredBy ? `<p>مستوحى من <a href="${categoryPath(product.category)}?brand=${encodeURIComponent(product.inspiredBy)}">${esc(product.inspiredBy)}</a></p>` : ''}
     <p class="seo-price">${esc(priceText(product))}</p>
     <p>${inStock(product) ? 'متوفر للطلب' : 'غير متوفر حالياً'}</p>
-    <img src="${esc(productImages(product)[0])}" alt="${esc(product.inspiredBy ? `${product.name} — عطر مستوحى من ${product.inspiredBy}` : product.name)}" width="640" height="640" />
+    <img src="${esc(productImages(product)[0])}" alt="${esc(product.name)}${product.inspiredBy ? ` — عطر مستوحى من ${esc(product.inspiredBy)}` : ''}" width="640" height="640" />
     ${product.description ? `<p>${esc(product.description)}</p>` : ''}
     ${noteList}
     ${sizes}
