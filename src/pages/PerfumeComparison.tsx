@@ -22,7 +22,7 @@ const comparisons = [
       { label: 'النوتات القاعدية', aura: 'مسك أبيض، خشب الصندل', original: 'مسك، خشب الصندل، فانيليا' },
       { label: 'التركيز', aura: 'Eau de Parfum', original: 'Eau de Parfum' },
       { label: 'الثبات', aura: '8-12 ساعة', original: '10-14 ساعة' },
-      { label: 'مطابقة الرائحة', aura: '90-95%', original: '100%' },
+      { label: 'التشابه مع الأصلي', aura: 'رائحة من نفس العائلة', original: '—' },
       { label: 'الحجم', aura: '50ml / 100ml', original: '50ml / 100ml' },
     ],
     features: [
@@ -32,7 +32,7 @@ const comparisons = [
       { label: 'تغليف فاخر', aura: true, original: true },
       { label: 'ضمان إرجاع', aura: true, original: false },
     ],
-    verdict: 'Aura Noir يقدم 90-95% من نفس تجربة Creed Aventus الأصلي ولكن بسعر أقل بـ 98%. الفرق في الثبات بسيط جداً (2 ساعة فقط) والرائحة شبه مطابقة. الخيار المثالي لمن يحب Aventus بدون الثمن الباهظ.',
+    verdict: 'Aura Noir رائحة من نفس عائلة Creed Aventus، وليست مطابقة له، بسعر أقل بكثير. الخيار المناسب لمن يحب Aventus بدون الثمن الباهظ.',
   },
   {
     slug: 'aura-rose-vs-baccarat-rouge',
@@ -48,7 +48,7 @@ const comparisons = [
       { label: 'النوتات القاعدية', aura: 'فيرنيش، مسك', original: 'فيرنيش، مسك' },
       { label: 'التركيز', aura: 'Eau de Parfum', original: 'Eau de Parfum' },
       { label: 'الثبات', aura: '8-10 ساعات', original: '10-14 ساعة' },
-      { label: 'مطابقة الرائحة', aura: '92-95%', original: '100%' },
+      { label: 'التشابه مع الأصلي', aura: 'رائحة من نفس العائلة', original: '—' },
       { label: 'الحجم', aura: '50ml / 100ml', original: '70ml' },
     ],
     features: [
@@ -58,7 +58,7 @@ const comparisons = [
       { label: 'تغليف فاخر', aura: true, original: true },
       { label: 'ضمان إرجاع', aura: true, original: false },
     ],
-    verdict: 'Aura Rose يقدم تجربة مذهلة بنسبة تطابق 92-95% مع Baccarat Rouge 540 الأصلي. الفرق الأساسي في السعر — توفير أكثر من 97% مع نفس الفخامة. مثالي كهدية أو للاستخدام اليومي.',
+    verdict: 'Aura Rose رائحة من نفس عائلة Baccarat Rouge 540، وليست مطابقة له. الفرق الأساسي في السعر. مثالي كهدية أو للاستخدام اليومي.',
   },
 ];
 
@@ -79,12 +79,12 @@ export default function PerfumeComparison() {
       {
         '@type': 'Question',
         name: 'هل العطور المستوحاة نفس رائحة الأصلية؟',
-        acceptedAnswer: { '@type': 'Answer', text: 'نعم، عطور Aura مصنوعة بمكونات عالية الجودة لتقديم 90-95% من نفس الرائحة الأصلية. الفرق الرئيسي في السعر فقط.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'لا، ليست مطابقة للأصلي. عطور Aura مصنوعة بمكونات عالية الجودة لتقديم رائحة من نفس عائلة العطر الأصلي. الفرق الرئيسي في السعر.' },
       },
       {
         '@type': 'Question',
         name: 'ما الفرق بين العطر المستوحى والعطر الأصلي؟',
-        acceptedAnswer: { '@type': 'Answer', text: 'العطر المستوحى يستخدم مكونات مشابهة لتقديم نفس الرائحة ولكن بعلامة تجارية مختلفة وسعر أقل بكثير. الجودة والثبات قريبة جداً من الأصلي.' },
+        acceptedAnswer: { '@type': 'Answer', text: 'العطر المستوحى يستخدم مكونات مشابهة لتقديم رائحة من نفس عائلة العطر الأصلي، بعلامة تجارية مختلفة وسعر أقل بكثير.' },
       },
       {
         '@type': 'Question',

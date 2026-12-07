@@ -6,7 +6,7 @@ import Breadcrumbs, { generateBreadcrumbSchema } from '../components/Breadcrumbs
 import { useTranslation } from '../context/TranslationContext';
 
 const faqItems = [
-  { q: 'ما أفضل عطر نسائي مستوحى في مصر؟', a: 'عطر Aura Rose المستوحى من Baccarat Rouge 540 هو الأكثر مبيعاً بين النساء في مصر. يتميز بتركيبة فريدة من الزعفران والياسمين وخشب العنبر.' },
+  { q: 'ما أفضل عطر نسائي مستوحى في مصر؟', a: 'عطر Aura Rose المستوحى من Baccarat Rouge 540 خيار نسائي مميز. يتميز بتركيبة فريدة من الزعفران والياسمين وخشب العنبر.' },
   { q: 'كم سعر العطور النسائية في Aura?', a: 'تبدأ أسعار العطور النسائية من 95 ج.م لحجم 50ml. جميع العطور بتركيز Eau de Parfum لثبات يدوم من 8-12 ساعة.' },
   { q: 'هل العطور النسائية المستوحاة آمنة على البشرة؟', a: 'نعم، جميع عطورنا مصنوعة من مكونات عالية الجودة وآمنة تماماً على البشرة. ننصح بتجربة العطر على منطقة صغيرة أولاً إذا كانت بشرتك حساسة.' },
   { q: 'ما أفضل عطر نسائي للعرايس؟', a: 'ننصح بـ Aura Rose (مستوحى من Baccarat Rouge 540) أو Aura Blanc (مستوحى من Chanel No. 5). كلاهما يتميز بأناقة فاخرة تناسب ليلة العمر.' },
@@ -41,9 +41,9 @@ export default function LandingWomenPerfumes() {
   };
 
   const perfumes = [
-    { name: 'Aura Rose', inspired: 'Baccarat Rouge 540', desc: 'عطر زهري فاخر بالزعفران والياسمين وخشب العنبر. الأكثر مبيعاً.', rating: 4.9 },
+    { name: 'Aura Rose', inspired: 'Baccarat Rouge 540', desc: 'عطر زهري فاخر بالزعفران والياسمين وخشب العنبر.', rating: 4.9 },
     { name: 'Aura Blanc', inspired: 'Chanel No. 5', desc: 'عطر كلاسيكي أنيق بالألدهيدات واليلانغ يلانغ والورد. أناقة لا تُقاوم.', rating: 4.8 },
-    { name: 'Aura Gold', inspired: 'YSL Libre', desc: 'عطر حديث وجريء بزهر البرتقال واللافندر والفانيليا. مثالي للمرأة العصرية.', rating: 4.7 },
+    { name: 'Aura Gold', inspired: 'Amouage Reflection', desc: 'عطر خشبي زهري بإكليل الجبل والفلفل الوردي وجذور السوسن والياسمين. أناقة هادئة وراقية.', rating: 4.7 },
   ];
 
   return (
