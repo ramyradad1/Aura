@@ -44,7 +44,7 @@ export default function Footer() {
             <div className="flex gap-3">
               {[
                 { href: 'https://www.facebook.com/auraperfumes', icon: Facebook, label: t('فيسبوك') },
-                { href: 'https://twitter.com/auraperfumes', icon: Twitter, label: t('تويتر') },
+                { href: 'https://x.com/auraperfumes', icon: Twitter, label: t('تويتر') },
                 { href: 'https://www.instagram.com/auraperfumes', icon: Instagram, label: t('إنستجرام') },
               ].map((social) => (
                 <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-surface-container-low hover:bg-secondary-container/40 border border-outline-variant/20 rounded-lg flex items-center justify-center text-primary/40 hover:text-primary transition-all" aria-label={`${t('تابعنا على')} ${social.label}`}>

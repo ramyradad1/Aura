@@ -144,9 +144,9 @@ export default function Home() {
       name: 'Egypt',
     },
     sameAs: [
-      'https://www.facebook.com/AuraPerfumesEG',
-      'https://www.instagram.com/AuraPerfumesEG',
-      'https://wa.me/201234567890',
+      'https://www.instagram.com/auraperfumes',
+      'https://www.facebook.com/auraperfumes',
+      'https://www.tiktok.com/@auraperfumes',
     ],
   };
 
