@@ -592,7 +592,6 @@ function alternativeBody(row: AlternativeRow, product: CatalogProduct, products:
       <tr><td>القلب</td><td>${esc(orig.middle)}</td><td>${esc(auraNotes.middle)}</td></tr>
       <tr><td>القاعدة</td><td>${esc(orig.base)}</td><td>${esc(auraNotes.base)}</td></tr>
       <tr><td>السعر (100 مل)</td><td>${esc(row.originalPriceText || '')}</td><td>${esc(priceText(product))}</td></tr>
-      <tr><td>الأحجام</td><td>30 مل إلى 980 مل (حسب موقع كريد)</td><td>${esc(product.sizes?.join('، ') || '')}</td></tr>
     </tbody>
   </table>`;
   const publishedSiblings = ALTERNATIVES.filter((r) => r.enrichment && r.slug !== row.slug);
