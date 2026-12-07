@@ -583,10 +583,8 @@ export default function Checkout() {
                   {item.imageUrl && (
                     <img
                       src={item.imageUrl}
-                      alt={`عطر ${item.name}`}
-                      width="56"
-                      height="56"
-                      className="w-14 h-14 object-cover rounded-lg bg-slate-100 shrink-0"
+                      alt={`${t('عطر')} ${item.name}`}
+                      className="w-12 h-16 object-cover rounded-lg shrink-0"
                       loading="lazy"
                     />
                   )}
