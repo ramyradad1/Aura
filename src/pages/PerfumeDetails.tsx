@@ -264,8 +264,8 @@ export default function PerfumeDetails() {
     {
       q: t('ما هي تفاصيل الشحن ومدة التوصيل؟'),
       a: settings.freeShippingThreshold > 0
-        ? t(`الشحن مجاني للطلبات فوق ${settings.freeShippingThreshold} ج.م، والتوصيل يستغرق ${settings.deliveryTimeText || '2 إلى 4 أيام عمل'} لجميع المحافظات مع خدمة المعاينة عند الاستلام.`)
-        : t(`نوفر خدمة توصيل سريعة (${settings.deliveryTimeText || '2 إلى 4 أيام عمل'}) لجميع المحافظات مع خدمة المعاينة والتأكيد قبل الدفع.`),
+        ? t(`الشحن مجاني للطلبات فوق ${settings.freeShippingThreshold} ج.م، والتوصيل يستغرق ${settings.deliveryTimeText || '2-5 أيام عمل'} لجميع المحافظات مع خدمة المعاينة عند الاستلام.`)
+        : t(`نوفر خدمة توصيل سريعة (${settings.deliveryTimeText || '2-5 أيام عمل'}) لجميع المحافظات مع خدمة المعاينة والتأكيد قبل الدفع.`),
     },
     {
       q: t('ما الأحجام المتاحة وما الفرق بينها؟'),
