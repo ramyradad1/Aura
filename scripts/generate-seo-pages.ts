@@ -242,7 +242,7 @@ function productBody(product: CatalogProduct): string {
     ${product.inspiredBy ? `<p>مستوحى من <a href="${categoryPath(product.category)}?brand=${encodeURIComponent(product.inspiredBy)}">${esc(product.inspiredBy)}</a></p>` : ''}
     <p class="seo-price">${esc(priceText(product))}</p>
     <p>${inStock(product) ? 'متوفر للطلب' : 'غير متوفر حالياً'}</p>
-    <img src="${esc(productImages(product)[0])}" alt="${esc(product.name)}" />
+    <img src="${esc(productImages(product)[0])}" alt="${esc(product.name)}${product.inspiredBy ? ` — عطر مستوحى من ${esc(product.inspiredBy)}` : ''}" width="640" height="640" />
     ${product.description ? `<p>${esc(product.description)}</p>` : ''}
     ${noteList}
     ${sizes}
@@ -508,6 +508,135 @@ function shell(template: string, title: string, robots: string, body: string): s
   return html.replace('<div id="root"></div>', `<div id="root"><main class="seo-static" dir="rtl" lang="ar">${body}</main></div>`);
 }
 
+interface AlternativeRow {
+  slug: string;
+  auraName: string;
+  originalName: string;
+  // Original's own notes, sourced per original (theluxurynotes.com,
+  // Fragrantica-filed breakdown, updated ~Oct 2026). Rows without sourced
+  // notes/price stay unpublished (enrichment: null).
+  originalNotes?: { top: string; middle: string; base: string };
+  originalPriceText?: string;
+  originalPriceSources?: string;
+  enrichment: string[] | null;
+  faqs: { q: string; a: string }[];
+  lastmod: string;
+}
+
+// Programmatic "بديل X" pages (item #9). One row per Aura product.
+// Only rows with hand-written enrichment are published; the rest wait
+// until their original's notes + Egypt price are sourced honestly.
+// Design: benskamps/seo-superpower generating-programmatic-seo
+// (4 gates: >=400 words, >=60% unique vs siblings, page-type JSON-LD,
+// hub + siblings + product links) + vercel/commerce (per-record lastmod).
+const ALTERNATIVES: AlternativeRow[] = [
+  {
+    slug: 'بديل-كريد-أفينتوس',
+    auraName: 'Aura Noir',
+    originalName: 'Creed Aventus',
+    originalNotes: {
+      top: 'برغموت، كشمش أسود، تفاح، ليمون، فلفل وردي',
+      middle: 'أناناس، باتشولي، ياسمين مغربي',
+      base: 'بتولا، مسك، طحلب بلوط، خشب أرز، أمبروكسان',
+    },
+    originalPriceText: '23,250 – 28,850 ج.م (100 مل)',
+    originalPriceSources:
+      'قوائم حية: Mai Pharmacy ‏23,250 ج.م وBazaarSpot ‏28,850 ج.م، تم الاطلاع عليها 7 ديسمبر 2026؛ موقع Creed نفسه يعرض 100 مل بسعر 510 دولارات (ديسمبر 2026).',
+    enrichment: [
+      'كريد أفينتوس واحد من أشهر العطور الرجالية في العالم منذ إطلاقه عام 2010 على يد جان كريستوف هيرولت وإروين كريد، وهو عطر فواكه شيبر يتميز بتوقيع الأناناس مع البتولا المدخن. يفتتح بالبرغموت والكشمش الأسود والتفاح والليمون والفلفل الوردي، وقلبه أناناس وباتشولي وياسمين مغربي، وقاعدته بتولا ومسك وطحلب بلوط وخشب أرز وأمبروكسان. هذا المزيج جعله العطر الأكثر طلباً بين الرجال، لكن سعره في مصر يضعه خارج متناول كثيرين.',
+      'سعر أفينتوس الأصلي 100 مل في مصر يتراوح بين 23,250 و28,850 جنيهاً حسب المتجر، وفق قوائم حية تم الاطلاع عليها في 7 ديسمبر 2026، بينما يعرض موقع كريد نفسه زجاجة 100 مل بسعر 510 دولارات. أمام هذا السعر يبحث كثيرون عن بديل يحمل نفس الروح الفاكهية الخشبية بسعر مناسب، وهنا يأتي Aura Noir بسعر 120 جنيهاً.',
+      'أورا نوار مستوحى من أفينتوس ويتشارك معه النوتات الأساسية: الأناناس والبرغموت والتفاح في الافتتاحية، والباتشولي والياسمين في القلب، والمسك وطحلب البلوط في القاعدة. الفرق أن نوار يضيف الورد والفانيليا بينما يعتمد الأصلي على البتولا وخشب الأرز والأمبروكسان في قاعدته. النتيجة عطر خشبي فاكهي بنفس الطابع العام، بحجمين 50 مل و100 مل، وثبات 10+ ساعات حسب وصف المتجر. نوار ليس الأصلي ولا يدعي ذلك، بل بديل مستوحى يقدم التجربة العطرية نفسها بسعر أقل بكثير.',
+      'يناسب نوار من يبحث عن عطر توقيع نهاري للعمل والمناسبات، بنفس روح أفينتوس الفاكهية المنعشة مع لمسة خشبية دافئة. إذا كنت تحب الأناناس والبرغموت في الافتتاحية والمسك في القاعدة، فستجد في نوار ما تبحث عنه دون دفع سعر العطر الأصلي.',
+    ],
+    faqs: [
+      {
+        q: 'هل Aura Noir هو نفس Creed Aventus؟',
+        a: 'لا. أورا نوار عطر مستوحى من كريد أفينتوس وليس نسخة طبق الأصل. يتشارك معه النوتات الأساسية مثل الأناناس والبرغموت والتفاح والباتشولي والياسمين والمسك وطحلب البلوط، لكنه يضيف الورد والفانيليا، بينما يعتمد الأصلي على البتولا وخشب الأرز والأمبروكسان.',
+      },
+      {
+        q: 'كم سعر Creed Aventus الأصلي في مصر؟',
+        a: 'زجاجة 100 مل تتراوح بين 23,250 و28,850 جنيهاً مصرياً حسب المتجر، وفق قوائم حية تم الاطلاع عليها في 7 ديسمبر 2026، وموقع كريد نفسه يعرضها بسعر 510 دولارات. أما Aura Noir فيباع بسعر 120 جنيهاً.',
+      },
+      {
+        q: 'ما الفرق بين نوتات الأصلي ونوتات Aura Noir؟',
+        a: 'الأصلي يفتتح بالبرغموت والكشمش الأسود والتفاح والليمون والفلفل الوردي، وقلبه أناناس وباتشولي وياسمين مغربي، وقاعدته بتولا ومسك وطحلب بلوط وخشب أرز وأمبروكسان. نوار يفتتح بالأناناس والبرغموت والتفاح، وقلبه باتشولي وياسمين وورد، وقاعدته مسك وطحلب بلوط وفانيليا.',
+      },
+      {
+        q: 'هل Aura Noir مناسب للاستخدام اليومي؟',
+        a: 'نعم، نوار عطر خشبي فاكهي يناسب النهار والعمل والمناسبات، بثبات 10+ ساعات حسب وصف المتجر، ويأتي بحجمين 50 مل و100 مل.',
+      },
+    ],
+    lastmod: '2026-12-07',
+  },
+  // Rows below are NOT published yet: their originals' notes + Egypt
+  // prices are not sourced. Do not add enrichment until researched.
+  { slug: 'بديل-باكارا-روج-540', auraName: 'Aura Rose', originalName: 'Baccarat Rouge 540', enrichment: null, faqs: [], lastmod: '2026-12-07' },
+  { slug: 'بديل-توم-فورد-عود-وود', auraName: 'Aura Oud', originalName: 'Tom Ford Oud Wood', enrichment: null, faqs: [], lastmod: '2026-12-07' },
+  { slug: 'بديل-شانيل-5', auraName: 'Aura Blanc', originalName: 'Chanel No. 5', enrichment: null, faqs: [], lastmod: '2026-12-07' },
+  { slug: 'بديل-بلو-دي-شانيل', auraName: 'Aura Bleu', originalName: 'Bleu de Chanel', enrichment: null, faqs: [], lastmod: '2026-12-07' },
+  { slug: 'بديل-أمواج-ريفلكشن', auraName: 'Aura Gold', originalName: 'Amouage Reflection', enrichment: null, faqs: [], lastmod: '2026-12-07' },
+];
+
+function alternativeBody(row: AlternativeRow, product: CatalogProduct, products: CatalogProduct[]): string {
+  const notes = product.notes;
+  const auraNotes = {
+    top: notes?.top || '',
+    middle: notes?.middle || '',
+    base: notes?.base || '',
+  };
+  const orig = row.originalNotes || { top: '', middle: '', base: '' };
+  const table = `<table>
+    <thead><tr><th></th><th>${esc(row.originalName)} (الأصلي)</th><th>${esc(product.name)} (البديل)</th></tr></thead>
+    <tbody>
+      <tr><td>الافتتاحية</td><td>${esc(orig.top)}</td><td>${esc(auraNotes.top)}</td></tr>
+      <tr><td>القلب</td><td>${esc(orig.middle)}</td><td>${esc(auraNotes.middle)}</td></tr>
+      <tr><td>القاعدة</td><td>${esc(orig.base)}</td><td>${esc(auraNotes.base)}</td></tr>
+      <tr><td>السعر (100 مل)</td><td>${esc(row.originalPriceText || '')}</td><td>${esc(priceText(product))}</td></tr>
+      <tr><td>الأحجام</td><td>30 مل إلى 980 مل (حسب موقع كريد)</td><td>${esc(product.sizes?.join('، ') || '')}</td></tr>
+    </tbody>
+  </table>`;
+  const publishedSiblings = ALTERNATIVES.filter((r) => r.enrichment && r.slug !== row.slug);
+  const siblingLinks = publishedSiblings.length
+    ? `<ul>${publishedSiblings.map((r) => `<li><a href="/${esc(r.slug)}">بديل ${esc(r.originalName)} — ${esc(r.auraName)}</a></li>`).join('')}</ul>`
+    : '';
+  const otherProducts = ALTERNATIVES.filter((r) => !r.enrichment).map((r) => findByName(products, r.auraName)).filter((p): p is CatalogProduct => Boolean(p));
+  return `${paragraphs(row.enrichment || [])}
+      <h2>مقارنة النوتات: الأصلي مقابل ${esc(product.name)}</h2>
+      ${table}
+      <p class="seo-note">مصدر سعر الأصلي: ${esc(row.originalPriceSources || '')}</p>
+      <h2>اشترِ ${esc(product.name)}</h2>
+      <p><a href="${productPath(product)}">${esc(product.name)} — ${esc(priceText(product))}</a> · <a href="/shop/all">تصفح كل العطور</a></p>
+      ${siblingLinks ? `<h2>بدائل أخرى من Aura</h2>${siblingLinks}` : ''}
+      ${otherProducts.length ? `<h2>عطور Aura الأخرى</h2><ul>${otherProducts.map((p) => `<li><a href="${productPath(p)}">${esc(p.name)}</a> — مستوحى من ${esc(p.inspiredBy || '')} — ${esc(priceText(p))}</li>`).join('')}</ul>` : ''}
+      ${faqHtml(row.faqs)}`;
+}
+
+function alternativeSchema(row: AlternativeRow, product: CatalogProduct, title: string, description: string) {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: title,
+      description,
+      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      datePublished: row.lastmod,
+      dateModified: row.lastmod,
+      mainEntityOfPage: `${SITE_URL}/${row.slug}`,
+      about: { '@type': 'Product', name: product.name, url: productUrl(product) },
+    },
+    faqSchema(row.faqs),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'كل العطور', item: `${SITE_URL}/shop/all` },
+        { '@type': 'ListItem', position: 3, name: title, item: `${SITE_URL}/${row.slug}` },
+      ],
+    },
+  ];
+}
+
 function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDoc[] {
   const pages: PageDoc[] = [];
 
@@ -686,6 +815,25 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
       ${faqHtml(compareFaq)}`,
     jsonLd: [faqSchema(compareFaq), itemListSchema(products, 'مقارنة عطور Aura')],
   });
+
+  for (const row of ALTERNATIVES) {
+    if (!row.enrichment) continue;
+    const product = findByName(products, row.auraName);
+    if (!product) continue;
+    const title = `بديل ${row.originalName} في مصر 2026 — ${product.name} | ${SITE_NAME}`;
+    const description = `بديل ${row.originalName} في مصر: ${product.name} بسعر ${priceText(product)} مقابل ${row.originalPriceText || ''} للأصلي. قارن النوتات والأسعار واختر الأنسب لك.`;
+    pages.push({
+      path: `/${row.slug}`,
+      title,
+      description: description.length > 160 ? `${description.slice(0, 157)}...` : description,
+      h1: `بديل ${row.originalName} في مصر: ${product.name}`,
+      keywords: `بديل ${row.originalName}, ${row.originalName} مصر, ${product.name}, عطور مستوحاة مصر`,
+      image: productImages(product)[0],
+      ogType: 'article',
+      body: alternativeBody(row, product, products),
+      jsonLd: alternativeSchema(row, product, title, description),
+    });
+  }
 
   pages.push({
     path: '/about',
