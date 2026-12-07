@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
+import { loadFirebase, whenIdle } from '../lib/firebaseLazy';
+import { mockPerfumes } from '../data/mockData';
 import { Trash2, ArrowRight, Minus, Plus, ShoppingBag, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import SEOHead from '../components/SEOHead';
@@ -8,12 +11,53 @@ import { useStoreSettings } from '../context/StoreSettingsContext';
 
 export default function Cart() {
   const { language, t } = useTranslation();
-  const { items, removeFromCart, updateQuantity, total, itemCount } = useCart();
+  const { items, addToCart, removeFromCart, updateQuantity, total, itemCount } = useCart();
   const { settings, getShippingFee, formatPrice } = useStoreSettings();
 
   const shippingFee = getShippingFee(total, items.length);
   const finalTotal = total + shippingFee;
   const isFreeShipping = shippingFee === 0 && items.length > 0;
+
+  const [catalogPerfumes, setCatalogPerfumes] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchPerfumes = async () => {
+      try {
+        const { db, fs } = await loadFirebase();
+        const snapshot = await fs.getDocs(fs.collection(db, 'perfumes'));
+        const data = snapshot.docs.map(doc => ({ id: doc.id, ...(doc.data() as any) }));
+        setCatalogPerfumes(data.length > 0 ? data : mockPerfumes);
+      } catch {
+        setCatalogPerfumes(mockPerfumes);
+      }
+    };
+    return whenIdle(() => { fetchPerfumes(); });
+  }, []);
+
+  // Gap-sized suggestions: products that close the free-shipping gap in
+  // one add (price >= gap), not already in the cart, cheapest first, max 2.
+  // Dormant while no threshold is set (threshold 0 today).
+  const gap = settings.freeShippingThreshold - total;
+  const gapSuggestions = settings.freeShippingThreshold > 0 && gap > 0
+    ? catalogPerfumes
+        .filter((p: any) => p.price >= gap)
+        .filter((p: any) => !items.some((i) => i.id === p.id))
+        .filter((p: any) => p.stock !== 0)
+        .sort((a: any, b: any) => a.price - b.price)
+        .slice(0, 2)
+    : [];
+
+  const handleAddSuggestion = (product: any) => {
+    addToCart({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      quantity: 1,
+      size: (product.sizes && product.sizes[0]) || undefined,
+      imageUrl: product.imageUrl || (product.images && product.images[0]),
+      stock: product.stock,
+    });
+  };
 
   if (items.length === 0) {
     return (
@@ -143,6 +187,32 @@ export default function Cart() {
                   {isFreeShipping ? t('شحن مجاني') : formatPrice(shippingFee)}
                 </span>
               </div>
+
+              {gapSuggestions.length > 0 && (
+                <div className="rounded-2xl bg-emerald-50/60 border border-emerald-100 p-4">
+                  <p className="text-sm font-bold text-emerald-700 mb-3">{t('أضف واحداً واحصل على الشحن مجاناً')}</p>
+                  <div className="space-y-3">
+                    {gapSuggestions.map((product: any) => (
+                      <div key={product.id} className="flex items-center gap-3">
+                        {product.imageUrl && (
+                          <img src={product.imageUrl} alt={product.name} width="48" height="64" loading="lazy" className="w-12 h-16 object-cover rounded-lg shrink-0" />
+                        )}
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium text-on-surface truncate">{product.name}</p>
+                          <p className="text-sm text-tertiary font-bold">{formatPrice(product.price)}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleAddSuggestion(product)}
+                          className="px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:opacity-90 transition-opacity shrink-0"
+                        >
+                          {t('أضف')}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
               
               <div className="h-px bg-outline-variant/20 w-full my-3" />
               
