@@ -131,7 +131,32 @@ export default function Cart() {
             className="bg-white p-8 rounded-[32px] shadow-luxury h-fit sticky top-24 border border-outline-variant/10"
           >
             <h3 className="font-serif text-2xl text-primary mb-6">{t('ملخص الطلب')}</h3>
-            
+                        {settings.freeShippingThreshold > 0 && (
+              <div className="mb-6">
+                {total >= settings.freeShippingThreshold ? (
+                  <>
+                    <p className="text-sm font-bold text-emerald-600">{t('مبروك! شحنك مجاني')}</p>
+                    <p className="text-xs text-on-surface/50 mt-1">{t('وفّرت')} {formatPrice(settings.shippingFee)} {t('في الشحن على هذا الطلب')}</p>
+                    <div className="mt-2 h-2 bg-surface-container-low rounded-full overflow-hidden">
+                      <div className="h-full bg-emerald-500 rounded-full" style={{ width: '100%' }} />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-sm text-on-surface/70">
+                      {t('أضف')} <span className="font-bold text-primary">{formatPrice(settings.freeShippingThreshold - total)}</span> {t('واحصل على الشحن مجاناً')}
+                    </p>
+                    <div className="mt-2 h-2 bg-surface-container-low rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-emerald-500 rounded-full transition-all"
+                        style={{ width: `${Math.min(100, (total / settings.freeShippingThreshold) * 100)}%` }}
+                      />
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+
             <div className="space-y-4 mb-6">
               <div className="flex justify-between text-on-surface/60 text-sm">
                 <span>{t('المجموع الفرعي')}</span>
