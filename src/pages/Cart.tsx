@@ -71,13 +71,17 @@ export default function Cart() {
                     transition={{ delay: index * 0.05 }}
                     className="flex items-center gap-6 group bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/10"
                   >
-                    <img
-                      src={item.imageUrl || `https://picsum.photos/seed/${item.id}/200/260`}
-                      alt={`${t('عطر')} ${item.name}`}
-                      className="w-24 h-32 object-cover rounded-xl bg-surface-container-low shadow-sm"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                    />
+                    {item.imageUrl && (
+                      <img
+                        src={item.imageUrl}
+                        alt={`${t('عطر')} ${item.name}`}
+                        width="96"
+                        height="128"
+                        className="w-24 h-32 object-cover rounded-xl bg-surface-container-low shadow-sm"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                      />
+                    )}
                     <div className="flex-1 min-w-0">
                       <h3 className="font-serif text-lg md:text-xl text-primary truncate">{item.name}</h3>
                       {item.size && (

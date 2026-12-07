@@ -580,7 +580,17 @@ export default function Checkout() {
             <div className="border border-gray-200 rounded-xl divide-y divide-gray-100 overflow-hidden">
               {items.map(item => (
                 <div key={item.cartItemId || item.id} className="flex justify-between items-center gap-3 px-4 py-3 text-sm">
-                  <div className="min-w-0">
+                  {item.imageUrl && (
+                    <img
+                      src={item.imageUrl}
+                      alt={`عطر ${item.name}`}
+                      width="56"
+                      height="56"
+                      className="w-14 h-14 object-cover rounded-lg bg-slate-100 shrink-0"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
                     <span className="font-medium text-slate-800">{item.name}</span>
                     {item.size && (
                       <span className="mr-2 text-xs text-slate-500 font-semibold bg-slate-100 px-2 py-0.5 rounded">
