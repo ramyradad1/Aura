@@ -764,7 +764,7 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
       ${namedCards(products, [
         { name: 'Aura Rose', inspired: 'Baccarat Rouge 540', desc: 'عطر زهري فاخر بالزعفران والياسمين وخشب العنبر. الأكثر مبيعاً.' },
         { name: 'Aura Blanc', inspired: 'Chanel No. 5', desc: 'عطر كلاسيكي أنيق بالألدهيدات واليلانغ يلانغ والورد. أناقة لا تُقاوم.' },
-        { name: 'Aura Gold', inspired: 'YSL Libre', desc: 'عطر حديث وجريء بزهر البرتقال واللافندر والفانيليا. مثالي للمرأة العصرية.' },
+        { name: 'Aura Gold', inspired: 'Amouage Reflection', desc: 'عطر للجنسين بإكليل الجبل والفلفل الأحمر وجذور السوسن والياسمين، بقاعدة خشب الصندل ونجيل الهند.' },
       ])}
       ${faqHtml(womenFaq)}`,
     jsonLd: [faqSchema(womenFaq)],
