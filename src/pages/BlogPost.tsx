@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, Clock, Tag, Share2 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { blogArticles } from './Blog';
+import { parseBlogBlocks } from '../lib/blogBlocks';
 import React from 'react';
 
 // Internal linking: maps product names and SEO keywords to their shop categories
@@ -133,9 +134,58 @@ export default function BlogPost() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: idx * 0.05 }}
-            className="text-on-surface/80 leading-loose text-base whitespace-pre-line"
+            className="space-y-4"
           >
-            {renderWithProductLinks(paragraph)}
+            {parseBlogBlocks(paragraph).map((block, blockIdx) => {
+              if (block.kind === 'h2') {
+                return (
+                  <h2 key={blockIdx} className="text-2xl font-serif text-primary pt-2">
+                    {block.text}
+                  </h2>
+                );
+              }
+              if (block.kind === 'h3') {
+                return (
+                  <h3 key={blockIdx} className="text-xl font-serif text-primary pt-1">
+                    {block.text}
+                  </h3>
+                );
+              }
+              if (block.kind === 'table') {
+                const [head, ...body] = block.rows;
+                return (
+                  <div key={blockIdx} className="overflow-x-auto">
+                    <table className="w-full text-sm border border-outline-variant/20 rounded-lg overflow-hidden">
+                      <thead className="bg-surface-container-low">
+                        <tr>
+                          {head.map((cell, cellIdx) => (
+                            <th key={cellIdx} className="p-3 text-right font-bold text-primary">
+                              {cell}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {body.map((row, rowIdx) => (
+                          <tr key={rowIdx} className="border-t border-outline-variant/15">
+                            {row.map((cell, cellIdx) => (
+                              <td key={cellIdx} className="p-3 align-top">
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
+              return (
+                <div key={blockIdx} className="text-on-surface/80 leading-loose text-base whitespace-pre-line">
+                  {renderWithProductLinks(block.text)}
+                </div>
+              );
+            })}
           </motion.div>
         ))}
 
