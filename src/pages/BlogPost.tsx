@@ -67,7 +67,7 @@ export default function BlogPost() {
     description: article.excerpt,
     image: `https://www.aura-perfumes.online${article.image}`,
     datePublished: article.date,
-    dateModified: article.date,
+    dateModified: article.updated || article.date,
     author: {
       '@type': 'Organization',
       name: 'Aura Perfumes',
@@ -108,6 +108,9 @@ export default function BlogPost() {
               <span className="flex items-center gap-1"><Tag className="h-3 w-3" />{article.category}</span>
               <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{article.readTime}</span>
               <span>{new Date(article.date).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+              {article.updated && (
+                <span>آخر تحديث: {new Date(article.updated).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+              )}
             </div>
             <h1 className="text-3xl md:text-5xl font-serif text-white leading-tight">{article.title}</h1>
           </motion.div>
