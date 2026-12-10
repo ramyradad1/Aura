@@ -103,18 +103,22 @@ export default function PerfumeCard({
         {/* Image Container */}
         <div className="w-full aspect-4/5 bg-white rounded-2xl overflow-hidden mb-4 relative shadow-sm border border-outline-variant/10 transition-all duration-500 group-hover:shadow-glow group-hover:shadow-primary/20">
           <Link to={`/perfume/${generateProductSlug(name, id)}`} className="block w-full h-full">
-            <img 
-              src={imageUrl || `https://picsum.photos/seed/${id}/400/500`} 
-              alt={`${name} — عطر مستوحى من ${inspiredBy} | Aura Perfumes`} 
-              className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
-                isOutOfStock ? 'grayscale opacity-75' : ''
-              }`}
-              referrerPolicy="no-referrer"
-              loading="lazy"
-              decoding="async"
-              width={400}
-              height={500}
-            />
+            {imageUrl ? (
+              <img 
+                src={imageUrl} 
+                alt={`${name} — عطر مستوحى من ${inspiredBy} | Aura Perfumes`} 
+                className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+                  isOutOfStock ? 'grayscale opacity-75' : ''
+                }`}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
+                width={400}
+                height={500}
+              />
+            ) : (
+              <div className="w-full h-full bg-surface-container-low" aria-hidden="true" />
+            )}
           </Link>
 
           {/* Out of Stock Ribbon */}

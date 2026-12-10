@@ -74,12 +74,16 @@ export default function QuickViewModal({ perfume, isOpen, onClose }: QuickViewMo
             </button>
 
             <div className="md:w-1/2 h-64 md:h-auto bg-surface-container-low">
-              <img
-                src={perfume.imageUrl || perfume.images?.[0] || `https://picsum.photos/seed/${perfume.id}/400/500`}
-                alt={perfume.name}
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
+              {perfume.imageUrl || perfume.images?.[0] ? (
+                <img
+                  src={perfume.imageUrl || perfume.images?.[0]}
+                  alt={perfume.name}
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <div className="w-full h-full" aria-hidden="true" />
+              )}
             </div>
 
             <div className="md:w-1/2 p-8 flex flex-col justify-center text-right">
