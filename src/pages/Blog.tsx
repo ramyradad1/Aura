@@ -38,7 +38,7 @@ export const blogArticles: BlogArticle[] = [
     ],
     category: 'عطور رجالية',
     date: '2026-12-10',
-    updated: '2026-12-09',
+    updated: '2026-12-10',
     readTime: '8 دقائق',
     keywords: 'عطور رجالي, أفضل عطور رجالية 2026, عطور رجالية مصر, عطور خشبية, عطر كريد أفينتوس, برفانات رجالي, احسن برفان رجالي',
     image: '/images/category_men.png',
