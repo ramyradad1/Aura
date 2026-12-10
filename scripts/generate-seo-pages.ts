@@ -24,6 +24,7 @@ import {
   productUrl,
   type CatalogProduct,
 } from './seo-data';
+import { parseBlogBlocks } from '../src/lib/blogBlocks';
 
 interface BlogArticle {
   slug: string;
@@ -371,9 +372,30 @@ function blogIndexBody(articles: BlogArticle[]): string {
     </ul>`;
 }
 
+function blogBlockHtml(block: ReturnType<typeof parseBlogBlocks>[number], products: CatalogProduct[]): string {
+  if (block.kind === 'h2') return `<h2>${esc(block.text)}</h2>`;
+  if (block.kind === 'h3') return `<h3>${esc(block.text)}</h3>`;
+  if (block.kind === 'table') {
+    const cellStyle = 'padding:8px 10px;border:1px solid rgba(0,0,0,0.12);text-align:right;vertical-align:top';
+    const [head, ...rows] = block.rows;
+    const headHtml = `<thead><tr>${head
+      .map((cell) => `<th style="${cellStyle};font-weight:700">${esc(cell)}</th>`)
+      .join('')}</tr></thead>`;
+    const bodyHtml = rows.length
+      ? `<tbody>${rows
+          .map((row) => `<tr>${row.map((cell) => `<td style="${cellStyle}">${esc(cell)}</td>`).join('')}</tr>`)
+          .join('')}</tbody>`
+      : '';
+    return `<table style="width:100%;border-collapse:collapse;margin:1rem 0">${headHtml}${bodyHtml}</table>`;
+  }
+  // Unknown block kinds and plain text both land here, so nothing is dropped.
+  return `<p>${linkProductNames(esc(block.text).replace(/\n/g, '<br>'), products)}</p>`;
+}
+
 function blogPostBody(article: BlogArticle, products: CatalogProduct[]): string {
   const body = article.content
-    .map((paragraph) => `<p>${linkProductNames(esc(paragraph).replace(/\n/g, '<br>'), products)}</p>`)
+    .flatMap((paragraph) => parseBlogBlocks(paragraph))
+    .map((block) => blogBlockHtml(block, products))
     .join('\n');
   return `<article>
     <p><a href="/blog">المدونة</a> — ${esc(article.category)} — ${esc(article.readTime)}</p>
