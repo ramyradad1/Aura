@@ -1,10 +1,10 @@
 # Aura Perfumes
 
-> Aura Perfumes is an online perfume store specializing in high-quality inspired fragrances. We offer luxury-inspired perfumes for men, women, and unisex at affordable prices with long-lasting performance.
+> Aura Perfumes is an online perfume store specializing in high-quality inspired fragrances. We offer luxury-inspired perfumes for men, women, and unisex at affordable prices.
 
 ## About
 
-Aura Perfumes (أورا بيرفيومز) is an online fragrance retailer that creates inspired versions of world-renowned designer and niche perfumes. Our mission is to make luxury scents accessible to everyone without compromising on quality, longevity, or packaging.
+Aura Perfumes (أورا بيرفيومز) is an online fragrance retailer that creates inspired versions of world-renowned designer and niche perfumes. Our mission is to make luxury scents accessible to everyone without compromising on quality or packaging.
 
 ## What We Offer
 
@@ -16,7 +16,7 @@ Aura Perfumes (أورا بيرفيومز) is an online fragrance retailer that c
 
 ## Key Features
 
-- High-quality inspired perfumes with long-lasting performance
+- High-quality inspired perfumes at Eau de Parfum concentration
 - Affordable luxury pricing in EGP (ج.م)
 - Interactive perfume finder quiz
 - Perfume comparison page
@@ -53,7 +53,7 @@ Inspired perfumes are fragrances crafted to smell similar to popular designer an
 
 ### How long do Aura Perfumes last?
 
-Our perfumes are formulated for high longevity, typically lasting 8-12 hours on skin and even longer on fabric.
+Our perfumes are Eau de Parfum concentration. How long a fragrance lasts varies by skin type, weather, and application method.
 
 ### What sizes are available?
 

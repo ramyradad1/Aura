@@ -4,6 +4,7 @@
  */
 import { writeFileSync } from 'fs';
 import { resolve } from 'path';
+import { execSync } from 'child_process';
 import {
   SITE_URL,
   STATIC_PAGES,
@@ -12,6 +13,63 @@ import {
   productUrl,
   type CatalogProduct,
 } from './seo-data';
+
+// Source files whose last content change dates each static page. Used for honest
+// <lastmod> values instead of stamping every URL with the build date.
+const PAGE_SOURCES: Record<string, string[]> = {
+  '/': ['src/pages/Home.tsx'],
+  '/shop/all': ['src/pages/Shop.tsx'],
+  '/shop/men': ['src/pages/Shop.tsx'],
+  '/shop/women': ['src/pages/Shop.tsx'],
+  '/shop/unisex': ['src/pages/Shop.tsx'],
+  '/ai-studio': ['src/pages/AIStudio.tsx'],
+  '/quiz': ['src/pages/PerfumeQuiz.tsx'],
+  '/compare': ['src/pages/Compare.tsx'],
+  '/about': ['src/pages/About.tsx'],
+  '/contact': ['src/pages/Contact.tsx'],
+  '/privacy': ['src/pages/Privacy.tsx'],
+  '/terms': ['src/pages/Terms.tsx'],
+  '/refund': ['src/pages/Refund.tsx'],
+  '/blog': ['src/pages/Blog.tsx', 'src/pages/BlogPost.tsx'],
+  '/مقارنة-العطور': ['src/pages/PerfumeComparison.tsx'],
+  '/عطور-رجالي-مصر': ['src/pages/LandingMenPerfumes.tsx'],
+  '/عطور-نسائية-فاخرة': ['src/pages/LandingWomenPerfumes.tsx'],
+  '/عطور-هدايا': ['src/pages/LandingGiftPerfumes.tsx'],
+};
+
+// Last git commit date (YYYY-MM-DD) that touched any of the given paths, or
+// undefined when git history is unavailable (e.g. a shallow CI clone).
+function gitLastmod(paths: string[]): string | undefined {
+  for (const p of paths) {
+    try {
+      const out = execSync(`git log -1 --format=%cs -- "${p}"`, {
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+        .toString()
+        .trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(out)) return out;
+    } catch {
+      // keep trying fallbacks
+    }
+  }
+  return undefined;
+}
+
+// Blog articles live inside the SEO page generator, so they date with it.
+const CONTENT_SOURCES = ['scripts/generate-seo-pages.ts', 'scripts/seo-data.ts'];
+
+function staticPageLastmod(path: string, fallback: string): string {
+  const sources = PAGE_SOURCES[path];
+  if (sources) {
+    const d = gitLastmod(sources);
+    if (d) return d;
+  }
+  if (path.startsWith('/blog/')) {
+    const d = gitLastmod(CONTENT_SOURCES);
+    if (d) return d;
+  }
+  return gitLastmod(['src/pages']) || fallback;
+}
 
 function formatDate(date?: unknown): string {
   if (date && typeof date === 'object' && 'toDate' in date && typeof (date as { toDate: () => Date }).toDate === 'function') {
@@ -70,7 +128,8 @@ async function generateSitemap() {
 `;
 
   for (const page of STATIC_PAGES) {
-    xml += urlEntry(`${SITE_URL}${page.path}`, today, page.changefreq, page.priority);
+    const lastmod = staticPageLastmod(page.path, today);
+    xml += urlEntry(`${SITE_URL}${page.path}`, lastmod, page.changefreq, page.priority);
   }
 
   for (const product of products) {
