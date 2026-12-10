@@ -150,7 +150,7 @@ export default function Home() {
     ],
   };
 
-  const [catalogPerfumes, setCatalogPerfumes] = useState<any[]>([]);
+  const [catalogPerfumes, setCatalogPerfumes] = useState<any[]>(mockPerfumes);
 
   useEffect(() => {
     const fetchPerfumes = async () => {
