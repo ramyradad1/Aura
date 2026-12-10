@@ -18,6 +18,7 @@ export default function Cart() {
   if (items.length === 0) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center bg-surface px-4" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+<SEOHead title={t('سلة التسوق')} description={t('سلة التسوق الخاصة بك في Aura Perfumes')} noindex={true} />
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -26,7 +27,7 @@ export default function Cart() {
           <div className="w-28 h-28 bg-surface-container-low rounded-full flex items-center justify-center mb-8 mx-auto">
             <ShoppingBag className="w-12 h-12 text-outline" />
           </div>
-          <h2 className="text-3xl font-serif text-primary mb-4">{t('سلة التسوق فارغة')}</h2>
+          <h1 className="text-3xl font-serif text-primary mb-4">{t('سلة التسوق فارغة')}</h1>
           <p className="text-on-surface/50 mb-10 text-center max-w-md leading-relaxed font-light">
             {t('يبدو أنك لم تقم بإضافة أي عطور إلى سلة التسوق الخاصة بك حتى الآن.')}
           </p>
