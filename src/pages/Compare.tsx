@@ -73,6 +73,54 @@ export default function Compare() {
           )}
         </div>
 
+        {/* Sourced price comparison: every number here comes from the men's 2026 guide, with its source and check date */}
+        <div className="mb-10 overflow-x-auto rounded-2xl border border-primary/15 bg-surface-container-low/40">
+          <table className="w-full text-sm text-right">
+            <caption className="p-4 text-base font-serif text-primary text-right">سعر عطور Aura مقابل سعر العطر الأصلي في مصر</caption>
+            <thead>
+              <tr className="text-on-surface-variant">
+                <th scope="col" className="p-3 font-semibold">العطر</th>
+                <th scope="col" className="p-3 font-semibold">سعر Aura</th>
+                <th scope="col" className="p-3 font-semibold">مستوحى من</th>
+                <th scope="col" className="p-3 font-semibold">سعر الأصل في مصر</th>
+                <th scope="col" className="p-3 font-semibold">المصدر وتاريخ التحقق</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-primary/10">
+                <th scope="row" className="p-3 font-medium">Aura Noir</th>
+                <td className="p-3">120 ج.م</td>
+                <td className="p-3">Creed Aventus</td>
+                <td className="p-3">19,000 إلى 23,250 ج.م لـ100 مل</td>
+                <td className="p-3 text-on-surface-variant">جراند سيلاج 19,000 مع العلبة، وصيدلية مي 23,250 — 7 ديسمبر 2026</td>
+              </tr>
+              <tr className="border-t border-primary/10">
+                <th scope="row" className="p-3 font-medium">Aura Bleu</th>
+                <td className="p-3">110 ج.م</td>
+                <td className="p-3">Bleu de Chanel EDP</td>
+                <td className="p-3">12,975 ج.م لـ EDP 100 مل، و15,937 ج.م لـ Parfum 100 مل</td>
+                <td className="p-3 text-on-surface-variant">دليل أسعار رامفا — 7 ديسمبر 2026</td>
+              </tr>
+              <tr className="border-t border-primary/10">
+                <th scope="row" className="p-3 font-medium">Aura Oud</th>
+                <td className="p-3">150 ج.م</td>
+                <td className="p-3">Tom Ford Oud Wood</td>
+                <td className="p-3">17,305 إلى 23,845 ج.م لـ100 مل</td>
+                <td className="p-3 text-on-surface-variant">سويت كير 17,305، صيدلية مي 21,855، بلوم فارماسي 23,845 — 9 ديسمبر 2026</td>
+              </tr>
+              <tr className="border-t border-primary/10">
+                <th scope="row" className="p-3 font-medium">Aura Gold</th>
+                <td className="p-3">130 ج.م</td>
+                <td className="p-3">Amouage Reflection Man</td>
+                <td className="p-3">20,790 ج.م لـ100 مل (قبل التخفيض 23,100)</td>
+                <td className="p-3 text-on-surface-variant">رامفا — 9 ديسمبر 2026</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="px-4 pb-4 text-xs text-on-surface-variant leading-relaxed">
+            أسعار Aura من كتالوج المتجر في 9 ديسمبر 2026. الأسعار تتغير، وسعر صفحة المنتج وقت الطلب هو المرجع النهائي. عطور Aura مستوحاة من عطور عالمية معروفة وليست نسخاً مطابقة لها.
+          </p>
+        </div>
         {loading ? (
           <div className="flex justify-center items-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
