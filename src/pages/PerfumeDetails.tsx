@@ -192,7 +192,7 @@ export default function PerfumeDetails() {
     );
   }
 
-  const allImages = perfume.images || [perfume.imageUrl || `https://picsum.photos/seed/${perfume.id}/800/800`];
+  const allImages: string[] = perfume.images && perfume.images.length > 0 ? perfume.images : perfume.imageUrl ? [perfume.imageUrl] : [];
   const avgRating = reviews.length > 0 ? (reviews.reduce((sum: number, r: any) => sum + r.rating, 0) / reviews.length).toFixed(1) : 0;
 
   const categoryLabel = perfume.category === 'men' ? t('عطور رجالية') : perfume.category === 'women' ? t('عطور نسائية') : t('عطور للجنسين');
@@ -324,14 +324,18 @@ export default function PerfumeDetails() {
                   transition={{ duration: 0.4 }}
                   className="aspect-square bg-white rounded-lg overflow-hidden shadow-luxury group"
                 >
-                  <img 
-                    src={selectedImage || allImages[0]} 
-                    alt={`${perfume.name} — عطر مستوحى من ${perfume.inspiredBy}`} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    referrerPolicy="no-referrer"
-                    itemProp="image"
-                    loading="eager"
-                  />
+                  {selectedImage || allImages[0] ? (
+                    <img 
+                      src={selectedImage || allImages[0]} 
+                      alt={`${perfume.name} — عطر مستوحى من ${perfume.inspiredBy}`} 
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                      itemProp="image"
+                      loading="eager"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-surface-container-low" aria-hidden="true" />
+                  )}
                 </motion.div>
               </AnimatePresence>
               
@@ -822,11 +826,15 @@ export default function PerfumeDetails() {
             dir={dir}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <img
-                src={selectedImage || (perfume.images && perfume.images[0]) || perfume.imageUrl || `https://picsum.photos/seed/${perfume.id}/80/80`}
-                alt=""
-                className="w-12 h-12 rounded-xl object-cover bg-surface-container-low shrink-0 border border-outline-variant/10"
-              />
+              {selectedImage || (perfume.images && perfume.images[0]) || perfume.imageUrl ? (
+                <img
+                  src={selectedImage || (perfume.images && perfume.images[0]) || perfume.imageUrl}
+                  alt=""
+                  className="w-12 h-12 rounded-xl object-cover bg-surface-container-low shrink-0 border border-outline-variant/10"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-xl bg-surface-container-low shrink-0 border border-outline-variant/10" aria-hidden="true" />
+              )}
               <div className="min-w-0">
                 <p className="text-xs font-bold text-primary truncate">{perfume.name}</p>
                 <div className="flex items-center gap-2 mt-0.5">
