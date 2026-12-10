@@ -32,6 +32,7 @@ interface BlogArticle {
   content: string[];
   category: string;
   date: string;
+  updated?: string;
   readTime: string;
   image: string;
   keywords: string;
@@ -392,7 +393,7 @@ function blogSchema(article: BlogArticle) {
     description: article.excerpt,
     image: absoluteUrl(article.image),
     datePublished: article.date,
-    dateModified: article.date,
+    dateModified: article.updated || article.date,
     inLanguage: 'ar',
     keywords: article.keywords,
     author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
@@ -439,6 +440,7 @@ function loadBlogArticles(): BlogArticle[] {
       content,
       category: pick('category'),
       date: pick('date'),
+      updated: pick('updated') || undefined,
       readTime: pick('readTime'),
       image: pick('image'),
       keywords: pick('keywords'),
