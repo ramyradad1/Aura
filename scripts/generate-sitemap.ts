@@ -22,7 +22,6 @@ const PAGE_SOURCES: Record<string, string[]> = {
   '/shop/men': ['src/pages/Shop.tsx'],
   '/shop/women': ['src/pages/Shop.tsx'],
   '/shop/unisex': ['src/pages/Shop.tsx'],
-  '/ai-studio': ['src/pages/AIStudio.tsx'],
   '/quiz': ['src/pages/PerfumeQuiz.tsx'],
   '/compare': ['src/pages/Compare.tsx'],
   '/about': ['src/pages/About.tsx'],
