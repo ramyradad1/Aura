@@ -401,7 +401,7 @@ export default function Checkout() {
         <div className="w-24 h-24 bg-[#c4eed0] rounded-full flex items-center justify-center mb-6">
           <CheckCircle className="w-12 h-12 text-[#006d3b]" />
         </div>
-        <h2 className="text-3xl font-serif text-primary mb-4">{t('طلبك جاهز للإرسال — اضغط إرسال في واتساب لتأكيد الطلب')}</h2>
+        <h2 className="text-3xl font-serif text-primary mb-4">{t('طلبك جاهز للإرسال')}</h2>
         <p className="text-on-surface/50 mb-8 text-center max-w-md font-light">
           {t('تم تحويلك إلى واتساب لإرسال تفاصيل الطلب. برجاء إرسال الرسالة لتأكيد الطلب معنا.')}
         </p>
