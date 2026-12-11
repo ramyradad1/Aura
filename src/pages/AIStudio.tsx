@@ -131,6 +131,7 @@ export default function AIStudio() {
         description="استخدم أدوات Aura Perfumes المدعومة بالذكاء الاصطناعي Gemini — صمم زجاجة عطرك، أنشئ فيديو إعلاني، ابحث عن أقرب متجر، واكتشف توجهات العطور العالمية."
         keywords="ذكاء اصطناعي, عطور, تصميم زجاجة عطر, Gemini AI, Aura Perfumes AI Studio"
         ogUrl="/ai-studio"
+        noindex
       />
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
