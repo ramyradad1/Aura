@@ -13,6 +13,8 @@ interface SEOHeadProps {
   noindex?: boolean;
   schema?: object | object[];
   canonicalUrl?: string;
+  locale?: string;
+  hreflangs?: { lang: string; href: string }[];
 }
 
 const SITE_NAME = 'Aura Perfumes';
@@ -30,6 +32,8 @@ export default function SEOHead({
   noindex = false,
   schema,
   canonicalUrl,
+  locale,
+  hreflangs,
 }: SEOHeadProps) {
   const { t, language } = useTranslation();
 
@@ -44,6 +48,12 @@ export default function SEOHead({
 
   const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   const isArabic = language === 'ar';
+  const pageLocale = locale || (isArabic ? 'ar_EG' : 'en_US');
+  const pageHreflangs = hreflangs || [
+    { lang: 'ar-EG', href: canonical },
+    { lang: 'ar', href: canonical },
+    { lang: 'x-default', href: canonical },
+  ];
 
   // Pre-rendered pages ship static head tags (marked data-prerender) for crawlers
   // that do not run JavaScript. Once React Helmet has applied the live tags, drop
@@ -70,9 +80,9 @@ export default function SEOHead({
       <link rel="canonical" href={canonical} />
 
       {/* hreflang */}
-      <link rel="alternate" hrefLang="ar-EG" href={canonical} />
-      <link rel="alternate" hrefLang="ar" href={canonical} />
-      <link rel="alternate" hrefLang="x-default" href={canonical} />
+      {pageHreflangs.map((h) => (
+        <link key={h.lang} rel="alternate" hrefLang={h.lang} href={h.href} />
+      ))}
 
       {/* Geo / Regional tags for Local SEO */}
       <meta name="geo.region" content="EG" />
@@ -85,7 +95,7 @@ export default function SEOHead({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={translatedDesc} />
       <meta property="og:image" content={image} />
-      <meta property="og:locale" content={isArabic ? 'ar_EG' : 'en_US'} />
+      <meta property="og:locale" content={pageLocale} />
       <meta property="og:site_name" content={SITE_NAME} />
 
       {/* Twitter */}
