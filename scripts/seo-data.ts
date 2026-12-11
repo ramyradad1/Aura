@@ -51,7 +51,6 @@ export const STATIC_PAGES: StaticPage[] = [
   { path: '/shop/men', priority: '0.9', changefreq: 'daily' },
   { path: '/shop/women', priority: '0.9', changefreq: 'daily' },
   { path: '/shop/unisex', priority: '0.9', changefreq: 'daily' },
-  { path: '/ai-studio', priority: '0.7', changefreq: 'monthly' },
   { path: '/quiz', priority: '0.7', changefreq: 'monthly' },
   { path: '/compare', priority: '0.5', changefreq: 'monthly' },
   { path: '/about', priority: '0.6', changefreq: 'monthly' },

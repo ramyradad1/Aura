@@ -883,6 +883,7 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
 
   pages.push({
     path: '/ai-studio',
+    noindex: true,
     title: `ستوديو الذكاء الاصطناعي | ${SITE_NAME}`,
     description: 'استخدم الذكاء الاصطناعي لاكتشاف العطور المناسبة لك. توصيات مخصصة بناءً على تفضيلاتك.',
     h1: 'ستوديو Aura للذكاء الاصطناعي',
