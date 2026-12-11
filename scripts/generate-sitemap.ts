@@ -32,6 +32,7 @@ const PAGE_SOURCES: Record<string, string[]> = {
   '/refund': ['src/pages/Refund.tsx'],
   '/blog': ['src/pages/Blog.tsx', 'src/pages/BlogPost.tsx'],
   '/مقارنة-العطور': ['src/pages/PerfumeComparison.tsx'],
+  '/noir-vs-creed-aventus': ['src/pages/NoirVsAventus.tsx'],
   '/عطور-رجالي-مصر': ['src/pages/LandingMenPerfumes.tsx'],
   '/عطور-نسائية-فاخرة': ['src/pages/LandingWomenPerfumes.tsx'],
   '/عطور-هدايا': ['src/pages/LandingGiftPerfumes.tsx'],
@@ -83,10 +84,10 @@ function escapeXml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function urlEntry(rawLoc: string, lastmod: string, changefreq: string, priority: string, image?: { loc: string; title: string; caption: string }): string {
+function urlEntry(rawLoc: string, lastmod: string, changefreq: string, priority: string, image?: { loc: string; title: string; caption: string }, hreflangs?: string[]): string {
   // Percent-encode non-ASCII paths (Arabic slugs); Search Console flags raw Arabic in <loc> as invalid.
   const loc = new URL(rawLoc).href;
-  const links = ['ar-EG', 'ar', 'x-default']
+  const links = (hreflangs || ['ar-EG', 'ar', 'x-default'])
     .map((lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${loc}" />`)
     .join('\n');
   const imageXml = image
@@ -129,7 +130,7 @@ async function generateSitemap() {
 
   for (const page of STATIC_PAGES) {
     const lastmod = staticPageLastmod(page.path, today);
-    xml += urlEntry(`${SITE_URL}${page.path}`, lastmod, page.changefreq, page.priority);
+    xml += urlEntry(`${SITE_URL}${page.path}`, lastmod, page.changefreq, page.priority, undefined, page.hreflangs);
   }
 
   for (const product of products) {
