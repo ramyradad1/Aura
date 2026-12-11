@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
+import { useCart, type CartItem } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from '../context/TranslationContext';
 import { collection, addDoc, getDocs, query, where } from 'firebase/firestore';
@@ -107,7 +107,7 @@ function sanitizePhone(raw: string): string {
 
 export default function Checkout() {
   const { language, t } = useTranslation();
-  const { items, total, clearCart } = useCart();
+  const { items, total, clearCart, addToCart } = useCart();
   const { user } = useAuth();
   const { settings, getShippingFee, formatPrice } = useStoreSettings();
   const navigate = useNavigate();
@@ -134,6 +134,10 @@ export default function Checkout() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
   const [whatsappLink, setWhatsappLink] = useState('');
+  // Restorable copy of the cart, saved just before clearCart() so a
+  // customer who closes WhatsApp without sending can restore the cart
+  // from the success screen instead of losing the order.
+  const [savedCart, setSavedCart] = useState<CartItem[]>([]);
 
   // Coupon state
   const [couponInput, setCouponInput] = useState('');
@@ -359,6 +363,15 @@ export default function Checkout() {
 
     setWhatsappLink(link);
     setSuccess(true);
+    // Save a restorable copy BEFORE clearing: the order does not exist
+    // until the customer presses send in WhatsApp, so closing WhatsApp
+    // without sending must not destroy the cart.
+    try {
+      localStorage.setItem('aura-pending-order-cart', JSON.stringify({ items, savedAt: new Date().toISOString() }));
+    } catch {
+      // Best-effort only: a missing snapshot must not block the order.
+    }
+    setSavedCart(items);
     clearCart();
     setLoading(false);
 
@@ -371,16 +384,32 @@ export default function Checkout() {
     }
   };
 
+  const handleRestoreCart = () => {
+    savedCart.forEach(item => addToCart(item));
+    try {
+      localStorage.removeItem('aura-pending-order-cart');
+    } catch {
+      // Best-effort only.
+    }
+    setSavedCart([]);
+    navigate('/cart');
+  };
+
   if (success) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center bg-surface px-4" dir={isRTL ? 'rtl' : 'ltr'}>
         <div className="w-24 h-24 bg-[#c4eed0] rounded-full flex items-center justify-center mb-6">
           <CheckCircle className="w-12 h-12 text-[#006d3b]" />
         </div>
-        <h2 className="text-3xl font-serif text-primary mb-4">{t('تم تجهيز طلبك!')}</h2>
+        <h2 className="text-3xl font-serif text-primary mb-4">{t('طلبك جاهز للإرسال — اضغط إرسال في واتساب لتأكيد الطلب')}</h2>
         <p className="text-on-surface/50 mb-8 text-center max-w-md font-light">
           {t('تم تحويلك إلى واتساب لإرسال تفاصيل الطلب. برجاء إرسال الرسالة لتأكيد الطلب معنا.')}
         </p>
+        {savedCart.length > 0 && (
+          <p className="text-on-surface/50 mb-4 text-center max-w-md font-light text-sm">
+            {t('إذا أغلقت واتساب دون إرسال الرسالة، يمكنك استعادة سلتك من هنا ثم إرسال الطلب مجدداً.')}
+          </p>
+        )}
         <div className="flex flex-col sm:flex-row gap-3">
           {whatsappLink && (
             <a
@@ -392,6 +421,14 @@ export default function Checkout() {
               <MessageCircle className="w-4 h-4" />
               {t('إرسال الطلب على واتساب')}
             </a>
+          )}
+          {savedCart.length > 0 && (
+            <button
+              onClick={handleRestoreCart}
+              className="px-8 py-3 bg-white text-primary border border-primary font-bold rounded-xl hover:opacity-90 transition-opacity uppercase tracking-widest text-xs shadow-lg cursor-pointer"
+            >
+              {t('استعادة السلة')}
+            </button>
           )}
           <button
             onClick={() => navigate('/')}
