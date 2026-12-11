@@ -42,6 +42,7 @@ export interface StaticPage {
   path: string;
   priority: string;
   changefreq: string;
+  hreflangs?: string[];
 }
 
 export const STATIC_PAGES: StaticPage[] = [
@@ -71,6 +72,7 @@ export const STATIC_PAGES: StaticPage[] = [
   { path: '/عطور-نسائية-فاخرة', priority: '0.9', changefreq: 'weekly' },
   { path: '/عطور-هدايا', priority: '0.9', changefreq: 'weekly' },
   { path: '/مقارنة-العطور', priority: '0.8', changefreq: 'monthly' },
+  { path: '/noir-vs-creed-aventus', priority: '0.8', changefreq: 'monthly', hreflangs: ['en', 'x-default'] },
 ];
 
 function asProduct(raw: Record<string, unknown>): CatalogProduct | null {
