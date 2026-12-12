@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { Trash2, ArrowRight, Minus, Plus, ShoppingBag, ShieldCheck } from 'lucide-react';
+import { Trash2, ArrowRight, Minus, Plus, ShoppingBag, ShieldCheck, RotateCcw, Truck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import SEOHead from '../components/SEOHead';
 import { useTranslation } from '../context/TranslationContext';
 import { useStoreSettings } from '../context/StoreSettingsContext';
+import { generateProductSlug } from '../utils/slugUtils';
+import { mockPerfumes } from '../data/mockData';
 
 export default function Cart() {
   const { language, t } = useTranslation();
@@ -37,6 +39,25 @@ export default function Cart() {
           >
             {t('بدء التسوق')} <ArrowRight className={`h-5 w-5 ${language === 'ar' ? 'rotate-180' : ''}`} />
           </Link>
+          <p className="mt-12 mb-4 text-sm font-bold text-primary">{t('ممكن يعجبك كمان')}</p>
+          <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-2xl mx-auto">
+            {mockPerfumes.slice(0, 3).map((perfume) => (
+              <Link
+                key={perfume.id}
+                to={`/perfume/${generateProductSlug(perfume.name, perfume.id)}`}
+                className="block bg-white rounded-2xl shadow-sm border border-outline-variant/10 overflow-hidden hover:shadow-md transition-shadow"
+              >
+                <img
+                  src={perfume.imageUrl}
+                  alt={`${t('عطر')} ${perfume.name}`}
+                  className="w-full h-28 sm:h-36 object-cover bg-surface-container-low"
+                  loading="lazy"
+                />
+                <span className="block px-3 pt-3 font-serif text-sm sm:text-base text-primary truncate">{perfume.name}</span>
+                <span className="block px-3 pb-3 text-xs text-on-surface/50 font-mono">{formatPrice(perfume.price)}</span>
+              </Link>
+            ))}
+          </div>
         </motion.div>
       </div>
     );
@@ -72,15 +93,21 @@ export default function Cart() {
                     transition={{ delay: index * 0.05 }}
                     className="flex items-center gap-6 group bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/10"
                   >
-                    <img
-                      src={item.imageUrl || `https://picsum.photos/seed/${item.id}/200/260`}
-                      alt={`${t('عطر')} ${item.name}`}
-                      className="w-24 h-32 object-cover rounded-xl bg-surface-container-low shadow-sm"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                    />
+                    <Link to={`/perfume/${generateProductSlug(item.name, item.id)}`} className="shrink-0">
+                      <img
+                        src={item.imageUrl || `https://picsum.photos/seed/${item.id}/200/260`}
+                        alt={`${t('عطر')} ${item.name}`}
+                        className="w-24 h-32 object-cover rounded-xl bg-surface-container-low shadow-sm"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                      />
+                    </Link>
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-serif text-lg md:text-xl text-primary truncate">{item.name}</h3>
+                      <h3 className="font-serif text-lg md:text-xl text-primary truncate">
+                        <Link to={`/perfume/${generateProductSlug(item.name, item.id)}`} className="hover:underline">
+                          {item.name}
+                        </Link>
+                      </h3>
                       {item.size && (
                         <span className="inline-block mt-1 px-2.5 py-0.5 bg-surface-container-low text-primary/70 rounded-md text-xs font-semibold">
                           {item.size}
@@ -94,6 +121,7 @@ export default function Cart() {
                             disabled={item.quantity <= 1}
                             className="p-2 text-primary/60 hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                             title={t('تقليل الكمية')}
+                            aria-label={t('تقليل الكمية')}
                           >
                             <Minus className="w-4 h-4" />
                           </button>
@@ -102,6 +130,7 @@ export default function Cart() {
                             onClick={() => updateQuantity(itemKey, item.quantity + 1)}
                             className="p-2 text-primary/60 hover:text-primary transition-colors"
                             title={t('زيادة الكمية')}
+                            aria-label={t('زيادة الكمية')}
                           >
                             <Plus className="w-4 h-4" />
                           </button>
@@ -113,6 +142,7 @@ export default function Cart() {
                       <motion.button 
                         whileTap={{ scale: 0.85 }}
                         title={t('حذف المنتج')}
+                        aria-label={t('حذف المنتج')}
                         onClick={() => removeFromCart(itemKey)}
                         className="p-2 text-on-surface/30 hover:text-error hover:bg-[#ffdad6]/30 rounded-lg transition-colors"
                       >
@@ -170,9 +200,19 @@ export default function Cart() {
               {t('متابعة التسوق')}
             </Link>
 
-            <div className="mt-6 pt-4 border-t border-outline-variant/15 flex items-center justify-center gap-2 text-xs text-slate-500">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>دفع آمن عند الاستلام وتأكيد عبر واتساب</span>
+            <div className="mt-6 pt-4 border-t border-outline-variant/15 space-y-2 text-xs text-slate-500">
+              <div className="flex items-center justify-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>دفع آمن عند الاستلام وتأكيد عبر واتساب</span>
+              </div>
+              <Link to="/refund" className="flex items-center justify-center gap-2 hover:text-primary hover:underline">
+                <RotateCcw className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>إرجاع خلال 14 يومًا من الاستلام لغير المفتوح بعلبته الأصلية مع الفاتورة</span>
+              </Link>
+              <div className="flex items-center justify-center gap-2">
+                <Truck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>{t('التوصيل')}: {settings.deliveryTimeText}</span>
+              </div>
             </div>
           </motion.div>
         </div>
