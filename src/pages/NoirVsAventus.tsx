@@ -72,7 +72,7 @@ export default function NoirVsAventus() {
     <div className="max-w-4xl mx-auto px-4 py-16" dir="ltr" lang="en">
       <SEOHead
         title="Aura Noir vs Creed Aventus: The Honest Value Test"
-        description="Aura Noir costs 120 EGP. Creed Aventus EDP 100ml costs 28,850 EGP in Egypt. Same fragrance family, never the same experience. The honest numbers."
+        description="Aura Noir costs 120 EGP. Creed Aventus EDP 100ml is 28,850 EGP at Ramfa Beauty, checked 11 Dec 2026. Same family, never the same scent."
         keywords="Creed Aventus dupe, Aura Noir, Aventus alternative, cheap Aventus, Noir vs Aventus"
         ogUrl="/noir-vs-creed-aventus"
         ogType="article"
