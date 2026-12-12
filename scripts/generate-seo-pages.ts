@@ -130,6 +130,7 @@ function navHtml(): string {
     ['/مقارنة-العطور', 'مقارنة العطور'],
     ['/noir-vs-creed-aventus', 'Noir vs Aventus'],
     ['/rose-vs-baccarat-rouge-540', 'Rose vs BR540'],
+    ['/oud-vs-tom-ford-oud-wood', 'Oud vs Oud Wood'],
     ['/about', 'من نحن'],
     ['/contact', 'اتصل بنا'],
   ];
@@ -359,6 +360,54 @@ function roseVsBr540Body(products: CatalogProduct[]): string {
     <section><h2>How to buy Rose</h2><p>Aura Rose costs 95 EGP, in 50ml and 100ml. You can order it from the Aura store or on WhatsApp at +20 103 076 9960. Payment is cash on delivery. Shipping is 90 EGP, and delivery takes 2 to 5 working days in Egypt.</p><p>If the perfume does not suit you, you can return it within 14 days of delivery, as long as it is unopened, in its original packaging, and you have the invoice or proof of purchase. Opened perfumes cannot be returned, except when there is a manufacturing defect. Those are the store’s own terms, and they are the same terms on the <a href="/refund">returns page</a>.</p>${btn}<p><a href="${roseHref}">See Aura Rose — 95 EGP</a></p></section>
     <section><h2>Frequently asked questions</h2>${ROSE_FAQS.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a)}</p>`).join('')}</section>
     <section><h2>Sources</h2><p>Prices checked 12 December 2026: Aura’s own catalog for Rose (95 EGP); Ramfa Beauty (ramfabeauty.com) and Mai Pharmacy (maipharmacy.co) for the originals, read live by Aura’s price monitor. Baccarat Rouge 540 notes as listed by fragrance references; Rose notes from Aura’s catalog. Prices change. Check the store before you buy.</p><p><a href="/shop/women">Shop women’s fragrances</a> · <a href="/noir-vs-creed-aventus">Noir vs Aventus</a> · <a href="/compare">Compare perfumes</a> · <a href="/about">About Aura</a> · <a href="/contact">Contact us</a></p></section>
+  </article>`;
+}
+
+const OUD_FAQS = [
+  {
+    q: 'Is Aura Oud the same perfume as Tom Ford Oud Wood?',
+    a: 'No. Oud is inspired by Tom Ford Oud Wood. It shares the same fragrance family and six of the nine notes listed for the original, but it is a different perfume made by a different house. It is not affiliated with Tom Ford, and it does not smell identical.',
+  },
+  {
+    q: 'How much cheaper is Oud than Oud Wood?',
+    a: 'Oud costs 150 EGP. Tom Ford Oud Wood Eau de Parfum 100ml cost 44,100 EGP at Ramfa Beauty and 21,855 EGP at Mai Pharmacy in Egypt on 12 December 2026. Oud is about 0.34% of the Ramfa price and about 0.69% of the Mai price. The two stores list very different prices for the same bottle, so we give both.',
+  },
+  {
+    q: 'What notes does Aura Oud have?',
+    a: 'Top: rosewood, cardamom. Heart: oud, sandalwood. Base: tonka, amber. These are the six notes in Aura’s own catalog.',
+  },
+  {
+    q: 'What does Oud leave out compared with Oud Wood?',
+    a: 'Three notes: Chinese pepper, vetiver, and vanilla. Chinese pepper is the dry spice in the opening, vetiver is the earthy wood in the heart, and vanilla is part of the warm base. Oud shares the other six listed notes.',
+  },
+  {
+    q: 'Can I return Oud if I do not like it?',
+    a: 'Yes, within 14 days of delivery, if the bottle is unopened and in its original packaging, and you have the invoice or proof of purchase. Opened perfumes cannot be returned unless there is a manufacturing defect.',
+  },
+  {
+    q: 'Where do the original prices on this page come from?',
+    a: 'Ramfa Beauty (ramfabeauty.com) and Mai Pharmacy (maipharmacy.co), checked 12 December 2026. Prices change. The two stores list very different prices for Oud Wood EDP 100ml, 44,100 EGP at Ramfa and 21,855 EGP at Mai, so we list both, with the store, rather than picking one.',
+  },
+];
+
+function oudVsOudWoodBody(products: CatalogProduct[]): string {
+  const oud = findByName(products, 'Aura Oud');
+  const oudHref = oud ? productPath(oud) : '/perfume/aura-oud--3';
+  const btn = '<p><a href="https://wa.me/201030769960?text=Hi%20Aura%20Perfumes%2C%20I%20want%20to%20order%20Aura%20Oud%20(150%20EGP).%20Please%20confirm%20availability%20and%20delivery." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25D366;color:#fff;font-weight:bold;padding:12px 24px;border-radius:12px;text-decoration:none">Order Oud on WhatsApp (150 EGP)</a></p>';
+  return `<article lang="en" dir="ltr">
+    <p>Same fragrance family. Never the same experience. Here are the numbers, the notes, and what to expect. Prices checked 12 December 2026.</p>
+    <section><h2>The short answer</h2><p>Aura Oud costs 150 EGP. Tom Ford Oud Wood Eau de Parfum 100ml costs 44,100 EGP at Ramfa Beauty and 21,855 EGP at Mai Pharmacy in Egypt, checked 12 December 2026. The two stores list very different prices for the same bottle, so this page gives both. Against the Ramfa price, Oud is about 0.34%. Against the Mai price, about 0.69%. Either way, the original costs well over a hundred times what Oud costs. Oud is inspired by Oud Wood. It shares the same fragrance family and six of the nine notes listed for the original. It is not Oud Wood, it is not made by Tom Ford, and it does not smell identical. This page gives you the numbers and the notes so you can decide whether the family resemblance is worth 150 EGP to you.</p></section>
+    ${btn}
+    <p>WhatsApp is our order channel. Cash on delivery.</p>
+    <section><h2>The price, side by side</h2><table><thead><tr><th></th><th>Aura Oud</th><th>Tom Ford Oud Wood</th></tr></thead><tbody><tr><td>Price</td><td>150 EGP</td><td>44,100 EGP at Ramfa; 21,855 EGP at Mai</td></tr><tr><td>Size</td><td>50ml / 100ml</td><td>Eau de Parfum, 100ml</td></tr><tr><td>Where checked</td><td>Aura Perfumes, own price</td><td>Ramfa Beauty and Mai Pharmacy, Egypt</td></tr><tr><td>Checked</td><td>12 December 2026</td><td>12 December 2026</td></tr><tr><td>Ratio</td><td>About 0.34% of the Ramfa price; about 0.69% of the Mai price</td><td>About 294 times Oud at Ramfa; about 146 times at Mai</td></tr></tbody></table><p>Both Oud Wood prices are the Eau de Parfum 100ml bottle, checked on the same day at two Egyptian stores. Ramfa Beauty listed it at 44,100 EGP. Mai Pharmacy listed it at 21,855 EGP. That is a wide gap for the same bottle, and we do not know which listing you would pay, so we list both, with the store, rather than picking one. Prices change. These are the numbers on 12 December 2026.</p></section>
+    <section><h2>What under 1% means</h2><p>Under 1% is not a small discount. It is a different price universe. For the price of one bottle of Oud Wood at Ramfa, you could buy about 294 bottles of Oud. At Mai’s price, one bottle of Oud Wood costs about 146 bottles of Oud. Whichever store you use, the gap is the whole point of an inspired fragrance: the scent family of a famous perfume at a price that does not need a special occasion.</p><p>The gap does not mean Oud is the same perfume for less money. It means Oud gives you the family, the rosewood and cardamom opening, the oud and sandalwood heart, the tonka and amber base, without the original’s exact formula and without its Chinese pepper, vetiver, and vanilla. Whether that trade is worth it depends on what you want the perfume for. If you want the style, the family is enough. If you want the exact original, no inspired version will do, at any price.</p><p>Per millilitre, the gap is the same story. Oud at 150 EGP for 100ml is 1.50 EGP per millilitre. Oud Wood at 44,100 EGP for 100ml is 441 EGP per millilitre at Ramfa, and about 219 EGP per millilitre at Mai’s price. A spray is about a tenth of a millilitre, so one spray of Oud Wood costs about 44 EGP at Ramfa’s price and about 22 EGP at Mai’s, and one spray of Oud costs about 0.15 EGP. The arithmetic does not change the smell. It changes what the smell costs you.</p></section>
+    <section><h2>The notes, side by side</h2><p>A fragrance is its notes. Here are the two lists. Oud’s six notes come from Aura’s own catalog. Oud Wood’s nine come from the fragrance references that list it.</p><p><strong>Oud.</strong> Top: rosewood, cardamom. Heart: oud, sandalwood. Base: tonka, amber.</p><p><strong>Oud Wood.</strong> Top: rosewood, cardamom, Chinese pepper. Heart: oud, sandalwood, vetiver. Base: tonka bean, vanilla, amber.</p><p>Six notes are shared: rosewood, cardamom, oud, sandalwood, tonka, amber. Three notes in Oud Wood are not in Oud: Chinese pepper, vetiver, and vanilla. Chinese pepper gives the original its dry, spicy edge in the opening. Vetiver gives the heart its earthy, root-like wood. Vanilla softens the base. Oud has the rosewood, the cardamom, the oud, and the warm amber base. It does not have the pepper, the vetiver, or the vanilla. That is the difference you are most likely to notice.</p></section>
+    <section><h2>What “inspired by” means</h2><p>Aura Oud is inspired by Tom Ford Oud Wood. That sentence has a precise meaning here. It means the perfumers used Oud Wood as the reference for the scent family: rosewood and cardamom at the top, oud and sandalwood in the middle, tonka and amber at the base. It does not mean Oud is Oud Wood in a different bottle. It is a different perfume, made by a different house, with a different formula. Aura is not affiliated with Tom Ford, and Tom Ford does not make Oud.</p><p>We do not claim a similarity percentage. We do not measure one, and a number would pretend to a precision nobody can defend. What we can say, and what the note lists above show, is that the two share a family and six notes, and differ in three. If you want the exact original, buy the original. If you want the family at 150 EGP, Oud is the honest way to get it.</p></section>
+    <section><h2>Who should buy which</h2><p>Buy Oud if you want to wear this style of scent every day without thinking about the price. Buy it if you are curious about the Oud Wood family and want to try the shape of it before spending more. Buy it if you want a gift that smells expensive and costs 150 EGP. It is also the low-risk way to learn whether this family suits your skin, before you spend tens of thousands of pounds on a bottle you have never worn.</p><p>Buy Oud Wood if you want the exact original: the Chinese pepper, the vetiver, the vanilla, the Tom Ford bottle, and the name. Buy it if you have worn it before and you know the difference matters to you. Buy it if the bottle itself, and what it stands for, is part of what you are paying for. There is no wrong answer. There is only the question of what the extra tens of thousands of pounds are worth to you, at whichever store you would buy it.</p></section>
+    <section><h2>The same pattern, two more pairs</h2><p>The same pattern holds across Aura’s range. Aura Noir costs 120 EGP. Creed Aventus Eau de Parfum 100ml was listed at 28,850 EGP at Ramfa Beauty on 12 December 2026. That puts Noir at about 0.4% of the original’s listed price. <a href="/noir-vs-creed-aventus">Read the Noir vs Aventus test</a>.</p><p>Aura Rose costs 95 EGP. Baccarat Rouge 540 Extrait 70ml was listed at 37,500 EGP at Ramfa and 26,877 EGP at Mai Pharmacy on sale the same day. That puts Rose at about 0.25% to 0.35% of the original’s listed price, depending on the store. <a href="/rose-vs-baccarat-rouge-540">Read the Rose vs Baccarat Rouge 540 test</a>. The pattern is the same: the inspired version costs well under 1% of the original’s listed price in Egypt.</p></section>
+    <section><h2>How to buy Oud</h2><p>Aura Oud costs 150 EGP, in 50ml and 100ml. You can order it from the Aura store or on WhatsApp at +20 103 076 9960. Payment is cash on delivery. Shipping is 90 EGP, and delivery takes 2 to 5 working days in Egypt.</p><p>If the perfume does not suit you, you can return it within 14 days of delivery, as long as it is unopened, in its original packaging, and you have the invoice or proof of purchase. Opened perfumes cannot be returned, except when there is a manufacturing defect. Those are the store’s own terms, and they are the same terms on the <a href="/refund">returns page</a>.</p>${btn}<p><a href="${oudHref}">See Aura Oud — 150 EGP</a></p></section>
+    <section><h2>Frequently asked questions</h2>${OUD_FAQS.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a)}</p>`).join('')}</section>
+    <section><h2>Sources</h2><p>Prices checked 12 December 2026: Aura’s own catalog for Oud (150 EGP); Ramfa Beauty (ramfabeauty.com) and Mai Pharmacy (maipharmacy.co) for the originals, read live by Aura’s price monitor. Oud Wood notes as listed by fragrance references; Oud notes from Aura’s catalog. Prices change. Check the store before you buy.</p><p><a href="/shop/unisex">Shop unisex fragrances</a> · <a href="/noir-vs-creed-aventus">Noir vs Aventus</a> · <a href="/rose-vs-baccarat-rouge-540">Rose vs Baccarat Rouge 540</a> · <a href="/compare">Compare perfumes</a> · <a href="/about">About Aura</a> · <a href="/contact">Contact us</a></p></section>
   </article>`;
 }
 
@@ -960,6 +1009,31 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
     ],
     body: roseVsBr540Body(products),
     jsonLd: roseSchema ? [roseSchema, faqSchema(ROSE_FAQS)] : [faqSchema(ROSE_FAQS)],
+  });
+
+  const oudProduct = findByName(products, 'Aura Oud');
+  const oudSchema = oudProduct
+    ? {
+        ...productSchema(oudProduct),
+        description:
+          'Aura Oud is a fragrance inspired by Tom Ford Oud Wood. Same fragrance family, never the same experience. 150 EGP.',
+      }
+    : null;
+  pages.push({
+    path: '/oud-vs-tom-ford-oud-wood',
+    title: 'Aura Oud vs Tom Ford Oud Wood: The Honest Value Test | Aura Perfumes',
+    description:
+      'Aura Oud costs 150 EGP. Tom Ford Oud Wood EDP 100ml is 44,100 EGP at Ramfa, checked 12 Dec 2026. Same family, never the same scent.',
+    h1: 'Aura Oud vs Tom Ford Oud Wood: 150 EGP vs 44,100 EGP',
+    keywords: 'Tom Ford Oud Wood dupe, Aura Oud, Oud Wood alternative, cheap Oud Wood, Oud vs Oud Wood',
+    ogType: 'article',
+    locale: 'en_US',
+    hreflangs: [
+      { lang: 'en', href: `${SITE_URL}/oud-vs-tom-ford-oud-wood` },
+      { lang: 'x-default', href: `${SITE_URL}/oud-vs-tom-ford-oud-wood` },
+    ],
+    body: oudVsOudWoodBody(products),
+    jsonLd: oudSchema ? [oudSchema, faqSchema(OUD_FAQS)] : [faqSchema(OUD_FAQS)],
   });
 
   pages.push({
