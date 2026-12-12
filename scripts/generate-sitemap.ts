@@ -33,6 +33,7 @@ const PAGE_SOURCES: Record<string, string[]> = {
   '/مقارنة-العطور': ['src/pages/PerfumeComparison.tsx'],
   '/noir-vs-creed-aventus': ['src/pages/NoirVsAventus.tsx'],
   '/rose-vs-baccarat-rouge-540': ['src/pages/RoseVsBr540.tsx'],
+  '/oud-vs-tom-ford-oud-wood': ['src/pages/OudVsOudWood.tsx'],
   '/عطور-رجالي-مصر': ['src/pages/LandingMenPerfumes.tsx'],
   '/عطور-نسائية-فاخرة': ['src/pages/LandingWomenPerfumes.tsx'],
   '/عطور-هدايا': ['src/pages/LandingGiftPerfumes.tsx'],
