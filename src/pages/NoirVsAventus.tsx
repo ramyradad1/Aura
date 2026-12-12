@@ -53,7 +53,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Where do the original prices on this page come from?',
-    a: 'Ramfa Beauty (ramfabeauty.com) and Mai Pharmacy (maipharmacy.co), checked 11 December 2026. Prices change. Where two stores list different prices for the same bottle — Tom Ford Oud Wood was 44,100 EGP at Ramfa and 21,855 EGP at Mai — we list both, with the store, rather than picking one.',
+    a: 'Ramfa Beauty (ramfabeauty.com) and Mai Pharmacy (maipharmacy.co), checked 11 December 2026. Prices change. Where two stores list different prices for the same bottle — Tom Ford Oud Wood 100ml was 44,100 EGP at Ramfa Beauty and 21,855 EGP at Mai Pharmacy, both checked 12 December 2026 — we list both, with the store, rather than picking one.',
   },
 ];
 
