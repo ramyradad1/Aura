@@ -671,14 +671,39 @@ interface PageDoc {
   jsonLd?: object[];
 }
 
+const EN_ARTICLE_DATES: Record<string, { published: string; modified: string }> = {
+  '/noir-vs-creed-aventus': { published: '2026-12-11', modified: '2026-12-12' },
+  '/rose-vs-baccarat-rouge-540': { published: '2026-12-12', modified: '2026-12-12' },
+  '/oud-vs-tom-ford-oud-wood': { published: '2026-12-12', modified: '2026-12-12' },
+};
+
+function articleSchemaFor(page: PageDoc) {
+  const d = EN_ARTICLE_DATES[page.path];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: page.h1,
+    description: page.description,
+    inLanguage: 'en',
+    datePublished: d.published,
+    dateModified: d.modified,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(page.path) },
+    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  };
+}
 function wrap(template: string, page: PageDoc): string {
   const head = `${PRERENDER_STYLE}\n  ${buildHead({ ...page, jsonLd: page.jsonLd })}`;
-  const html = template.replace('</head>', `  ${head}\n</head>`);
+  let html = template.replace('</head>', `  ${head}\n</head>`);
   const main = `<main class="seo-static" dir="rtl" lang="ar">${navHtml()}<h1>${esc(page.h1)}</h1>${page.body}</main>`;
   // Product and blog templates already include their own h1 inside the body.
   const withHeading = page.body.includes('<h1>')
     ? `<main class="seo-static" dir="rtl" lang="ar">${navHtml()}${page.body}</main>`
     : main;
+  if (page.path in EN_ARTICLE_DATES) {
+    html = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
+    html = html.replace('</head>', '  <script type="application/ld+json">' + JSON.stringify(articleSchemaFor(page)) + '</script>\n</head>');
+  }
   return html.replace('<div id="root"></div>', `<div id="root">${withHeading}</div>`);
 }
 
