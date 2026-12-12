@@ -5,6 +5,8 @@ import { SITE_URL, absoluteUrl } from '../utils/absoluteUrl';
 const PAGE_URL = `${SITE_URL}/noir-vs-creed-aventus`;
 const NOIR_URL = `${SITE_URL}/perfume/aura-noir--1`;
 const NOIR_IMAGE = absoluteUrl('/images/perfumes/aura_noir.png');
+const WHATSAPP_ORDER_URL =
+  'https://wa.me/201030769960?text=Hi%20Aura%20Perfumes%2C%20I%20want%20to%20order%20Aura%20Noir%20(120%20EGP).%20Please%20confirm%20availability%20and%20delivery.';
 
 const PRODUCT_SCHEMA = {
   '@context': 'https://schema.org',
@@ -106,6 +108,20 @@ export default function NoirVsAventus() {
           EGP.
         </p>
       </section>
+
+      <div className="mb-10">
+        <a
+          href={WHATSAPP_ORDER_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white transition-opacity hover:opacity-90 sm:w-auto"
+        >
+          Order Noir on WhatsApp (120 EGP)
+        </a>
+        <p className="mt-3 text-sm text-gray-600">
+          WhatsApp is our order channel. Cash on delivery.
+        </p>
+      </div>
 
       <section className="mb-10">
         <h2 className="text-2xl font-bold text-gray-900 mb-3">The price, side by side</h2>
@@ -276,14 +292,22 @@ export default function NoirVsAventus() {
           </Link>
           .
         </p>
-        <p className="mt-4">
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={WHATSAPP_ORDER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white transition-opacity hover:opacity-90"
+          >
+            Order Noir on WhatsApp (120 EGP)
+          </a>
           <Link
             to="/perfume/aura-noir--1"
-            className="inline-block bg-indigo-600 text-white font-medium px-6 py-3 rounded-xl hover:bg-indigo-700"
+            className="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-6 py-3 font-medium text-white hover:bg-indigo-700"
           >
             See Aura Noir — 120 EGP
           </Link>
-        </p>
+        </div>
       </section>
 
       <section className="mb-10">
