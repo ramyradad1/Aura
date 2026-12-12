@@ -129,6 +129,7 @@ function navHtml(): string {
     ['/عطور-هدايا', 'عطور هدايا'],
     ['/مقارنة-العطور', 'مقارنة العطور'],
     ['/noir-vs-creed-aventus', 'Noir vs Aventus'],
+    ['/rose-vs-baccarat-rouge-540', 'Rose vs BR540'],
     ['/about', 'من نحن'],
     ['/contact', 'اتصل بنا'],
   ];
@@ -310,6 +311,54 @@ function noirVsAventusBody(products: CatalogProduct[]): string {
     <section><h2>How to buy Noir</h2><p>Aura Noir costs 120 EGP, in 50ml and 100ml. You can order it from the Aura store or on WhatsApp at +20 103 076 9960. Payment is cash on delivery. Shipping is 90 EGP, and delivery takes 2 to 5 working days in Egypt.</p><p>If the perfume does not suit you, you can return it within 14 days of delivery, as long as it is unopened, in its original packaging, and you have the invoice or proof of purchase. Opened perfumes cannot be returned, except when there is a manufacturing defect. Those are the store’s own terms, and they are the same terms on the <a href="/refund">returns page</a>.</p><p><a href="https://wa.me/201030769960?text=Hi%20Aura%20Perfumes%2C%20I%20want%20to%20order%20Aura%20Noir%20(120%20EGP).%20Please%20confirm%20availability%20and%20delivery." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25D366;color:#fff;font-weight:bold;padding:12px 24px;border-radius:12px;text-decoration:none">Order Noir on WhatsApp (120 EGP)</a></p><p><a href="${noirHref}">See Aura Noir — 120 EGP</a></p></section>
     <section><h2>Frequently asked questions</h2>${NOIR_FAQS.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a)}</p>`).join('')}</section>
     <section><h2>Sources</h2><p>Prices checked 11 December 2026: Aura’s own catalog for Noir (120 EGP); Ramfa Beauty (ramfabeauty.com) and Mai Pharmacy (maipharmacy.co) for the originals, read live by Aura’s price monitor. Aventus notes as listed by Fragrantica and other fragrance references; Noir notes from Aura’s catalog. Prices change. Check the store before you buy.</p><p><a href="/shop/men">Shop men’s fragrances</a> · <a href="/compare">Compare perfumes</a> · <a href="/about">About Aura</a> · <a href="/contact">Contact us</a></p></section>
+  </article>`;
+}
+
+const ROSE_FAQS = [
+  {
+    q: 'Is Aura Rose the same perfume as Baccarat Rouge 540?',
+    a: 'No. Rose is inspired by Baccarat Rouge 540. It shares the same fragrance family and five of the six notes listed for the original, but it is a different perfume made by a different house. It is not affiliated with Maison Francis Kurkdjian, and it does not smell identical.',
+  },
+  {
+    q: 'How much cheaper is Rose than Baccarat Rouge 540?',
+    a: 'Rose costs 95 EGP. Baccarat Rouge 540 Extrait de Parfum 70ml cost 37,500 EGP at Ramfa Beauty in Egypt on 12 December 2026, and 26,877 EGP at Mai Pharmacy on sale the same day. Rose is about 0.25% of the Ramfa price. The Extrait costs about 395 times more.',
+  },
+  {
+    q: 'What notes does Aura Rose have?',
+    a: 'Top: saffron, jasmine. Heart: amberwood. Base: fir resin, cedar. These are the five notes in Aura’s own catalog.',
+  },
+  {
+    q: 'What does Rose leave out compared with Baccarat Rouge 540?',
+    a: 'One note: ambergris. It is the warm, mineral depth under the amberwood in the original. Rose shares the other five listed notes: saffron, jasmine, amberwood, fir resin, and cedar.',
+  },
+  {
+    q: 'Can I return Rose if I do not like it?',
+    a: 'Yes, within 14 days of delivery, if the bottle is unopened and in its original packaging, and you have the invoice or proof of purchase. Opened perfumes cannot be returned unless there is a manufacturing defect.',
+  },
+  {
+    q: 'Where do the original prices on this page come from?',
+    a: 'Ramfa Beauty (ramfabeauty.com) and Mai Pharmacy (maipharmacy.co), checked 12 December 2026. Prices change. Where two stores list different prices for the same bottle, we list both, with the store, rather than picking one. The Extrait 70ml was 37,500 EGP at Ramfa and 26,877 EGP at Mai on sale.',
+  },
+];
+
+function roseVsBr540Body(products: CatalogProduct[]): string {
+  const rose = findByName(products, 'Aura Rose');
+  const roseHref = rose ? productPath(rose) : '/perfume/aura-rose--2';
+  const btn = '<p><a href="https://wa.me/201030769960?text=Hi%20Aura%20Perfumes%2C%20I%20want%20to%20order%20Aura%20Rose%20(95%20EGP).%20Please%20confirm%20availability%20and%20delivery." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25D366;color:#fff;font-weight:bold;padding:12px 24px;border-radius:12px;text-decoration:none">Order Rose on WhatsApp (95 EGP)</a></p>';
+  return `<article lang="en" dir="ltr">
+    <p>Same fragrance family. Never the same experience. Here are the numbers, the notes, and what to expect. Prices checked 12 December 2026.</p>
+    <section><h2>The short answer</h2><p>Aura Rose costs 95 EGP. Baccarat Rouge 540 Extrait de Parfum 70ml costs 37,500 EGP at Ramfa Beauty in Egypt, checked 12 December 2026. That makes Rose about 0.25% of the price of the Extrait. Put the other way, the Extrait costs about 395 times what Rose costs. Rose is inspired by Baccarat Rouge 540. It shares the same fragrance family and five of the six notes listed for the original. It is not Baccarat Rouge 540, it is not made by Maison Francis Kurkdjian, and it does not smell identical. This page gives you the numbers and the notes so you can decide whether the family resemblance is worth 95 EGP to you, and whether the original is worth 37,500 EGP.</p></section>
+    ${btn}
+    <p>WhatsApp is our order channel. Cash on delivery.</p>
+    <section><h2>The price, side by side</h2><table><thead><tr><th></th><th>Aura Rose</th><th>Baccarat Rouge 540</th></tr></thead><tbody><tr><td>Price</td><td>95 EGP</td><td>37,500 EGP</td></tr><tr><td>Size</td><td>50ml / 100ml</td><td>Extrait de Parfum, 70ml</td></tr><tr><td>Where checked</td><td>Aura Perfumes, own price</td><td>Ramfa Beauty, Egypt</td></tr><tr><td>Checked</td><td>12 December 2026</td><td>12 December 2026</td></tr><tr><td>Ratio</td><td>About 0.25% of the Extrait</td><td>About 395 times Rose</td></tr></tbody></table><p>The Baccarat Rouge 540 price is the Extrait de Parfum 70ml bottle at Ramfa Beauty, a sealed retail listing in Egypt. Mai Pharmacy listed the same Extrait 70ml at 26,877 EGP on the same day, on sale from 35,000 EGP. Ramfa also listed the eau de parfum 70ml at 31,500 EGP. Two stores, two prices for the Extrait, and we list both rather than picking one. Prices change. These are the numbers on 12 December 2026.</p></section>
+    <section><h2>What 0.25% means</h2><p>0.25% is not a small discount. It is a different price universe. For the price of one bottle of Baccarat Rouge 540 Extrait, you could buy about 395 bottles of Rose. Even at Mai Pharmacy’s sale price of 26,877 EGP, one Extrait costs about 283 bottles of Rose. That gap is the whole point of an inspired fragrance: the scent family of a famous perfume at a price that does not need a special occasion.</p><p>The gap does not mean Rose is the same perfume for less money. It means Rose gives you the family, the saffron and jasmine opening, the amberwood heart, the fir resin and cedar base, without the original’s exact formula and without its ambergris. Whether that trade is worth it depends on what you want the perfume for. If you want the style, the family is enough. If you want the exact original, no inspired version will do, at any price.</p><p>Per millilitre, the gap is the same story. Rose at 95 EGP for 100ml is 0.95 EGP per millilitre. The Extrait at 37,500 EGP for 70ml is about 536 EGP per millilitre at Ramfa, and about 384 EGP per millilitre at Mai’s sale price. A spray is about a tenth of a millilitre, so one spray of the Extrait costs about 54 EGP at Ramfa’s price, and one spray of Rose costs about 0.10 EGP. The arithmetic does not change the smell. It changes what the smell costs you.</p></section>
+    <section><h2>The notes, side by side</h2><p>A fragrance is its notes. Here are the two lists. Rose’s five notes come from Aura’s own catalog. Baccarat Rouge 540’s six come from the fragrance references that list it.</p><p><strong>Rose.</strong> Top: saffron, jasmine. Heart: amberwood. Base: fir resin, cedar.</p><p><strong>Baccarat Rouge 540.</strong> Top: saffron, jasmine. Heart: amberwood, ambergris. Base: fir resin, cedar.</p><p>Five notes are shared: saffron, jasmine, amberwood, fir resin, cedar. One note in Baccarat Rouge 540 is not in Rose: ambergris. Ambergris is the warm, mineral depth under the amberwood, the note that gives the original its glowing, skin-like warmth. Rose has the saffron, the jasmine, the amberwood, and the dry cedar base. It does not have the ambergris. That is the difference you are most likely to notice.</p></section>
+    <section><h2>What “inspired by” means</h2><p>Aura Rose is inspired by Baccarat Rouge 540. That sentence has a precise meaning here. It means the perfumers used Baccarat Rouge 540 as the reference for the scent family: saffron and jasmine at the top, amberwood in the middle, fir resin and cedar at the base. It does not mean Rose is Baccarat Rouge 540 in a different bottle. It is a different perfume, made by a different house, with a different formula. Aura is not affiliated with Maison Francis Kurkdjian, and Maison Francis Kurkdjian does not make Rose.</p><p>We do not claim a similarity percentage. We do not measure one, and a number would pretend to a precision nobody can defend. What we can say, and what the note lists above show, is that the two share a family and five notes, and differ in one. The Extrait is also the denser, more concentrated version of Baccarat Rouge 540, which is part of what its price pays for. If you want the exact original, buy the original. If you want the family at 95 EGP, Rose is the honest way to get it.</p></section>
+    <section><h2>Who should buy which</h2><p>Buy Rose if you want to wear this style of scent every day without thinking about the price. Buy it if you are curious about the Baccarat Rouge 540 family and want to try the shape of it before spending more. Buy it if you want a gift that smells expensive and costs 95 EGP. It is also the low-risk way to learn whether this family suits your skin, before you spend 37,500 EGP on a bottle you have never worn.</p><p>Buy Baccarat Rouge 540 if you want the exact original: the ambergris, the Maison Francis Kurkdjian bottle, and the name. Buy it if you have worn it before and you know the difference matters to you. Buy it if the bottle itself, and what it stands for, is part of what you are paying for. There is no wrong answer. There is only the question of what the extra 37,405 EGP is worth to you.</p></section>
+    <section><h2>The same pattern, two more pairs</h2><p>The same pattern holds across Aura’s range. Aura Noir costs 120 EGP. Creed Aventus Eau de Parfum 100ml was listed at 28,850 EGP at Ramfa Beauty on 12 December 2026. That puts Noir at about 0.4% of the original’s listed price. <a href="/noir-vs-creed-aventus">Read the Noir vs Aventus test</a>.</p><p>Aura Oud costs 150 EGP. Tom Ford Oud Wood EDP 100ml was listed at 44,100 EGP at Ramfa and 21,855 EGP at Mai Pharmacy the same day. Those are two different stores with two different prices for the same bottle, and we list both rather than picking one. At Ramfa’s price, Oud is about 0.34% of Oud Wood. At Mai’s, about 0.69%. The pattern is the same: the inspired version costs well under 1% of the original’s listed price in Egypt.</p></section>
+    <section><h2>How to buy Rose</h2><p>Aura Rose costs 95 EGP, in 50ml and 100ml. You can order it from the Aura store or on WhatsApp at +20 103 076 9960. Payment is cash on delivery. Shipping is 90 EGP, and delivery takes 2 to 5 working days in Egypt.</p><p>If the perfume does not suit you, you can return it within 14 days of delivery, as long as it is unopened, in its original packaging, and you have the invoice or proof of purchase. Opened perfumes cannot be returned, except when there is a manufacturing defect. Those are the store’s own terms, and they are the same terms on the <a href="/refund">returns page</a>.</p>${btn}<p><a href="${roseHref}">See Aura Rose — 95 EGP</a></p></section>
+    <section><h2>Frequently asked questions</h2>${ROSE_FAQS.map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a)}</p>`).join('')}</section>
+    <section><h2>Sources</h2><p>Prices checked 12 December 2026: Aura’s own catalog for Rose (95 EGP); Ramfa Beauty (ramfabeauty.com) and Mai Pharmacy (maipharmacy.co) for the originals, read live by Aura’s price monitor. Baccarat Rouge 540 notes as listed by fragrance references; Rose notes from Aura’s catalog. Prices change. Check the store before you buy.</p><p><a href="/shop/women">Shop women’s fragrances</a> · <a href="/noir-vs-creed-aventus">Noir vs Aventus</a> · <a href="/compare">Compare perfumes</a> · <a href="/about">About Aura</a> · <a href="/contact">Contact us</a></p></section>
   </article>`;
 }
 
@@ -886,6 +935,31 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
     ],
     body: noirVsAventusBody(products),
     jsonLd: noirSchema ? [noirSchema, faqSchema(NOIR_FAQS)] : [faqSchema(NOIR_FAQS)],
+  });
+
+  const roseProduct = findByName(products, 'Aura Rose');
+  const roseSchema = roseProduct
+    ? {
+        ...productSchema(roseProduct),
+        description:
+          'Aura Rose is a fragrance inspired by Baccarat Rouge 540. Same fragrance family, never the same experience. 95 EGP.',
+      }
+    : null;
+  pages.push({
+    path: '/rose-vs-baccarat-rouge-540',
+    title: 'Aura Rose vs Baccarat Rouge 540: The Honest Value Test | Aura Perfumes',
+    description:
+      'Aura Rose costs 95 EGP. Baccarat Rouge 540 Extrait 70ml is 37,500 EGP at Ramfa, checked 12 Dec 2026. Same family, never the same scent.',
+    h1: 'Aura Rose vs Baccarat Rouge 540: 95 EGP vs 37,500 EGP',
+    keywords: 'Baccarat Rouge 540 dupe, Aura Rose, BR540 alternative, cheap Baccarat Rouge, Rose vs Baccarat Rouge 540',
+    ogType: 'article',
+    locale: 'en_US',
+    hreflangs: [
+      { lang: 'en', href: `${SITE_URL}/rose-vs-baccarat-rouge-540` },
+      { lang: 'x-default', href: `${SITE_URL}/rose-vs-baccarat-rouge-540` },
+    ],
+    body: roseVsBr540Body(products),
+    jsonLd: roseSchema ? [roseSchema, faqSchema(ROSE_FAQS)] : [faqSchema(ROSE_FAQS)],
   });
 
   pages.push({
