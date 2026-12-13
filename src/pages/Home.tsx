@@ -89,7 +89,7 @@ export default function Home() {
     name: 'Aura Perfumes',
     url: 'https://www.aura-perfumes.online',
     logo: 'https://www.aura-perfumes.online/icon.png',
-    description: t('متجر عطور مستوحاة من أشهر الماركات العالمية بجودة عالية وثبات يدوم.'),
+    description: t('متجر عطور أورا في مصر: عطور مستوحاة من عطور عالمية، رائحة من نفس العائلة وليست مطابقة للأصلي، من 85 إلى 150 جنيهًا. دفع عند الاستلام.'),
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'EG'
@@ -113,7 +113,7 @@ export default function Home() {
     '@type': 'Store',
     name: 'Aura Perfumes',
     alternateName: 'أورا بيرفيومز',
-    description: t('متجر عطور مستوحاة من أشهر الماركات العالمية بجودة عالية وثبات يدوم.'),
+    description: t('متجر عطور أورا في مصر: عطور مستوحاة من عطور عالمية، رائحة من نفس العائلة وليست مطابقة للأصلي، من 85 إلى 150 جنيهًا. دفع عند الاستلام.'),
     url: 'https://www.aura-perfumes.online',
     logo: 'https://www.aura-perfumes.online/icon.png',
     image: 'https://www.aura-perfumes.online/og-image.jpg',
@@ -169,8 +169,8 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-surface">
       <SEOHead
-        title={t('الرئيسية')}
-        description={t('Aura Perfumes — اكتشف تشكيلة فاخرة من العطور المستوحاة من أشهر الماركات العالمية. عطور رجالية ونسائية وللجنسين بجودة عالية وثبات يدوم وسعر مناسب. شحن سريع لمصر والوطن العربي.')}
+        title={t('عطور أورا المستوحاة في مصر من 85 جنيهًا')}
+        description={t('عطور أورا مستوحاة من أشهر العطور العالمية: رائحة من نفس العائلة، ليست مطابقة للأصلي. 6 عطور رجالية ونسائية ويونيسكس من 85 إلى 150 جنيهًا، دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.')}
         keywords={t('عطور, عطور مستوحاة, عطور رجالية, عطور نسائية, عطور للجنسين, Aura Perfumes, عطور فاخرة, عطور مصر, inspired perfumes, كريد أفينتوس, باكارا روج, شانيل, fragrances, fragrance, scents, scent, luxury fragrances, aura fragrances, برفانات, برفيوز, برفيومز, محاكاه, ريحه, برفان تركيب, برفان, برفيوم, برفيوم محاكاه, دار محاكاه, دور محاكاه, اورا, اورا للبرفانات, اورا برفيوم, اورا برفيومز, هاله, عطور تركيب, برفان رجالي, برفانات حريمي, عطور كوبي, ريحة ثابته, احسن برفان, برفانات اوريجنال')}
         ogUrl="/"
         canonicalUrl="/"
