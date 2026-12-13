@@ -451,10 +451,10 @@ function shopCopy(category: string): { title: string; description: string; h1: s
   }
   if (category === 'women') {
     return {
-      title: `عطور نسائية | ${SITE_NAME}`,
-      description: 'اكتشفي مجموعة العطور النسائية المستوحاة من Baccarat Rouge 540 و Chanel No. 5 وأشهر العطور العالمية. رائحة فاخرة بسعر مناسب.',
+      title: `عطور نسائية مستوحاة في مصر من 85 جنيهًا | ${SITE_NAME}`,
+      description: 'عطور نسائية مستوحاة من باكارات روج 540 وشانيل نمبر 5: أورا روز 95 جنيهًا وأورا بلان 85 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.',
       h1: 'عطور نسائية',
-      keywords: 'عطور نسائية, عطور نسائي مستوحاة, Aura Perfumes نسائي',
+      keywords: 'عطور نسائية, عطور نسائية مصر, عطور نسائية مستوحاة, بديل باكارات روج 540, بديل شانيل نمبر 5, Aura Perfumes نسائي',
     };
   }
   if (category === 'unisex') {
@@ -497,8 +497,13 @@ function homeBody(products: CatalogProduct[]): string {
 function shopBody(category: string, products: CatalogProduct[]): string {
   const copy = shopCopy(category);
   const list = filterCategory(products, category);
-  return `${paragraphs([copy.description, 'اكتشف مجموعتنا المميزة من العطور المستوحاة بدقة وثبات عالي.'])}
-    ${productGrid(list)}`;
+  const womenLinks =
+    category === 'women'
+      ? `<section><h2>قبل ما تختاري</h2><p>اقرأي <a href="/عطور-نسائية-فاخرة">دليل العطور النسائية الفاخرة في مصر</a> أو <a href="/compare">قارني أسعار عطور أورا بأسعار الأصول</a> قبل الطلب.</p></section>`
+      : '';
+  return `${paragraphs([copy.description, 'عطور مستوحاة من عطور عالمية معروفة: رائحة من نفس العائلة، ليست مطابقة للأصلي. دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.'])}
+    ${productGrid(list)}
+    ${womenLinks}`;
 }
 
 function linkProductNames(escapedText: string, products: CatalogProduct[]): string {
