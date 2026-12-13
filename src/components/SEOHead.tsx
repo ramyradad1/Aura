@@ -49,6 +49,19 @@ export default function SEOHead({
   const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   const isArabic = language === 'ar';
   const pageLocale = locale || (isArabic ? 'ar_EG' : 'en_US');
+  // The language context drives <html lang>, but an English page has to declare en so the
+  // document and its hreflang tags agree for crawlers.
+  const pageLang = pageLocale.startsWith('en') ? 'en' : 'ar';
+  useEffect(() => {
+    const prevLang = document.documentElement.lang;
+    const prevDir = document.documentElement.dir;
+    document.documentElement.lang = pageLang;
+    document.documentElement.dir = pageLang === 'ar' ? 'rtl' : 'ltr';
+    return () => {
+      document.documentElement.lang = prevLang;
+      document.documentElement.dir = prevDir;
+    };
+  }, [pageLang]);
   const pageHreflangs = hreflangs || [
     { lang: 'ar-EG', href: canonical },
     { lang: 'ar', href: canonical },
