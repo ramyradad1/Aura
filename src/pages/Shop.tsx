@@ -203,10 +203,17 @@ export default function Shop() {
     }
   };
 
+  const getCategorySeoTitle = () => {
+    switch(category) {
+      case 'women': return t('عطور نسائية مستوحاة في مصر من 85 جنيهًا');
+      default: return getCategoryTitle();
+    }
+  };
+
   const getCategoryDescription = () => {
     switch(category) {
       case 'men': return t('تسوق أفضل العطور الرجالية المستوحاة من أشهر الماركات العالمية مثل Creed Aventus و Bleu de Chanel. جودة عالية وثبات يدوم بأسعار مناسبة.');
-      case 'women': return t('اكتشفي مجموعة العطور النسائية المستوحاة من Baccarat Rouge 540 و Chanel No. 5 وأشهر العطور العالمية. رائحة فاخرة بسعر مناسب.');
+      case 'women': return t('عطور نسائية مستوحاة من باكارات روج 540 وشانيل نمبر 5: أورا روز 95 جنيهًا وأورا بلان 85 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.');
       case 'unisex': return t('تسوق عطور للجنسين مستوحاة من Tom Ford Oud Wood و Amouage Reflection. عطور شرقية وغربية تناسب الجميع.');
       default: return t('اكتشف مجموعتنا الكاملة من العطور المستوحاة من أشهر الماركات العالمية. عطور رجالية ونسائية وللجنسين بجودة عالية.');
     }
@@ -216,7 +223,7 @@ export default function Shop() {
     const base = t('عطور, عطور مستوحاة, Aura Perfumes');
     switch(category) {
       case 'men': return `${base}, ${t('عطور رجالية')}, ${t('عطر رجالي')}, ${t('كريد أفينتوس')}, ${t('بلو دي شانيل')}, ${t('عطور رجالية فاخرة')}`;
-      case 'women': return `${base}, ${t('عطور نسائية')}, ${t('عطر نسائي')}, ${t('باكارا روج')}, ${t('شانيل نمبر 5')}, ${t('عطور نسائية فاخرة')}`;
+      case 'women': return `${base}, ${t('عطور نسائية')}, ${t('عطر نسائي')}, ${t('عطور نسائية مصر')}, ${t('بديل باكارات روج 540')}, ${t('بديل شانيل نمبر 5')}, ${t('عطور نسائية مستوحاة')}`;
       case 'unisex': return `${base}, ${t('عطور للجنسين')}, ${t('عطر يونيسكس')}, ${t('توم فورد عود')}, ${t('عطور شرقية')}`;
       default: return `${base}, ${t('عطور رجالية')}, ${t('عطور نسائية')}, ${t('عطور للجنسين')}`;
     }
@@ -242,7 +249,7 @@ export default function Shop() {
   return (
     <div className="min-h-screen bg-surface" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <SEOHead
-        title={getCategoryTitle()}
+        title={getCategorySeoTitle()}
         description={getCategoryDescription()}
         keywords={getCategoryKeywords()}
         ogUrl={`/shop/${category || 'all'}`}
@@ -260,7 +267,7 @@ export default function Shop() {
         >
           <div className="space-y-3">
             <h1 className="text-4xl md:text-6xl font-serif text-primary font-bold">{getCategoryTitle()}</h1>
-            <p className="text-on-surface/50 font-light">{t('اكتشف مجموعتنا المميزة من العطور المستوحاة بدقة وثبات عالي')}</p>
+            <p className="text-on-surface/50 font-light">{t('عطور مستوحاة من عطور عالمية معروفة: رائحة من نفس العائلة، ليست مطابقة للأصلي. دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.')}</p>
           </div>
           
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
