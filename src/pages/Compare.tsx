@@ -50,7 +50,7 @@ export default function Compare() {
 
   return (
     <div className="min-h-screen bg-surface py-12 px-4" dir={dir}>
-      <SEOHead title={t("مقارنة العطور")} description={t("قارن بين عطور Aura Perfumes المستوحاة جنبًا إلى جنب — قارن النوتات والأسعار والفئات لاختيار العطر المثالي")} keywords={t("مقارنة عطور, مقارنة عطور مستوحاة, Aura Perfumes")} ogUrl="/compare" />
+      <SEOHead title={t("مقارنة عطور أورا المستوحاة بالأسعار")} description={t("قارن عطور أورا المستوحاة جنبًا إلى جنب: النوتات والفئة والسعر، وسعر العطر الأصلي في مصر بمصدره. رائحة من نفس العائلة، ليست مطابقة للأصلي. أسعار أورا من 85 إلى 150 جنيهًا.")} keywords={t("مقارنة عطور, مقارنة العطور, عطور مستوحاة, بدائل العطور, Aura Perfumes")} ogUrl="/compare" />
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-4">
@@ -91,8 +91,8 @@ export default function Compare() {
                 <th scope="row" className="p-3 font-medium">Aura Noir</th>
                 <td className="p-3">120 ج.م</td>
                 <td className="p-3">Creed Aventus</td>
-                <td className="p-3">19,000 إلى 23,250 ج.م لـ100 مل</td>
-                <td className="p-3 text-on-surface-variant">جراند سيلاج 19,000 مع العلبة، وصيدلية مي 23,250 — 7 ديسمبر 2026</td>
+                <td className="p-3">28,850 ج.م لـ100 مل</td>
+                <td className="p-3 text-on-surface-variant">رامفا بيوتي — 12 ديسمبر 2026</td>
               </tr>
               <tr className="border-t border-primary/10">
                 <th scope="row" className="p-3 font-medium">Aura Bleu</th>
