@@ -132,6 +132,7 @@ function navHtml(): string {
     ['/noir-vs-creed-aventus', 'Noir vs Aventus'],
     ['/rose-vs-baccarat-rouge-540', 'Rose vs BR540'],
     ['/oud-vs-tom-ford-oud-wood', 'Oud vs Oud Wood'],
+    ['/عرض-عطور-أورا', 'عرض عطور أورا'],
     ['/about', 'من نحن'],
     ['/contact', 'اتصل بنا'],
   ];
@@ -1064,6 +1065,56 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
     ],
     body: oudVsOudWoodBody(products),
     jsonLd: oudSchema ? [oudSchema, faqSchema(OUD_FAQS)] : [faqSchema(OUD_FAQS)],
+  });
+
+const OFFER_FAQS = [
+  {
+    q: 'إزاي أطلب من عرض عطور أورا؟',
+    a: 'اختار العطر واضغط زر الطلب على واتساب. الرسالة بتتجهز باسم العطر وسعره، ابعتها وهنأكد معاك التوفر والتوصيل قبل الشحن.',
+  },
+  {
+    q: 'الدفع إزاي؟',
+    a: 'الدفع عند الاستلام. الشحن 90 جنيهًا، والتوصيل من 2 إلى 5 أيام عمل داخل مصر.',
+  },
+  {
+    q: 'هل عطور أورا هي نفس العطور العالمية؟',
+    a: 'لأ. عطور أورا مستوحاة من عطور عالمية معروفة: رائحة من نفس العائلة، ليست مطابقة للأصلي، ومش تابعة لأي ماركة عالمية.',
+  },
+  {
+    q: 'سعر باقة الثلاثة كام؟',
+    a: 'باقة الثلاثة فيها Aura Noir بـ120 جنيهًا وAura Rose بـ95 جنيهًا وAura Oud بـ150 جنيهًا، ومجموعها 365 جنيهًا قبل الشحن.',
+  },
+  {
+    q: 'ينفع أرجع العطر؟',
+    a: 'الإرجاع خلال 14 يومًا من الاستلام للمنتج غير المفتوح بعلبته الأصلية مع الفاتورة أو إثبات الشراء. العطر المفتوح لا يُرجع إلا لعيب تصنيع.',
+  },
+];
+
+function auraOfferBody(): string {
+  return `${paragraphs([
+    'ستة عطور مستوحاة من عطور عالمية معروفة، أسعارها من 85 إلى 150 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. الطلب على واتساب، والدفع عند الاستلام، والتوصيل من 2 إلى 5 أيام عمل داخل مصر.',
+    'اختار عطرك واضغط زر الطلب. الرسالة بتتجهز باسم العطر وسعره، ابعتها وهنأكد معاك التوفر والتوصيل قبل الشحن. الشحن 90 جنيهًا.',
+  ])}
+    <section><h2>باقة الثلاثة: 365 جنيهًا</h2><p>Aura Noir بـ120 جنيهًا، وAura Rose بـ95 جنيهًا، وAura Oud بـ150 جنيهًا. مجموع الباقة 365 جنيهًا قبل الشحن، وطلبها برسالة واتساب واحدة.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9%20%28Aura%20Noir%20%2B%20Aura%20Rose%20%2B%20Aura%20Oud%29%20%D8%A8%D8%B3%D8%B9%D8%B1%20365%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب باقة الثلاثة على واتساب (365 جنيهًا)</a></p><p>دفع عند الاستلام. توصيل 2-5 أيام عمل في مصر. إرجاع خلال 14 يومًا من الاستلام لغير المفتوح بعلبته الأصلية مع الفاتورة.</p></section>
+    <section><h2>العطور الستة وأسعارها</h2></section>
+    <section><h3>أورا نوار (Aura Noir) — 120 جنيهًا</h3><p>رجالي، مستوحى من Creed Aventus. أناناس وبرغموت وتفاح، ثم باتشولي وياسمين وورد، وقاعدة مسك وطحلب بلوط وفانيليا. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Noir%20%D8%A8%D8%B3%D8%B9%D8%B1%20120%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا نوار على واتساب (120 جنيهًا)</a></p><p><a href="/perfume/aura-noir--1">تفاصيل أورا نوار</a></p></section>
+    <section><h3>أورا روز (Aura Rose) — 95 جنيهًا</h3><p>نسائي، مستوحى من Baccarat Rouge 540. زعفران وياسمين، ثم خشب عنبر، وقاعدة راتنج تنوب وأرز. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Rose%20%D8%A8%D8%B3%D8%B9%D8%B1%2095%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا روز على واتساب (95 جنيهًا)</a></p><p><a href="/perfume/aura-rose--2">تفاصيل أورا روز</a></p></section>
+    <section><h3>أورا عود (Aura Oud) — 150 جنيهًا</h3><p>للجنسين، مستوحى من Tom Ford Oud Wood. خشب ورد وهيل، ثم عود وخشب صندل، وقاعدة تونكا وعنبر. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Oud%20%D8%A8%D8%B3%D8%B9%D8%B1%20150%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا عود على واتساب (150 جنيهًا)</a></p><p><a href="/perfume/aura-oud--3">تفاصيل أورا عود</a></p></section>
+    <section><h3>أورا بلان (Aura Blanc) — 85 جنيهًا</h3><p>نسائي، مستوحى من Chanel No. 5. ألدهيدات ويلانغ يلانغ، ثم ورد وياسمين، وقاعدة خشب صندل وفانيليا. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Blanc%20%D8%A8%D8%B3%D8%B9%D8%B1%2085%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا بلان على واتساب (85 جنيهًا)</a></p><p><a href="/perfume/aura-blanc--4">تفاصيل أورا بلان</a></p></section>
+    <section><h3>أورا بلو (Aura Bleu) — 110 جنيهًا</h3><p>رجالي، مستوحى من Bleu de Chanel. جريب فروت وليمون، ثم زنجبيل وجوزة طيب، وقاعدة بخور وخشب أرز. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Bleu%20%D8%A8%D8%B3%D8%B9%D8%B1%20110%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا بلو على واتساب (110 جنيهًا)</a></p><p><a href="/perfume/aura-bleu--5">تفاصيل أورا بلو</a></p></section>
+    <section><h3>أورا جولد (Aura Gold) — 130 جنيهًا</h3><p>للجنسين، مستوحى من Amouage Reflection Man. إكليل جبل وفلفل أحمر، ثم جذور سوسن وياسمين، وقاعدة خشب صندل ونجيل هند. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Gold%20%D8%A8%D8%B3%D8%B9%D8%B1%20130%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا جولد على واتساب (130 جنيهًا)</a></p><p><a href="/perfume/aura-gold--6">تفاصيل أورا جولد</a></p></section>
+    <section><h2>قبل ما تطلب</h2><p>الدفع عند الاستلام، والشحن 90 جنيهًا، والتوصيل من 2 إلى 5 أيام عمل داخل مصر. الإرجاع خلال 14 يومًا من الاستلام للمنتج غير المفتوح بعلبته الأصلية مع الفاتورة أو إثبات الشراء، والعطر المفتوح لا يُرجع إلا لعيب تصنيع. التفاصيل في <a href="/refund">سياسة الإرجاع</a>.</p><p>محتار بين عطرين؟ <a href="/compare">قارن أسعار عطور أورا بأسعار الأصول</a> أو تصفح <a href="/shop/all">كل العطور</a>.</p></section>
+    ${faqHtml(OFFER_FAQS)}`;
+}
+
+  pages.push({
+    path: '/عرض-عطور-أورا',
+    title: `عرض عطور أورا المستوحاة في مصر من 85 جنيهًا | ${SITE_NAME}`,
+    description: 'ستة عطور مستوحاة من عطور عالمية من 85 إلى 150 جنيهًا، وباقة الثلاثة بـ365 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. اطلب واتساب والدفع عند الاستلام، توصيل 2-5 أيام عمل في مصر.',
+    h1: 'عرض عطور أورا المستوحاة: من 85 جنيهًا والدفع عند الاستلام',
+    keywords: 'عرض عطور, عطور مستوحاة مصر, عطور أورا, اطلب واتساب, دفع عند الاستلام, بديل كريد أفينتوس, بديل باكارات روج, Aura Perfumes',
+    body: auraOfferBody(),
+    jsonLd: [itemListSchema(products, 'عرض عطور أورا المستوحاة'), faqSchema(OFFER_FAQS)],
   });
 
   pages.push({

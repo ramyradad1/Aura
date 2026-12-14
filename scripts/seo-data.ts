@@ -74,6 +74,7 @@ export const STATIC_PAGES: StaticPage[] = [
   { path: '/noir-vs-creed-aventus', priority: '0.8', changefreq: 'monthly', hreflangs: ['en', 'x-default'] },
   { path: '/rose-vs-baccarat-rouge-540', priority: '0.8', changefreq: 'monthly', hreflangs: ['en', 'x-default'] },
   { path: '/oud-vs-tom-ford-oud-wood', priority: '0.8', changefreq: 'monthly', hreflangs: ['en', 'x-default'] },
+  { path: '/عرض-عطور-أورا', priority: '0.9', changefreq: 'weekly' },
 ];
 
 function asProduct(raw: Record<string, unknown>): CatalogProduct | null {
