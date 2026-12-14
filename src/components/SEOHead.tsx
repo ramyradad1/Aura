@@ -5,6 +5,7 @@ import { absoluteUrl, SITE_URL } from '../utils/absoluteUrl';
 
 interface SEOHeadProps {
   title?: string;
+  rawTitle?: string;
   description?: string;
   keywords?: string;
   ogImage?: string;
@@ -18,12 +19,13 @@ interface SEOHeadProps {
 }
 
 const SITE_NAME = 'Aura Perfumes';
-const DEFAULT_DESCRIPTION = 'Aura Perfumes — متجر عطور مستوحاة من أشهر الماركات العالمية بجودة عالية وثبات يدوم. عطور رجالية ونسائية بأسعار مناسبة وشحن سريع لمصر.';
+const DEFAULT_DESCRIPTION = 'Aura Perfumes — عطور أورا مستوحاة من أشهر العطور العالمية: رائحة من نفس العائلة، ليست مطابقة للأصلي. 6 عطور رجالية ونسائية ويونيسكس من 85 إلى 150 جنيهًا، دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.';
 const DEFAULT_IMAGE = absoluteUrl('/og-image.jpg');
 const BASE_URL = SITE_URL;
 
 export default function SEOHead({
   title,
+  rawTitle,
   description = DEFAULT_DESCRIPTION,
   keywords,
   ogImage = DEFAULT_IMAGE,
@@ -39,9 +41,13 @@ export default function SEOHead({
 
   const translatedTitle = title ? t(title) : undefined;
   const translatedDesc = t(description);
-  const defaultTitleSuffix = t('عطور مستوحاة بجودة عالمية وثبات عالي');
+  const defaultTitleSuffix = t('عطور أورا المستوحاة في مصر من 85 جنيهًا');
 
-  const fullTitle = translatedTitle ? `${translatedTitle} | ${SITE_NAME}` : `${SITE_NAME} | ${defaultTitleSuffix}`;
+  const fullTitle = rawTitle
+    ? rawTitle
+    : translatedTitle
+      ? `${translatedTitle} | ${SITE_NAME}`
+      : `${SITE_NAME} | ${defaultTitleSuffix}`;
   const fullUrl = ogUrl ? `${BASE_URL}${ogUrl}` : `${BASE_URL}/`;
   const canonical = canonicalUrl ? `${BASE_URL}${canonicalUrl}` : fullUrl;
   const image = absoluteUrl(ogImage, DEFAULT_IMAGE);
