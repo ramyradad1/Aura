@@ -31,7 +31,7 @@ export default function PerfumeDetails() {
   const [loading, setLoading] = useState(true);
   const { addToCart } = useCart();
   const { user, openAuthModal } = useAuth();
-  const { addViewedProduct } = useUserPreferences();
+  const { addViewedProduct, toggleWishlist, isInWishlist } = useUserPreferences();
   
   const [aiRecommendation, setAiRecommendation] = useState('');
   const [recommending, setRecommending] = useState(false);
@@ -40,7 +40,7 @@ export default function PerfumeDetails() {
   const [selectedImage, setSelectedImage] = useState<string>('');
   const [selectedSize, setSelectedSize] = useState<string>('');
   const { toast } = useToast();
-  const { settings, formatPrice } = useStoreSettings();
+  const { settings, formatPrice, getShippingFee } = useStoreSettings();
   const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
   const [showStickyBar, setShowStickyBar] = useState(false);
@@ -503,6 +503,28 @@ export default function PerfumeDetails() {
                     {t('أضف للسلة')}
                   </motion.button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => toggleWishlist(perfume.id)}
+                  aria-pressed={isInWishlist(perfume.id)}
+                  aria-label={t(isInWishlist(perfume.id) ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة')}
+                  title={t(isInWishlist(perfume.id) ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة')}
+                  className="min-w-11 min-h-11 shrink-0 flex items-center justify-center rounded-xl border border-outline-variant/30 bg-white text-primary hover:border-primary/40 transition-colors cursor-pointer"
+                >
+                  <Heart className={`h-5 w-5 ${isInWishlist(perfume.id) ? 'fill-current text-tertiary' : ''}`} />
+                </button>
+              </div>
+
+              {/* Buying-confidence strip (TEACHING #85): verified facts only,
+                  from live store settings; returns with invoice/proof. */}
+              <div data-testid="buying-confidence" className="mb-4 rounded-xl border border-outline-variant/20 bg-white px-4 py-3 text-xs leading-relaxed text-on-surface/70">
+                <p>
+                  {t('التوصيل')}: {settings.deliveryTimeText || '2-5 أيام عمل'}
+                  {' · '}
+                  {t('الشحن')}: {getShippingFee(perfume.price * quantity, quantity) === 0 ? t('مجاني') : formatPrice(getShippingFee(perfume.price * quantity, quantity))}
+                  {' · '}
+                  {t('الإرجاع خلال 14 يوم من الاستلام، بشرط أن يكون المنتج غير مستخدم وبالتغليف الكامل، مع فاتورة الشراء أو إثبات الشراء.')}
+                </p>
               </div>
 
               {/* Trust Badges */}

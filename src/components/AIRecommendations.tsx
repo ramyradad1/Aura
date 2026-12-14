@@ -294,8 +294,8 @@ export default function AIRecommendations({ variant, currentPerfumeId, perfumes:
                 </div>
                 <span className="text-tertiary tracking-[0.2em] text-xs uppercase font-bold">اختيارات ذكية</span>
               </div>
-              <h2 id="ai-bestsellers-heading" className="text-5xl font-serif text-primary">🔥 الأكثر مبيعاً</h2>
-              <p className="text-on-surface/40 font-light text-sm max-w-md">عطور اختارها الذكاء الاصطناعي كأفضل وأشهر العطور في مجموعتنا</p>
+              <h2 id="ai-bestsellers-heading" className="text-5xl font-serif text-primary">اختيارات من المجموعة</h2>
+              <p className="text-on-surface/40 font-light text-sm max-w-md">عطور من مجموعتنا تقدر تبدأ بيها، وقارن النوتات والسعر قبل ما تطلب</p>
             </div>
           </motion.div>
 
