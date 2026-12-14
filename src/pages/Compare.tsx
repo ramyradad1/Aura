@@ -115,6 +115,20 @@ export default function Compare() {
                 <td className="p-3">20,790 ج.م لـ100 مل (قبل التخفيض 23,100)</td>
                 <td className="p-3 text-on-surface-variant">رامفا — 9 ديسمبر 2026</td>
               </tr>
+              <tr className="border-t border-primary/10">
+                <th scope="row" className="p-3 font-medium">Aura Rose</th>
+                <td className="p-3">95 ج.م</td>
+                <td className="p-3">Baccarat Rouge 540</td>
+                <td className="p-3">37,500 ج.م لإكستريت 70 مل، و26,877 ج.م في صيدلية مي</td>
+                <td className="p-3 text-on-surface-variant">رامفا وصيدلية مي — 12 ديسمبر 2026</td>
+              </tr>
+              <tr className="border-t border-primary/10">
+                <th scope="row" className="p-3 font-medium">Aura Blanc</th>
+                <td className="p-3">85 ج.م</td>
+                <td className="p-3">Chanel No. 5</td>
+                <td className="p-3">12,430 ج.م لـ100 مل</td>
+                <td className="p-3 text-on-surface-variant">رامفا بيوتي — 12 ديسمبر 2026</td>
+              </tr>
             </tbody>
           </table>
           <p className="px-4 pb-4 text-xs text-on-surface-variant leading-relaxed">
