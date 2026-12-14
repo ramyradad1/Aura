@@ -6,10 +6,10 @@ import Breadcrumbs, { generateBreadcrumbSchema } from '../components/Breadcrumbs
 import { useTranslation } from '../context/TranslationContext';
 
 const faqItems = [
-  { q: 'ما أفضل عطر رجالي مستوحى في مصر؟', a: 'عطر Aura Noir المستوحى من Creed Aventus يعتبر الأكثر مبيعاً بين الرجال في مصر بفضل ثباته من 8-12 ساعة وسعره المناسب. يليه Aura Bleu المستوحى من Bleu de Chanel.' },
-  { q: 'كم سعر العطور الرجالية في Aura?', a: 'تبدأ أسعار العطور الرجالية من 85 ج.م لحجم 50ml وتصل إلى 150 ج.م لحجم 100ml. جميع العطور بتركيز Eau de Parfum لثبات عالي.' },
-  { q: 'هل العطور الرجالية المستوحاة فيها فرق عن الأصلية؟', a: 'عطور Aura مصنوعة بمكونات عالية الجودة لتقديم 90-95% من نفس الرائحة الأصلية. الفرق في السعر فقط — نفس التجربة العطرية بسعر أقل بكثير.' },
-  { q: 'هل فيه شحن لجميع محافظات مصر؟', a: 'نعم، نوفر شحن سريع (2-4 أيام عمل) لجميع محافظات مصر مع إمكانية المعاينة عند الاستلام وتأكيد الطلب مباشرة عبر واتساب.' },
+  { q: 'ما أفضل عطر رجالي مستوحى في مصر؟', a: 'Aura Noir المستوحى من Creed Aventus بسعر 120 ج.م، وAura Bleu المستوحى من Bleu de Chanel بسعر 110 ج.م. رائحة من نفس العائلة، ليست مطابقة للأصلي.' },
+  { q: 'كم سعر العطور الرجالية في Aura?', a: 'Aura Bleu بسعر 110 ج.م، وAura Noir بسعر 120 ج.م، وAura Oud بسعر 150 ج.م، والحجمان المتاحان 50 و100 مل.' },
+  { q: 'هل العطور الرجالية المستوحاة فيها فرق عن الأصلية؟', a: 'عطور Aura مستوحاة من عطور عالمية ومن نفس العائلة العطرية، وليست مطابقة للأصلي. الفرق الأساسي في السعر والعلامة التجارية.' },
+  { q: 'هل فيه شحن لجميع محافظات مصر؟', a: 'نعم، التوصيل من 2 إلى 5 أيام عمل داخل مصر، والشحن 90 ج.م، والدفع عند الاستلام. تأكيد الطلب على واتساب قبل الشحن.' },
 ];
 
 export default function LandingMenPerfumes() {
@@ -26,7 +26,7 @@ export default function LandingMenPerfumes() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'أفضل عطور رجالي في مصر 2026',
-    description: 'اكتشف أفضل العطور الرجالية المستوحاة من أشهر الماركات العالمية في مصر. عطور فاخرة بأسعار مناسبة مع شحن سريع.',
+    description: 'عطور رجالي مستوحاة من Creed Aventus وBleu de Chanel في مصر من 110 جنيهات: رائحة من نفس العائلة، ليست مطابقة للأصلي. اطلب واتساب والدفع عند الاستلام.',
     url: 'https://www.aura-perfumes.online/عطور-رجالي-مصر',
   };
 
@@ -41,16 +41,16 @@ export default function LandingMenPerfumes() {
   };
 
   const perfumes = [
-    { name: 'Aura Noir', inspired: 'Creed Aventus', desc: 'عطر خشبي فاخر بنوتات أناناس وبلاك كرنت وبتولا. ثبات 10+ ساعات.', rating: 4.9 },
-    { name: 'Aura Bleu', inspired: 'Bleu de Chanel', desc: 'عطر منعش بنوتات حمضية وخشب الأرز. مثالي للعمل والنهار.', rating: 4.8 },
-    { name: 'Aura Oud', inspired: 'Tom Ford Oud Wood', desc: 'عطر شرقي فاخر بالعود الهندي والعنبر. مثالي للمناسبات.', rating: 4.7 },
+    { name: 'Aura Noir', arabicName: 'أورا نوار', price: 120, inspired: 'Creed Aventus', desc: 'أناناس وبرغموت وتفاح، ثم باتشولي وياسمين وورد، وقاعدة مسك وطحلب بلوط وفانيليا.' },
+    { name: 'Aura Bleu', arabicName: 'أورا بلو', price: 110, inspired: 'Bleu de Chanel', desc: 'جريب فروت وليمون، ثم زنجبيل وجوزة طيب، وقاعدة بخور وخشب أرز.' },
+    { name: 'Aura Oud', arabicName: 'أورا عود', price: 150, inspired: 'Tom Ford Oud Wood', desc: 'خشب ورد وهيل، ثم عود وخشب صندل، وقاعدة تونكا وعنبر.' },
   ];
 
   return (
     <div className="min-h-screen bg-surface" dir={dir}>
       <SEOHead
         title="أفضل عطور رجالية فاخرة ومستوحاة في مصر | Aura Perfumes"
-        description="تسوق الآن أرقى العطور الرجالية المستوحاة من أشهر الماركات (مثل كريد أفينتوس وتوم فورد). رائحة تدوم طويلاً، جودة عالية وأسعار منافسة في مصر."
+        description="عطور رجالي مستوحاة من Creed Aventus وBleu de Chanel في مصر من 110 جنيهات: رائحة من نفس العائلة، ليست مطابقة للأصلي. اطلب واتساب والدفع عند الاستلام."
         keywords="عطور رجالي مصر, أفضل عطور رجالية 2026, عطور رجالية فاخرة, عطر كريد أفينتوس مصر, عطور مستوحاة رجالي, عطر خشبي رجالي, برفانات رجالي, احسن برفان رجالي, برفان رجالي ثابت وفواح, عطور رجالي تركيب, fragrances, fragrance, scents, scent, luxury fragrances, aura fragrances, برفانات, برفيوز, برفيومز, محاكاه, ريحه, برفان تركيب, برفان, برفيوم, برفيوم محاكاه, دار محاكاه, دور محاكاه, اورا, اورا للبرفانات, اورا برفيوم, اورا برفيومز, هاله"
         ogUrl="/best-men-perfumes"
         canonicalUrl="/عطور-رجالي-مصر"
@@ -64,7 +64,7 @@ export default function LandingMenPerfumes() {
           <span className="text-tertiary tracking-[0.2em] text-xs uppercase font-bold">{t('عطور رجالية مستوحاة')}</span>
           <h1 className="text-4xl md:text-6xl font-serif text-primary">{t('أفضل عطور رجالي في مصر')}</h1>
           <p className="text-on-surface-variant text-sm max-w-2xl mx-auto leading-relaxed">
-            {t('اكتشف مجموعتنا من العطور الرجالية المستوحاة من أشهر الماركات العالمية مثل Creed Aventus و Bleu de Chanel. جودة عالية وثبات يدوم بأسعار مناسبة مع شحن سريع لجميع محافظات مصر.')}
+            {t('عطور رجالي مستوحاة من عطور عالمية معروفة مثل Creed Aventus وBleu de Chanel، من 110 إلى 150 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. الطلب على واتساب والدفع عند الاستلام، والتوصيل من 2 إلى 5 أيام عمل في مصر.')}
           </p>
         </motion.div>
       </section>
@@ -73,9 +73,9 @@ export default function LandingMenPerfumes() {
       <section className="pb-12 px-6 md:px-12 max-w-[1100px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { icon: Star, title: t('ثبات 8-12 ساعة'), desc: t('تركيز Eau de Parfum عالي') },
-            { icon: Truck, title: t('شحن سريع لمصر'), desc: t('2-5 أيام لجميع المحافظات') },
-            { icon: Shield, title: t('ضمان الجودة'), desc: t('إرجاع سهل خلال 14 يوم') },
+            { icon: Shield, title: t('دفع عند الاستلام'), desc: t('تأكيد الطلب على واتساب قبل الشحن') },
+            { icon: Truck, title: t('توصيل في مصر'), desc: t('2-5 أيام عمل، والشحن 90 جنيهًا') },
+            { icon: Star, title: t('إرجاع بشروط واضحة'), desc: t('14 يومًا لغير المفتوح بعلبته الأصلية مع الفاتورة') },
           ].map((b, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="text-center p-6 bg-white rounded-xl border border-outline-variant/10">
               <b.icon className="h-8 w-8 text-tertiary mx-auto mb-3" />
@@ -94,16 +94,19 @@ export default function LandingMenPerfumes() {
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
               className="bg-white rounded-2xl p-6 border border-outline-variant/10 hover:shadow-xl transition-shadow"
             >
-              <div className="flex items-center gap-1 mb-3">
-                {[1,2,3,4,5].map(s => <Star key={s} className={`h-4 w-4 ${s <= Math.round(p.rating) ? 'fill-tertiary-gold text-tertiary-gold' : 'text-outline-variant/30'}`} />)}
-                <span className="text-xs text-on-surface/40 mr-2">{p.rating}</span>
-              </div>
+              <p className="font-bold text-primary mb-3">{p.price} جنيهًا</p>
               <h3 className="text-xl font-serif text-primary mb-1">{p.name}</h3>
               <p className="text-xs text-tertiary mb-3">{t('مستوحى من')} {p.inspired}</p>
               <p className="text-sm text-on-surface/60 leading-relaxed mb-4">{t(p.desc)}</p>
-              <Link to="/shop/men" className="inline-block px-6 py-2.5 bg-primary text-white rounded-lg text-xs font-bold hover:opacity-90 transition-opacity uppercase tracking-widest">
-                {t('تسوق الآن')}
-              </Link>
+              <a
+                href={`https://wa.me/201030769960?text=${encodeURIComponent(`مرحبًا أورا، عايز أطلب ${p.name} بسعر ${p.price} جنيه. من فضلكم أكدوا التوفر والتوصيل.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-6 py-2.5 text-white rounded-lg text-xs font-bold hover:opacity-90 transition-opacity"
+                style={{ backgroundColor: '#25D366' }}
+              >
+                {t('اطلب')} {p.arabicName} {t('على واتساب')} ({p.price} {t('جنيهًا')})
+              </a>
             </motion.div>
           ))}
         </div>
@@ -131,7 +134,7 @@ export default function LandingMenPerfumes() {
       <section className="pb-20 px-6 md:px-12 max-w-[800px] mx-auto text-center">
         <div className="bg-linear-to-l from-primary/5 to-tertiary-gold/5 border border-outline-variant/20 rounded-2xl p-10 space-y-4">
           <h2 className="text-2xl font-serif text-primary">{t('ابدأ التسوق الآن')}</h2>
-          <p className="text-on-surface-variant text-sm">{t('جميع العطور بضمان الجودة وإمكانية الإرجاع. اكتشف عطرك المثالي.')}</p>
+          <p className="text-on-surface-variant text-sm">{t('دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر. قارن أسعار عطور أورا بأسعار الأصول قبل ما تطلب.')}</p>
           <Link to="/shop/men" className="inline-block px-8 py-3 bg-tertiary-gold text-[#241a00] rounded-lg text-sm font-bold hover:brightness-110 transition-all">
             {t('تصفح العطور الرجالية')}
           </Link>
