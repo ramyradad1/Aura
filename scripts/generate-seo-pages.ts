@@ -500,7 +500,7 @@ function shopBody(category: string, products: CatalogProduct[]): string {
   const list = filterCategory(products, category);
   const womenLinks =
     category === 'women'
-      ? `<section><h2>قبل ما تختاري</h2><p>اقرأي <a href="/عطور-نسائية-فاخرة">دليل العطور النسائية الفاخرة في مصر</a> أو <a href="/compare">قارني أسعار عطور أورا بأسعار الأصول</a> قبل الطلب.</p></section>`
+      ? `<section><h2>العطران النسائيان بالتفصيل</h2><h3>أورا روز (Aura Rose) — 95 جنيهًا</h3><p>نسائي، مستوحى من Baccarat Rouge 540. زعفران وياسمين، ثم خشب عنبر، وقاعدة راتنج تنوب وأرز. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Rose%20%D8%A8%D8%B3%D8%B9%D8%B1%2095%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا روز على واتساب (95 جنيهًا)</a></p><h3>أورا بلان (Aura Blanc) — 85 جنيهًا</h3><p>نسائي، مستوحى من Chanel No. 5. ألدهيدات ويلانغ يلانغ، ثم ورد وياسمين، وقاعدة خشب صندل وفانيليا. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Blanc%20%D8%A8%D8%B3%D8%B9%D8%B1%2085%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا بلان على واتساب (85 جنيهًا)</a></p><p>دفع عند الاستلام. توصيل 2-5 أيام عمل في مصر. إرجاع خلال 14 يومًا من الاستلام لغير المفتوح بعلبته الأصلية مع الفاتورة.</p></section><section><h2>قبل ما تختاري</h2><p>اقرأي <a href="/عطور-نسائية-فاخرة">دليل العطور النسائية الفاخرة في مصر</a> أو <a href="/compare">قارني أسعار عطور أورا بأسعار الأصول</a> أو <a href="/عرض-عطور-أورا">شوفي عرض عطور أورا</a> قبل الطلب.</p></section>`
       : '';
   return `${paragraphs([copy.description, 'عطور مستوحاة من عطور عالمية معروفة: رائحة من نفس العائلة، ليست مطابقة للأصلي. دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.'])}
     ${productGrid(list)}
@@ -651,17 +651,28 @@ function namedCards(
     .join('')}</ul>`;
 }
 
+const ORIGINAL_PRICES: Record<string, { price: string; source: string }> = {
+  'Aura Noir': { price: '28,850 ج.م لـ100 مل', source: 'رامفا بيوتي — 12 ديسمبر 2026' },
+  'Aura Rose': { price: '37,500 ج.م لإكستريت 70 مل، و26,877 ج.م في صيدلية مي', source: 'رامفا وصيدلية مي — 12 ديسمبر 2026' },
+  'Aura Oud': { price: '17,305 إلى 23,845 ج.م لـ100 مل', source: 'سويت كير وصيدلية مي وبلوم فارماسي — 9 ديسمبر 2026' },
+  'Aura Blanc': { price: '12,430 ج.م لـ100 مل', source: 'رامفا بيوتي — 12 ديسمبر 2026' },
+  'Aura Bleu': { price: '12,975 ج.م لـ EDP 100 مل، و15,937 ج.م لـ Parfum 100 مل', source: 'دليل أسعار رامفا — 7 ديسمبر 2026' },
+  'Aura Gold': { price: '20,790 ج.م لـ100 مل (قبل التخفيض 23,100)', source: 'رامفا — 9 ديسمبر 2026' },
+};
+
 function comparisonTable(products: CatalogProduct[]): string {
   const rows = products
-    .map(
-      (product) =>
-        `<tr><td><a href="${productPath(product)}">${esc(product.name)}</a></td><td>${esc(product.inspiredBy || '')}</td><td>${esc(priceText(product))}</td></tr>`
-    )
+    .map((product) => {
+      const original = ORIGINAL_PRICES[product.name];
+      return `<tr><td><a href="${productPath(product)}">${esc(product.name)}</a></td><td>${esc(priceText(product))}</td><td>${esc(product.inspiredBy || '')}</td><td>${esc(original?.price || '')}</td><td>${esc(original?.source || '')}</td></tr>`;
+    })
     .join('');
   return `<table>
-    <thead><tr><th>عطر Aura</th><th>مستوحى من</th><th>السعر</th></tr></thead>
+    <caption>سعر عطور Aura مقابل سعر العطر الأصلي في مصر</caption>
+    <thead><tr><th>العطر</th><th>سعر Aura</th><th>مستوحى من</th><th>سعر الأصل في مصر</th><th>المصدر وتاريخ التحقق</th></tr></thead>
     <tbody>${rows}</tbody>
-  </table>`;
+  </table>
+  <p>أسعار Aura من كتالوج المتجر. الأسعار تتغير، وسعر صفحة المنتج وقت الطلب هو المرجع النهائي. عطور Aura مستوحاة من عطور عالمية معروفة وليست نسخاً مطابقة لها. <a href="/عرض-عطور-أورا">شوف عرض عطور أورا واطلب واتساب</a></p>`;
 }
 
 interface PageDoc {
@@ -808,23 +819,24 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
 
   const menFaq = [
     { q: 'ما أفضل عطر رجالي مستوحى في مصر؟', a: 'عطر Aura Noir المستوحى من Creed Aventus من نفس العائلة العطرية وليس مطابقاً للأصلي، وسعره 120 ج.م. وAura Bleu المستوحى من Bleu de Chanel بسعر 110 ج.م.' },
-    { q: 'كم سعر العطور الرجالية في Aura?', a: 'تبدأ أسعار العطور الرجالية من 85 ج.م لحجم 50ml وتصل إلى 150 ج.م لحجم 100ml. جميع العطور بتركيز Eau de Parfum لثبات عالي.' },
+    { q: 'كم سعر العطور الرجالية في Aura?', a: 'Aura Bleu بسعر 110 ج.م، وAura Noir بسعر 120 ج.م، وAura Oud بسعر 150 ج.م، والحجمان المتاحان 50 و100 مل.' },
     { q: 'هل العطور الرجالية المستوحاة فيها فرق عن الأصلية؟', a: 'عطور Aura مستوحاة من عطور عالمية ومن نفس العائلة العطرية، وليست مطابقة للأصلي. الفرق الأساسي في السعر والعلامة التجارية.' },
-    { q: 'هل فيه شحن لجميع محافظات مصر؟', a: 'نعم، نوفر شحن سريع (2-4 أيام عمل) لجميع محافظات مصر مع إمكانية المعاينة عند الاستلام وتأكيد الطلب مباشرة عبر واتساب.' },
+    { q: 'هل فيه شحن لجميع محافظات مصر؟', a: 'نعم، التوصيل من 2 إلى 5 أيام عمل داخل مصر، والشحن 90 ج.م، والدفع عند الاستلام. تأكيد الطلب على واتساب قبل الشحن.' },
   ];
   pages.push({
     path: '/عطور-رجالي-مصر',
     title: `أفضل عطور رجالي في مصر 2026 — عطور مستوحاة فاخرة | ${SITE_NAME}`,
-    description: 'اكتشف العطور الرجالية المستوحاة من Creed Aventus و Bleu de Chanel في مصر، من نفس العائلة العطرية وليست مطابقة للأصلي. أسعار تبدأ من 85 ج.م.',
+    description: 'عطور رجالي مستوحاة من Creed Aventus وBleu de Chanel في مصر من 110 جنيهات: رائحة من نفس العائلة، ليست مطابقة للأصلي. اطلب واتساب والدفع عند الاستلام.',
     h1: 'أفضل عطور رجالي في مصر',
     keywords: 'عطور رجالي مصر, أفضل عطور رجالية 2026, عطر كريد أفينتوس مصر',
-    body: `${paragraphs(['اكتشف مجموعتنا من العطور الرجالية المستوحاة من أشهر الماركات العالمية مثل Creed Aventus و Bleu de Chanel. جودة عالية وثبات يدوم بأسعار مناسبة مع شحن سريع لجميع محافظات مصر.'])}
+    body: `${paragraphs(['عطور رجالي مستوحاة من عطور عالمية معروفة مثل Creed Aventus وBleu de Chanel، من 110 إلى 150 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. الطلب على واتساب والدفع عند الاستلام، والتوصيل من 2 إلى 5 أيام عمل في مصر.'])}
       <h2>أشهر العطور الرجالية</h2>
       ${namedCards(products, [
         { name: 'Aura Noir', inspired: 'Creed Aventus', desc: 'عطر خشبي فاخر: أناناس وبرغموت وتفاح، وقلب باتشولي وياسمين وورد، وقاعدة مسك وطحلب البلوط وفانيليا.' },
         { name: 'Aura Bleu', inspired: 'Bleu de Chanel', desc: 'عطر منعش بنوتات حمضية وخشب الأرز. مثالي للعمل والنهار.' },
-        { name: 'Aura Oud', inspired: 'Tom Ford Oud Wood', desc: 'عطر شرقي فاخر بالعود الهندي والعنبر. مثالي للمناسبات.' },
+        { name: 'Aura Oud', inspired: 'Tom Ford Oud Wood', desc: 'خشب ورد وهيل، ثم عود وخشب صندل، وقاعدة تونكا وعنبر.' },
       ])}
+      <section><h2>اطلب على واتساب</h2><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Noir%20%D8%A8%D8%B3%D8%B9%D8%B1%20120%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا نوار على واتساب (120 جنيهًا)</a></p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Bleu%20%D8%A8%D8%B3%D8%B9%D8%B1%20110%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا بلو على واتساب (110 جنيهًا)</a></p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Oud%20%D8%A8%D8%B3%D8%B9%D8%B1%20150%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا عود على واتساب (150 جنيهًا)</a></p><p>دفع عند الاستلام. توصيل 2-5 أيام عمل في مصر. إرجاع خلال 14 يومًا من الاستلام لغير المفتوح بعلبته الأصلية مع الفاتورة.</p><p><a href="/compare">قارن أسعار عطور أورا بأسعار الأصول</a> أو <a href="/shop/men">تصفح العطور الرجالية</a> أو <a href="/عرض-عطور-أورا">شوف عرض عطور أورا</a>.</p></section>
       ${faqHtml(menFaq)}`,
     jsonLd: [faqSchema(menFaq)],
   });
@@ -832,13 +844,13 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
   const womenFaq = [
     { q: 'ما أفضل عطر نسائي مستوحى في مصر؟', a: 'عطر Aura Rose المستوحى من Baccarat Rouge 540 من نفس العائلة العطرية وليس مطابقاً للأصلي، بسعر 95 ج.م. يتميز بتركيبة من الزعفران والياسمين وخشب العنبر.' },
     { q: 'كم سعر العطور النسائية في Aura?', a: 'تبدأ أسعار العطور النسائية من 85 ج.م، وعطر Aura Rose بسعر 95 ج.م، والحجمان المتاحان 50 و100 مل بنفس السعر.' },
-    { q: 'هل العطور النسائية المستوحاة آمنة على البشرة؟', a: 'نعم، جميع عطورنا مصنوعة من مكونات عالية الجودة وآمنة تماماً على البشرة. ننصح بتجربة العطر على منطقة صغيرة أولاً إذا كانت بشرتك حساسة.' },
+    { q: 'هل العطور النسائية المستوحاة آمنة على البشرة؟', a: 'لو بشرتك حساسة، جرّبي العطر على منطقة صغيرة أولاً واستني قبل الاستخدام الكامل. ولو ظهر أي تهيج وقّفي الاستخدام.' },
     { q: 'ما أفضل عطر نسائي للعرايس؟', a: 'ننصح بـ Aura Rose (مستوحى من Baccarat Rouge 540) أو Aura Blanc (مستوحى من Chanel No. 5). كلاهما يتميز بأناقة فاخرة تناسب ليلة العمر.' },
   ];
   pages.push({
     path: '/عطور-نسائية-فاخرة',
     title: `أجمل عطور نسائية فاخرة في مصر 2026 | ${SITE_NAME}`,
-    description: 'اكتشفي أجمل العطور النسائية المستوحاة من Baccarat Rouge 540 و Chanel No. 5 في مصر. عطور فاخرة للعرايس بأسعار تبدأ من 95 ج.م.',
+    description: 'عطور نسائية مستوحاة من Baccarat Rouge 540 وChanel No. 5 في مصر من 85 جنيهًا: رائحة من نفس العائلة، ليست مطابقة للأصلي. اطلبي واتساب والدفع عند الاستلام.',
     h1: 'أجمل عطور نسائية فاخرة',
     keywords: 'عطور نسائية فاخرة مصر, عطور عرايس, عطر باكارا روج',
     body: `${paragraphs(['اكتشفي مجموعتنا الفاخرة من العطور النسائية المستوحاة من أشهر الماركات العالمية. من Baccarat Rouge 540 إلى Chanel No. 5 — كل الروائح التي تحبينها بأسعار مناسبة.'])}
@@ -853,10 +865,10 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
   });
 
   const giftFaq = [
-    { q: 'ما أفضل عطر هدية لرجل في مصر؟', a: 'عطر Aura Noir المستوحى من Creed Aventus هو الخيار الأمثل كهدية رجالية فاخرة. يأتي في علبة أنيقة مناسبة للإهداء بسعر يبدأ من 85 ج.م.' },
+    { q: 'ما أفضل عطر هدية لرجل في مصر؟', a: 'Aura Noir المستوحى من Creed Aventus بسعر 120 ج.م، وAura Bleu المستوحى من Bleu de Chanel بسعر 110 ج.م. رائحة من نفس العائلة، ليست مطابقة للأصلي.' },
     { q: 'ما أفضل عطر هدية لعروسة؟', a: 'ننصح بـ Aura Rose المستوحى من Baccarat Rouge 540 أو Aura Blanc المستوحى من Chanel No. 5. كلاهما يأتي في تغليف فاخر مناسب كهدية زفاف.' },
     { q: 'هل يوجد تغليف هدايا؟', a: 'جميع عطورنا تأتي في علب أنيقة فاخرة مناسبة للإهداء مباشرة. يمكنك أيضاً إضافة رسالة شخصية مع الطلب.' },
-    { q: 'هل يمكن إرجاع عطر الهدية؟', a: 'نعم، نوفر سياسة إرجاع مرنة خلال 14 يوم بشرط عدم فتح العطر. مثالي في حالة عدم ملاءمة الهدية.' },
+    { q: 'هل يمكن إرجاع عطر الهدية؟', a: 'الإرجاع خلال 14 يومًا من الاستلام للمنتج غير المفتوح بعلبته الأصلية مع الفاتورة أو إثبات الشراء. العطر المفتوح لا يُرجع إلا لعيب تصنيع.' },
   ];
   pages.push({
     path: '/عطور-هدايا',
@@ -1103,7 +1115,7 @@ function auraOfferBody(): string {
     <section><h3>أورا بلان (Aura Blanc) — 85 جنيهًا</h3><p>نسائي، مستوحى من Chanel No. 5. ألدهيدات ويلانغ يلانغ، ثم ورد وياسمين، وقاعدة خشب صندل وفانيليا. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Blanc%20%D8%A8%D8%B3%D8%B9%D8%B1%2085%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا بلان على واتساب (85 جنيهًا)</a></p><p><a href="/perfume/aura-blanc--4">تفاصيل أورا بلان</a></p></section>
     <section><h3>أورا بلو (Aura Bleu) — 110 جنيهًا</h3><p>رجالي، مستوحى من Bleu de Chanel. جريب فروت وليمون، ثم زنجبيل وجوزة طيب، وقاعدة بخور وخشب أرز. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Bleu%20%D8%A8%D8%B3%D8%B9%D8%B1%20110%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا بلو على واتساب (110 جنيهًا)</a></p><p><a href="/perfume/aura-bleu--5">تفاصيل أورا بلو</a></p></section>
     <section><h3>أورا جولد (Aura Gold) — 130 جنيهًا</h3><p>للجنسين، مستوحى من Amouage Reflection Man. إكليل جبل وفلفل أحمر، ثم جذور سوسن وياسمين، وقاعدة خشب صندل ونجيل هند. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Gold%20%D8%A8%D8%B3%D8%B9%D8%B1%20130%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا جولد على واتساب (130 جنيهًا)</a></p><p><a href="/perfume/aura-gold--6">تفاصيل أورا جولد</a></p></section>
-    <section><h2>قبل ما تطلب</h2><p>الدفع عند الاستلام، والشحن 90 جنيهًا، والتوصيل من 2 إلى 5 أيام عمل داخل مصر. الإرجاع خلال 14 يومًا من الاستلام للمنتج غير المفتوح بعلبته الأصلية مع الفاتورة أو إثبات الشراء، والعطر المفتوح لا يُرجع إلا لعيب تصنيع. التفاصيل في <a href="/refund">سياسة الإرجاع</a>.</p><p>محتار بين عطرين؟ <a href="/compare">قارن أسعار عطور أورا بأسعار الأصول</a> أو تصفح <a href="/shop/all">كل العطور</a>.</p></section>
+    <section><h2>قبل ما تطلب</h2><p>الدفع عند الاستلام، والشحن 90 جنيهًا، والتوصيل من 2 إلى 5 أيام عمل داخل مصر. الإرجاع خلال 14 يومًا من الاستلام للمنتج غير المفتوح بعلبته الأصلية مع الفاتورة أو إثبات الشراء، والعطر المفتوح لا يُرجع إلا لعيب تصنيع. التفاصيل في <a href="/refund">سياسة الإرجاع</a>.</p><p>محتار بين عطرين؟ <a href="/compare">قارن أسعار عطور أورا بأسعار الأصول</a> أو تصفح <a href="/shop/women">العطور النسائية</a> و<a href="/shop/men">العطور الرجالية</a> و<a href="/shop/all">كل العطور</a>.</p></section>
     ${faqHtml(OFFER_FAQS)}`;
 }
 
