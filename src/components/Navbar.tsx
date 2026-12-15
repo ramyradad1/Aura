@@ -100,6 +100,7 @@ export default function AppNavbar() {
                 <li key={link.path}>
                   <Link
                     to={link.path}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`relative uppercase text-xs font-bold tracking-[0.08em] flex items-center gap-1.5 py-2 transition-colors group ${isActive ? (link.highlight ? 'text-gold-700' : 'text-primary') : (link.highlight ? 'text-gold-600 hover:text-gold-700' : 'text-primary/70 hover:text-primary')
                       }`}
                   >
@@ -265,6 +266,7 @@ export default function AppNavbar() {
                       className={`w-full text-lg flex items-center gap-3 py-2 ${location.pathname.startsWith(link.path) ? (link.highlight ? 'text-gold-600 font-bold' : 'text-primary font-bold') : 'text-primary/80'
                         }`}
                       to={link.path}
+                      aria-current={location.pathname.startsWith(link.path) ? 'page' : undefined}
                       onClick={() => setIsMenuOpen(false)}
                     >
                       {link.icon && <link.icon className="w-5 h-5" />}

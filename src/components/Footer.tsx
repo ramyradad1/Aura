@@ -16,20 +16,12 @@ export default function Footer() {
         {/* Newsletter */}
         <div className="bg-primary rounded-2xl p-8 md:p-10 mb-16 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl shadow-primary/20">
           <div>
-            <h3 className="text-white text-xl font-serif mb-2">{t('اشترك في نشرتنا البريدية')}</h3>
-            <p className="text-white/60 text-sm font-light">{t('كن أول من يعرف عن العطور الجديدة والخصومات الحصرية')}</p>
+            <h3 className="text-white text-xl font-serif mb-2">{t('اسألنا على واتساب')}</h3>
+            <p className="text-white/60 text-sm font-light">{t('عندك سؤال عن عطر أو طلب؟ كلمنا واتساب وهنرد عليك')}</p>
           </div>
-          <div className="flex gap-3 w-full md:w-auto">
-            <input 
-              type="email" 
-              placeholder={t('بريدك الإلكتروني')}
-              className={`px-5 py-3 bg-white/10 border border-white/10 rounded-lg text-white placeholder-white/40 focus:ring-2 focus:ring-tertiary-gold/50 outline-none flex-1 md:w-72 text-sm ${language === 'ar' ? 'text-right' : 'text-left'}`}
-              dir="ltr"
-            />
-            <button className={`px-6 py-3 bg-tertiary-gold text-[#241a00] font-bold rounded-lg hover:shadow-lg hover:shadow-tertiary-gold/20 transition-all flex items-center gap-2 shrink-0 text-sm uppercase tracking-widest ${language === 'ar' ? 'flex-row' : 'flex-row-reverse'}`}>
-              {t('اشتراك')} <ArrowLeft className={`h-4 w-4 ${language === 'en' ? 'rotate-180' : ''}`} />
-            </button>
-          </div>
+          <a href="https://wa.me/201030769960" target="_blank" rel="noopener noreferrer" className={`px-6 py-3 bg-tertiary-gold text-[#241a00] font-bold rounded-lg hover:shadow-lg hover:shadow-tertiary-gold/20 transition-all flex items-center gap-2 shrink-0 text-sm uppercase tracking-widest ${language === 'ar' ? 'flex-row' : 'flex-row-reverse'}`}>
+            {t('واتساب')} <ArrowLeft className={`h-4 w-4 ${language === 'en' ? 'rotate-180' : ''}`} />
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
@@ -39,7 +31,7 @@ export default function Footer() {
             </Link>
             <p className="text-xs tracking-widest uppercase text-primary/40 mb-6">{t('The Fragrant Atelier')}</p>
             <p className="text-on-surface-variant mb-6 text-sm leading-relaxed font-light">
-              {t('متجر عطور مستوحاة من أشهر الماركات العالمية بجودة عالية وثبات يدوم. اكتشف عطرك المفضل باستخدام أدوات الذكاء الاصطناعي المتقدمة.')}
+              {t('متجر عطور مستوحاة من أشهر الماركات العالمية بجودة عالية. اكتشف عطرك المفضل باستخدام أدوات الذكاء الاصطناعي المتقدمة.')}
             </p>
             <div className="flex gap-3">
               {[

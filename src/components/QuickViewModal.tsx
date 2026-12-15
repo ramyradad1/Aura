@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
-import { X, ShoppingCart, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, ShoppingCart, AlertCircle, Heart, Minus, Plus } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { useStoreSettings } from '../context/StoreSettingsContext';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useUserPreferences } from '../context/UserPreferencesContext';
+import { generateProductSlug } from '../utils/slugUtils';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface QuickViewModalProps {
@@ -15,12 +17,21 @@ interface QuickViewModalProps {
 export default function QuickViewModal({ perfume, isOpen, onClose }: QuickViewModalProps) {
   const { addToCart } = useCart();
   const { toast } = useToast();
-  const { formatPrice } = useStoreSettings();
+  const { settings, formatPrice } = useStoreSettings();
+  const { toggleWishlist, isInWishlist } = useUserPreferences();
   const navigate = useNavigate();
 
   const [selectedSize, setSelectedSize] = useState<string>(() => {
     return perfume?.sizes?.[0] || '100ml';
   });
+  const [quantity, setQuantity] = useState(1);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   if (!perfume) return null;
 
@@ -35,7 +46,7 @@ export default function QuickViewModal({ perfume, isOpen, onClose }: QuickViewMo
       id: perfume.id,
       name: perfume.name,
       price: perfume.price,
-      quantity: 1,
+      quantity,
       size: selectedSize,
       imageUrl: perfume.imageUrl || perfume.images?.[0],
       stock: perfume.stock,
@@ -58,6 +69,9 @@ export default function QuickViewModal({ perfume, isOpen, onClose }: QuickViewMo
           onClick={onClose}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={perfume.name}
             onClick={(e) => e.stopPropagation()}
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -67,6 +81,7 @@ export default function QuickViewModal({ perfume, isOpen, onClose }: QuickViewMo
           >
             <button
               title="إغلاق النافذة"
+              aria-label="إغلاق النافذة"
               onClick={onClose}
               className="absolute top-4 left-4 z-10 p-2 bg-white/90 backdrop-blur-md rounded-full text-slate-600 hover:text-slate-900 shadow-md transition-colors cursor-pointer"
             >
@@ -121,12 +136,35 @@ export default function QuickViewModal({ perfume, isOpen, onClose }: QuickViewMo
                 </div>
               )}
 
-              {perfume.notes?.top && (
-                <div className="text-xs text-slate-600 mb-6 bg-slate-50 p-3 rounded-xl">
-                  <span className="font-bold text-primary">الافتتاحية: </span>
-                  <span>{perfume.notes.top}</span>
+              {(perfume.notes?.top || perfume.notes?.heart || perfume.notes?.base) && (
+                <div className="text-xs text-slate-600 mb-4 bg-slate-50 p-3 rounded-xl space-y-1">
+                  {perfume.notes?.top && <p><span className="font-bold text-primary">الافتتاحية: </span>{perfume.notes.top}</p>}
+                  {perfume.notes?.heart && <p><span className="font-bold text-primary">القلب: </span>{perfume.notes.heart}</p>}
+                  {perfume.notes?.base && <p><span className="font-bold text-primary">القاعدة: </span>{perfume.notes.base}</p>}
                 </div>
               )}
+
+              {/* Quantity stepper */}
+              <div className="flex items-center gap-3 mb-4">
+                <span className="text-xs font-bold text-slate-500">الكمية:</span>
+                <button type="button" aria-label="تقليل الكمية" onClick={() => setQuantity(q => Math.max(1, q - 1))} className="w-11 h-11 rounded-lg border border-slate-200 flex items-center justify-center cursor-pointer"><Minus className="h-4 w-4" /></button>
+                <span className="font-mono font-bold" aria-live="polite">{quantity}</span>
+                <button type="button" aria-label="زيادة الكمية" onClick={() => setQuantity(q => q + 1)} className="w-11 h-11 rounded-lg border border-slate-200 flex items-center justify-center cursor-pointer"><Plus className="h-4 w-4" /></button>
+                <button
+                  type="button"
+                  aria-pressed={isInWishlist(perfume.id)}
+                  aria-label={isInWishlist(perfume.id) ? 'إزالة من المفضلة' : 'أضف للمفضلة'}
+                  onClick={() => toggleWishlist(perfume.id)}
+                  className="w-11 h-11 rounded-lg border border-slate-200 flex items-center justify-center cursor-pointer ms-auto"
+                >
+                  <Heart className={`h-4 w-4 ${isInWishlist(perfume.id) ? 'fill-current text-red-500' : ''}`} />
+                </button>
+              </div>
+
+              {/* Delivery / returns facts (verified; returns with conditions) */}
+              <p className="text-[11px] leading-relaxed text-slate-500 mb-4">
+                التوصيل: {settings.deliveryTimeText || '2-5 أيام عمل'} · الإرجاع خلال 14 يوم من الاستلام، بشرط أن يكون المنتج غير مستخدم وبالتغليف الكامل، مع فاتورة الشراء أو إثبات الشراء.
+              </p>
 
               <button
                 type="button"
@@ -150,6 +188,13 @@ export default function QuickViewModal({ perfume, isOpen, onClose }: QuickViewMo
                   </>
                 )}
               </button>
+              <Link
+                to={`/perfume/${generateProductSlug(perfume.name, perfume.id)}`}
+                onClick={onClose}
+                className="mt-3 text-center text-xs font-bold text-primary underline underline-offset-4"
+              >
+                عرض التفاصيل الكاملة
+              </Link>
             </div>
           </motion.div>
         </div>

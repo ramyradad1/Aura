@@ -38,7 +38,7 @@ export default function PerfumeCard({
   const { toggleWishlist, toggleCompare, isInWishlist, isInCompare } = useUserPreferences();
   const { toast } = useToast();
   const { t } = useTranslation();
-  const { formatPrice } = useStoreSettings();
+  const { settings, formatPrice } = useStoreSettings();
   const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
   const { isAdmin } = useAuth();
   const navigate = useNavigate();
@@ -130,12 +130,13 @@ export default function PerfumeCard({
           )}
           
           {/* Favorite Button (Visible on mobile, hover on desktop) */}
-          <div className="absolute top-3 right-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+          <div className="absolute top-3 right-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100 transition-opacity duration-300">
             <button 
               type="button"
               onClick={handleWishlist}
+              aria-pressed={isInWishlist(id)}
               aria-label={isInWishlist(id) ? 'إزالة من المفضلة' : 'أضف للمفضلة'}
-              className={`w-10 h-10 rounded-full shadow-md backdrop-blur-md transition-all flex items-center justify-center cursor-pointer ${
+              className={`w-11 h-11 rounded-full shadow-md backdrop-blur-md transition-all flex items-center justify-center cursor-pointer ${
                 isInWishlist(id) 
                   ? 'bg-red-500 text-white' 
                   : 'bg-white/90 text-primary hover:bg-white hover:scale-110'
@@ -146,12 +147,13 @@ export default function PerfumeCard({
           </div>
 
           {/* Compare Button (Visible on mobile, hover on desktop) */}
-          <div className="absolute top-14 right-3 md:top-3 md:left-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+          <div className="absolute top-16 right-3 md:top-3 md:left-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100 transition-opacity duration-300">
             <button 
               type="button"
               onClick={handleCompare}
+              aria-pressed={isInCompare(id)}
               aria-label={isInCompare(id) ? 'إزالة من المقارنة' : 'أضف للمقارنة'}
-              className={`w-10 h-10 rounded-full shadow-md backdrop-blur-md transition-all flex items-center justify-center cursor-pointer ${
+              className={`w-11 h-11 rounded-full shadow-md backdrop-blur-md transition-all flex items-center justify-center cursor-pointer ${
                 isInCompare(id) 
                   ? 'bg-primary text-white' 
                   : 'bg-white/90 text-primary hover:bg-white hover:scale-110'
@@ -165,7 +167,7 @@ export default function PerfumeCard({
           <button 
             type="button"
             onClick={() => setIsQuickViewOpen(true)}
-            className="hidden md:flex absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md text-primary px-4 py-2 rounded-xl text-xs font-bold shadow-xl opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition-all duration-300 items-center gap-1.5 hover:bg-white uppercase tracking-wider cursor-pointer"
+            className="hidden md:flex absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md text-primary px-4 py-2 rounded-xl text-xs font-bold shadow-xl opacity-0 group-hover:opacity-100 focus:opacity-100 translate-y-3 group-hover:translate-y-0 focus:translate-y-0 transition-all duration-300 items-center gap-1.5 hover:bg-white uppercase tracking-wider cursor-pointer"
           >
             <Eye className="h-3.5 w-3.5" />
             عرض سريع
@@ -180,7 +182,7 @@ export default function PerfumeCard({
             </span>
           )}
           <Link to={`/perfume/${generateProductSlug(name, id)}`}>
-            <h3 className="text-lg font-serif text-primary hover:text-tertiary transition-colors truncate font-bold">
+            <h3 className="text-lg font-serif text-primary hover:text-tertiary transition-colors line-clamp-2 font-bold">
               {name}
             </h3>
           </Link>
@@ -197,6 +199,10 @@ export default function PerfumeCard({
           <p className="text-tertiary font-bold text-base mt-1 font-mono">
             {formatPrice(price)}
           </p>
+          {Array.isArray(sizes) && sizes.length > 0 && (
+            <p className="text-[11px] text-on-surface/50">{t('الحجم')}: {sizes.join(' / ')}</p>
+          )}
+          <p className="text-[11px] text-on-surface/50">{t('التوصيل')}: {settings.deliveryTimeText || '2-5 أيام عمل'}</p>
           
           {/* Add to Cart Button (Always visible and usable on mobile, hover on desktop) */}
           <button 
@@ -206,7 +212,7 @@ export default function PerfumeCard({
             className={`w-full mt-3 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm ${
               isOutOfStock
                 ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                : 'bg-tertiary-gold text-[#241a00] hover:brightness-110 shadow-tertiary-gold/20 md:opacity-0 md:group-hover:opacity-100'
+                : 'bg-tertiary-gold text-[#241a00] hover:brightness-110 shadow-tertiary-gold/20 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100'
             }`}
           >
             <ShoppingCart className="h-4 w-4" />
