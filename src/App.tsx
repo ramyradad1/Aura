@@ -44,6 +44,8 @@ const NoirVsAventus = lazy(() => import('./pages/NoirVsAventus'));
 const RoseVsBr540 = lazy(() => import('./pages/RoseVsBr540'));
 const OudVsOudWood = lazy(() => import('./pages/OudVsOudWood'));
 const AuraOffer = lazy(() => import('./pages/AuraOffer'));
+const AlternativePerfume = lazy(() => import('./pages/AlternativePerfume'));
+import { ALTERNATIVES } from './data/alternatives';
 
 const FallbackLoader = () => (
   <div className="min-h-screen flex items-center justify-center">
@@ -106,6 +108,9 @@ function AppContent() {
                 <Route path="/rose-vs-baccarat-rouge-540" element={<RoseVsBr540 />} />
                 <Route path="/oud-vs-tom-ford-oud-wood" element={<OudVsOudWood />} />
             <Route path="/عرض-عطور-أورا" element={<AuraOffer />} />
+            {ALTERNATIVES.map((item) => (
+              <Route key={item.path} path={item.path} element={<AlternativePerfume data={item} />} />
+            ))}
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </motion.div>
