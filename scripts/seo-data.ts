@@ -75,6 +75,12 @@ export const STATIC_PAGES: StaticPage[] = [
   { path: '/rose-vs-baccarat-rouge-540', priority: '0.8', changefreq: 'monthly', hreflangs: ['en', 'x-default'] },
   { path: '/oud-vs-tom-ford-oud-wood', priority: '0.8', changefreq: 'monthly', hreflangs: ['en', 'x-default'] },
   { path: '/عرض-عطور-أورا', priority: '0.9', changefreq: 'weekly' },
+  { path: '/بديل-كريد-أفينتوس', priority: '0.8', changefreq: 'monthly' },
+  { path: '/بديل-باكارا-روج-540', priority: '0.8', changefreq: 'monthly' },
+  { path: '/بديل-عود-وود', priority: '0.8', changefreq: 'monthly' },
+  { path: '/بديل-شانيل-نمبر-5', priority: '0.8', changefreq: 'monthly' },
+  { path: '/بديل-بلو-دي-شانيل', priority: '0.8', changefreq: 'monthly' },
+  { path: '/بديل-أمواج-ريفليكشن', priority: '0.8', changefreq: 'monthly' },
 ];
 
 function asProduct(raw: Record<string, unknown>): CatalogProduct | null {
