@@ -264,8 +264,8 @@ export default function PerfumeDetails() {
     {
       q: t('ما هي تفاصيل الشحن ومدة التوصيل؟'),
       a: settings.freeShippingThreshold > 0
-        ? t(`الشحن مجاني للطلبات فوق ${settings.freeShippingThreshold} ج.م، والتوصيل يستغرق ${settings.deliveryTimeText || '2 إلى 4 أيام عمل'} لجميع المحافظات مع خدمة المعاينة عند الاستلام.`)
-        : t(`نوفر خدمة توصيل سريعة (${settings.deliveryTimeText || '2 إلى 4 أيام عمل'}) لجميع المحافظات مع خدمة المعاينة والتأكيد قبل الدفع.`),
+        ? t(`الشحن مجاني للطلبات فوق ${settings.freeShippingThreshold} ج.م، والتوصيل ${settings.deliveryTimeText || 'من 2 إلى 5 أيام عمل'} داخل مصر، والدفع عند الاستلام. تأكيد الطلب على واتساب قبل الشحن.`)
+        : t(`التوصيل ${settings.deliveryTimeText || 'من 2 إلى 5 أيام عمل'} داخل مصر، والشحن 90 جنيهًا، والدفع عند الاستلام. تأكيد الطلب على واتساب قبل الشحن.`),
     },
     {
       q: t('ما الأحجام المتاحة وما الفرق بينها؟'),
@@ -538,12 +538,12 @@ export default function PerfumeDetails() {
                   </p>
                 </div>
                 <div className="text-center p-3 bg-white rounded-xl border border-outline-variant/10 shadow-xs">
-                  <p className="text-[11px] font-bold text-primary uppercase tracking-wider">{t('مستوحى بجودة عالية')}</p>
-                  <p className="text-[10px] text-on-surface/40 mt-0.5">{t('رائحة قريبة من العطر العالمي')}</p>
+                  <p className="text-[11px] font-bold text-primary uppercase tracking-wider">{t('عائلة عطرية مشابهة')}</p>
+                  <p className="text-[10px] text-on-surface/40 mt-0.5">{t('ليست مطابقة للأصلي')}</p>
                 </div>
                 <div className="text-center p-3 bg-white rounded-xl border border-outline-variant/10 shadow-xs">
-                  <p className="text-[11px] font-bold text-primary uppercase tracking-wider">{t('معاينة عند الاستلام')}</p>
-                  <p className="text-[10px] text-on-surface/40 mt-0.5">{t('حق الفحص قبل الدفع')}</p>
+                  <p className="text-[11px] font-bold text-primary uppercase tracking-wider">{t('دفع عند الاستلام')}</p>
+                  <p className="text-[10px] text-on-surface/40 mt-0.5">{t('تأكيد الطلب على واتساب')}</p>
                 </div>
               </div>
             </div>
