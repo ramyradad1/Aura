@@ -14,6 +14,14 @@ const BUNDLE_ORDER_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICompo
   'مرحبًا أورا، عايز أطلب باقة الثلاثة (Aura Noir + Aura Rose + Aura Oud) بسعر 365 جنيه. من فضلكم أكدوا التوفر والتوصيل.',
 )}`;
 
+const DUO_ORDER_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'مرحبًا أورا، عايز أطلب باقة الاثنين (Aura Noir + Aura Rose) بسعر 215 جنيه. من فضلكم أكدوا التوفر والتوصيل.',
+)}`;
+
+const FULL_SET_ORDER_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'مرحبًا أورا، عايز أطلب الطقم الكامل (الستة عطور) بسعر 690 جنيه. من فضلكم أكدوا التوفر والتوصيل.',
+)}`;
+
 interface OfferProduct {
   name: string;
   arabicName: string;
@@ -106,6 +114,10 @@ const FAQ_ITEMS = [
     a: 'باقة الثلاثة فيها Aura Noir بـ120 جنيهًا وAura Rose بـ95 جنيهًا وAura Oud بـ150 جنيهًا، ومجموعها 365 جنيهًا قبل الشحن.',
   },
   {
+    q: 'سعر باقة الاثنين والطقم الكامل كام؟',
+    a: 'باقة الاثنين فيها Aura Noir بـ120 جنيهًا وAura Rose بـ95 جنيهًا، ومجموعها 215 جنيهًا قبل الشحن. والطقم الكامل فيه الستة عطور ومجموعه 690 جنيهًا قبل الشحن.',
+  },
+  {
     q: 'ينفع أرجع العطر؟',
     a: 'الإرجاع خلال 14 يومًا من الاستلام للمنتج غير المفتوح بعلبته الأصلية مع الفاتورة أو إثبات الشراء. العطر المفتوح لا يُرجع إلا لعيب تصنيع.',
   },
@@ -159,7 +171,7 @@ export default function AuraOffer() {
     <div className="min-h-screen bg-surface py-12 px-4" dir="rtl">
       <SEOHead
         title="عرض عطور أورا المستوحاة في مصر من 85 جنيهًا"
-        description="ستة عطور مستوحاة من عطور عالمية من 85 إلى 150 جنيهًا، وباقة الثلاثة بـ365 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. اطلب واتساب والدفع عند الاستلام، توصيل 2-5 أيام عمل في مصر."
+        description="ستة عطور مستوحاة من عطور عالمية من 85 إلى 150 جنيهًا: باقة الاثنين بـ215 جنيهًا، وباقة الثلاثة بـ365 جنيهًا، والطقم الكامل بـ690 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. اطلب واتساب والدفع عند الاستلام."
         keywords="عرض عطور, عطور مستوحاة مصر, عطور أورا, اطلب واتساب, دفع عند الاستلام, بديل كريد أفينتوس, بديل باكارات روج, Aura Perfumes"
         ogUrl={PAGE_PATH}
         canonicalUrl={PAGE_PATH}
@@ -192,6 +204,27 @@ export default function AuraOffer() {
             دفع عند الاستلام. توصيل 2-5 أيام عمل في مصر. إرجاع خلال 14 يومًا من الاستلام لغير
             المفتوح بعلبته الأصلية مع الفاتورة.
           </p>
+        </section>
+
+        <section className="rounded-2xl border border-primary/15 bg-surface-container-low/40 p-6 space-y-4">
+          <h2 className="text-2xl font-serif font-bold text-primary">باقة الاثنين: 215 جنيهًا</h2>
+          <p className="text-on-surface-variant leading-relaxed">
+            Aura Noir بـ120 جنيهًا مستوحى من Creed Aventus، وAura Rose بـ95 جنيهًا مستوحى من
+            Baccarat Rouge 540. مجموع الباقة 215 جنيهًا قبل الشحن، وطلبها برسالة واتساب واحدة.
+          </p>
+          <OrderButton href={DUO_ORDER_URL} label="اطلب باقة الاثنين على واتساب (215 جنيهًا)" />
+          <p className="text-sm text-on-surface-variant">دفع عند الاستلام. توصيل 2-5 أيام عمل في مصر. إرجاع خلال 14 يومًا من الاستلام لغير المفتوح بعلبته الأصلية مع الفاتورة.</p>
+        </section>
+
+        <section className="rounded-2xl border border-primary/15 bg-surface-container-low/40 p-6 space-y-4">
+          <h2 className="text-2xl font-serif font-bold text-primary">الطقم الكامل: 690 جنيهًا</h2>
+          <p className="text-on-surface-variant leading-relaxed">
+            الستة عطور كلها: Aura Noir بـ120 جنيهًا، وAura Rose بـ95 جنيهًا، وAura Oud بـ150
+            جنيهًا، وAura Blanc بـ85 جنيهًا، وAura Bleu بـ110 جنيهات، وAura Gold بـ130 جنيهًا.
+            مجموع الطقم 690 جنيهًا قبل الشحن، وطلبه برسالة واتساب واحدة.
+          </p>
+          <OrderButton href={FULL_SET_ORDER_URL} label="اطلب الطقم الكامل على واتساب (690 جنيهًا)" />
+          <p className="text-sm text-on-surface-variant">دفع عند الاستلام. توصيل 2-5 أيام عمل في مصر. إرجاع خلال 14 يومًا من الاستلام لغير المفتوح بعلبته الأصلية مع الفاتورة.</p>
         </section>
 
         <section className="space-y-6">
