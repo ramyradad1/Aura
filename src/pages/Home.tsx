@@ -375,6 +375,32 @@ export default function Home() {
       {/* ══════════════ Section 4: AI Recommendations ══════════════ */}
       <RenderWhenVisible><AIRecommendations variant="home" /></RenderWhenVisible>
 
+      {/* ══════════════ Section 4b: Bundles ══════════════ */}
+      <section className="py-20 md:py-32 px-6 md:px-12 max-w-[1400px] mx-auto" aria-labelledby="bundles-heading">
+        <h2 id="bundles-heading" className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4 text-center">
+          {t('باقات عطور أورا')}
+        </h2>
+        <p className="text-on-surface-variant text-center max-w-2xl mx-auto mb-10 leading-relaxed">
+          {t('باقة الاثنين بـ215 جنيهًا، وباقة الثلاثة بـ365 جنيهًا، والطقم الكامل للستة عطور بـ690 جنيهًا قبل الشحن. رائحة من نفس العائلة، ليست مطابقة للأصلي، والدفع عند الاستلام.')}
+        </p>
+        <div className="grid gap-6 sm:grid-cols-3 max-w-4xl mx-auto">
+          {[
+            { title: t('باقة الاثنين'), price: 215, detail: 'Aura Noir + Aura Rose' },
+            { title: t('باقة الثلاثة'), price: 365, detail: 'Aura Noir + Aura Rose + Aura Oud' },
+            { title: t('الطقم الكامل'), price: 690, detail: t('الستة عطور كلها') },
+          ].map((bundle) => (
+            <div key={bundle.price} className="rounded-2xl border border-primary/15 bg-surface-container-low/40 p-6 space-y-3 text-center">
+              <h3 className="text-xl font-serif font-bold text-primary">{bundle.title}</h3>
+              <p className="text-sm text-on-surface-variant">{bundle.detail}</p>
+              <p className="text-2xl font-bold text-primary">{bundle.price} {t('جنيهًا')}</p>
+              <Link to="/عرض-عطور-أورا" className="inline-block px-6 py-2.5 text-white rounded-lg text-sm font-bold hover:opacity-90 transition-opacity" style={{ backgroundColor: '#25D366' }}>
+                {t('اطلب على واتساب')}
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* ══════════════ Section 5: FAQ ══════════════ */}
       <section className="py-20 md:py-32 px-6 md:px-12 max-w-[800px] mx-auto" aria-labelledby="faq-heading">
         <motion.div
