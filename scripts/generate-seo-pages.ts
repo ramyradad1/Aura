@@ -444,8 +444,8 @@ function filterCategory(products: CatalogProduct[], category: string): CatalogPr
 function shopCopy(category: string): { title: string; description: string; h1: string; keywords: string } {
   if (category === 'men') {
     return {
-      title: `عطور رجالية | ${SITE_NAME}`,
-      description: 'تسوق أفضل العطور الرجالية المستوحاة من أشهر الماركات العالمية مثل Creed Aventus و Bleu de Chanel. جودة عالية وثبات يدوم بأسعار مناسبة.',
+      title: `عطور رجالية مستوحاة في مصر من 110 جنيهات | ${SITE_NAME}`,
+      description: 'عطور رجالية مستوحاة من كريد أفينتوس وبلو دي شانيل وتوم فورد عود وود: نوار 120، بلو 110، عود 150 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. دفع عند الاستلام.',
       h1: 'عطور رجالية',
       keywords: 'عطور رجالية, عطور رجالي مستوحاة, Aura Perfumes رجالي',
     };
@@ -460,15 +460,15 @@ function shopCopy(category: string): { title: string; description: string; h1: s
   }
   if (category === 'unisex') {
     return {
-      title: `عطور للجنسين | ${SITE_NAME}`,
-      description: 'تسوق عطور للجنسين مستوحاة من Tom Ford Oud Wood و Amouage Reflection. عطور شرقية وغربية تناسب الجميع.',
+      title: `عطور للجنسين مستوحاة في مصر من 130 جنيهًا | ${SITE_NAME}`,
+      description: 'عطور للجنسين مستوحاة من توم فورد عود وود وأمواج ريفليكشن: عود 150 وجولد 130 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.',
       h1: 'عطور للجنسين',
       keywords: 'عطور للجنسين, عطور يونيسيكس, Aura Perfumes يونيسيكس',
     };
   }
   return {
-    title: `جميع العطور | ${SITE_NAME}`,
-    description: 'اكتشف مجموعتنا الكاملة من العطور المستوحاة من أشهر الماركات العالمية. عطور رجالية ونسائية وللجنسين بجودة عالية.',
+    title: `كل عطور أورا المستوحاة في مصر من 85 جنيهًا | ${SITE_NAME}`,
+    description: 'الستة عطور المستوحاة من أورا: نوار 120، روز 95، عود 150، بلان 85، بلو 110، جولد 130 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. دفع عند الاستلام.',
     h1: 'جميع العطور',
     keywords: 'عطور مستوحاة, جميع العطور, Aura Perfumes',
   };
@@ -482,6 +482,17 @@ function homeBody(products: CatalogProduct[]): string {
   <section>
     <h2>باقات عطور أورا</h2>
     <p>باقة الاثنين (Aura Noir + Aura Rose) بـ215 جنيهًا، وباقة الثلاثة بـ365 جنيهًا، والطقم الكامل للستة عطور بـ690 جنيهًا قبل الشحن. <a href="/عرض-عطور-أورا">شوف عرض عطور أورا واطلب واتساب</a>، والدفع عند الاستلام.</p>
+  </section>
+  <section>
+    <h2>بدائل العطور العالمية</h2>
+    <ul>
+      <li><a href="/بديل-كريد-أفينتوس">بديل كريد أفينتوس: أورا نوار بـ120 جنيهًا</a></li>
+      <li><a href="/بديل-باكارا-روج-540">بديل باكارا روج 540: أورا روز بـ95 جنيهًا</a></li>
+      <li><a href="/بديل-عود-وود">بديل عود وود: أورا عود بـ150 جنيهًا</a></li>
+      <li><a href="/بديل-شانيل-نمبر-5">بديل شانيل نمبر 5: أورا بلان بـ85 جنيهًا</a></li>
+      <li><a href="/بديل-بلو-دي-شانيل">بديل بلو دي شانيل: أورا بلو بـ110 جنيهات</a></li>
+      <li><a href="/بديل-أمواج-ريفليكشن">بديل أمواج ريفليكشن: أورا جولد بـ130 جنيهًا</a></li>
+    </ul>
   </section>
   <section>
     <h2>تسوق حسب الفئة</h2>
@@ -504,7 +515,7 @@ function shopBody(category: string, products: CatalogProduct[]): string {
   const list = filterCategory(products, category);
   const womenLinks =
     category === 'women'
-      ? `<section><h2>العطران النسائيان بالتفصيل</h2><h3>أورا روز (Aura Rose) — 95 جنيهًا</h3><p>نسائي، مستوحى من Baccarat Rouge 540. زعفران وياسمين، ثم خشب عنبر، وقاعدة راتنج تنوب وأرز. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Rose%20%D8%A8%D8%B3%D8%B9%D8%B1%2095%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا روز على واتساب (95 جنيهًا)</a></p><h3>أورا بلان (Aura Blanc) — 85 جنيهًا</h3><p>نسائي، مستوحى من Chanel No. 5. ألدهيدات ويلانغ يلانغ، ثم ورد وياسمين، وقاعدة خشب صندل وفانيليا. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Blanc%20%D8%A8%D8%B3%D8%B9%D8%B1%2085%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا بلان على واتساب (85 جنيهًا)</a></p><p>دفع عند الاستلام. توصيل 2-5 أيام عمل في مصر. إرجاع خلال 14 يومًا من الاستلام لغير المفتوح بعلبته الأصلية مع الفاتورة.</p></section><section><h2>قبل ما تختاري</h2><p>اقرأي <a href="/عطور-نسائية-فاخرة">دليل العطور النسائية الفاخرة في مصر</a> أو <a href="/compare">قارني أسعار عطور أورا بأسعار الأصول</a> أو <a href="/عرض-عطور-أورا">شوفي عرض عطور أورا</a> قبل الطلب.</p></section>`
+      ? `<section><h2>العطران النسائيان بالتفصيل</h2><h3>أورا روز (Aura Rose) — 95 جنيهًا</h3><p>نسائي، مستوحى من Baccarat Rouge 540. زعفران وياسمين، ثم خشب عنبر، وقاعدة راتنج تنوب وأرز. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Rose%20%D8%A8%D8%B3%D8%B9%D8%B1%2095%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا روز على واتساب (95 جنيهًا)</a></p><h3>أورا بلان (Aura Blanc) — 85 جنيهًا</h3><p>نسائي، مستوحى من Chanel No. 5. ألدهيدات ويلانغ يلانغ، ثم ورد وياسمين، وقاعدة خشب صندل وفانيليا. رائحة من نفس العائلة، ليست مطابقة للأصلي.</p><p><a href="https://wa.me/201030769960?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%B1%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20Aura%20Blanc%20%D8%A8%D8%B3%D8%B9%D8%B1%2085%20%D8%AC%D9%86%D9%8A%D9%87.%20%D9%85%D9%86%20%D9%81%D8%B6%D9%84%D9%83%D9%85%20%D8%A3%D9%83%D8%AF%D9%88%D8%A7%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#25D366;color:#ffffff;font-weight:700;padding:12px 24px;border-radius:9999px;text-decoration:none">اطلب أورا بلان على واتساب (85 جنيهًا)</a></p><p>دفع عند الاستلام. توصيل 2-5 أيام عمل في مصر. إرجاع خلال 14 يومًا من الاستلام لغير المفتوح بعلبته الأصلية مع الفاتورة.</p></section><section><h2>قبل ما تختاري</h2><p>اقرأي <a href="/عطور-نسائية-فاخرة">دليل العطور النسائية الفاخرة في مصر</a> أو <a href="/compare">قارني أسعار عطور أورا بأسعار الأصول</a> أو <a href="/عرض-عطور-أورا">شوفي عرض عطور أورا</a> قبل الطلب. وبتـدوري على بديل بعينه؟ <a href="/بديل-باكارا-روج-540">بديل باكارا روج 540</a> أو <a href="/بديل-شانيل-نمبر-5">بديل شانيل نمبر 5</a> بالأسعار والنوتات.</p></section>`
       : '';
   return `${paragraphs([copy.description, 'عطور مستوحاة من عطور عالمية معروفة: رائحة من نفس العائلة، ليست مطابقة للأصلي. دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.'])}
     ${productGrid(list)}
@@ -741,7 +752,7 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
   pages.push({
     path: '/',
     title: `${SITE_NAME} | عطور أورا المستوحاة في مصر من 85 جنيهًا`,
-    description: 'Aura Perfumes — عطور أورا مستوحاة من أشهر العطور العالمية: رائحة من نفس العائلة، ليست مطابقة للأصلي. 6 عطور رجالية ونسائية ويونيسكس من 85 إلى 150 جنيهًا، دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.',
+    description: 'Aura Perfumes — عطور أورا مستوحاة من أشهر العطور العالمية من 85 إلى 150 جنيهًا، وباقات بـ215 و365 و690 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. اطلب واتساب والدفع عند الاستلام.',
     h1: 'عطور أورا المستوحاة في مصر',
     keywords: 'عطور, عطور مستوحاة, عطور رجالية, عطور نسائية, Aura Perfumes, عطور مصر',
     body: homeBody(products),
@@ -916,8 +927,8 @@ function buildPages(products: CatalogProduct[], articles: BlogArticle[]): PageDo
 
   pages.push({
     path: '/about',
-    title: `من نحن | ${SITE_NAME}`,
-    description: 'تعرف على أورا للعطور — عطور مستوحاة من عطور عالمية مشهورة، برائحة من نفس العائلة.',
+    title: `من نحن: عطور أورا المستوحاة في مصر من 85 جنيهًا | ${SITE_NAME}`,
+    description: 'أورا للعطور: 6 عطور مستوحاة من عطور عالمية مشهورة من 85 إلى 150 جنيهًا، رائحة من نفس العائلة وليست مطابقة للأصلي. دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.',
     h1: 'أورا للعطور',
     body: paragraphs([
       'نحن نقدم عطوراً مستوحاة من عطور عالمية مشهورة.',

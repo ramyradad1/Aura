@@ -170,7 +170,7 @@ export default function Home() {
     <div className="min-h-screen bg-surface">
       <SEOHead
         rawTitle="Aura Perfumes | عطور أورا المستوحاة في مصر من 85 جنيهًا"
-        description={t('Aura Perfumes — عطور أورا مستوحاة من أشهر العطور العالمية: رائحة من نفس العائلة، ليست مطابقة للأصلي. 6 عطور رجالية ونسائية ويونيسكس من 85 إلى 150 جنيهًا، دفع عند الاستلام وتوصيل 2-5 أيام عمل في مصر.')}
+        description={t('Aura Perfumes — عطور أورا مستوحاة من أشهر العطور العالمية من 85 إلى 150 جنيهًا، وباقات بـ215 و365 و690 جنيهًا. رائحة من نفس العائلة، ليست مطابقة للأصلي. اطلب واتساب والدفع عند الاستلام.')}
         keywords={t('عطور, عطور مستوحاة, عطور رجالية, عطور نسائية, عطور للجنسين, Aura Perfumes, عطور فاخرة, عطور مصر, inspired perfumes, كريد أفينتوس, باكارا روج, شانيل, fragrances, fragrance, scents, scent, luxury fragrances, aura fragrances, برفانات, برفيوز, برفيومز, محاكاه, ريحه, برفان تركيب, برفان, برفيوم, برفيوم محاكاه, دار محاكاه, دور محاكاه, اورا, اورا للبرفانات, اورا برفيوم, اورا برفيومز, هاله, عطور تركيب, برفان رجالي, برفانات حريمي, عطور كوبي, ريحة ثابته, احسن برفان, برفانات اوريجنال')}
         ogUrl="/"
         canonicalUrl="/"
@@ -399,6 +399,15 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <p className="text-center text-on-surface-variant mt-10 leading-relaxed">
+          {t('بتدور على بديل عطر عالمي؟')} {' '}
+          <Link to="/بديل-كريد-أفينتوس" className="underline">{t('بديل كريد أفينتوس')}</Link>{' · '}
+          <Link to="/بديل-باكارا-روج-540" className="underline">{t('بديل باكارا روج 540')}</Link>{' · '}
+          <Link to="/بديل-عود-وود" className="underline">{t('بديل عود وود')}</Link>{' · '}
+          <Link to="/بديل-شانيل-نمبر-5" className="underline">{t('بديل شانيل نمبر 5')}</Link>{' · '}
+          <Link to="/بديل-بلو-دي-شانيل" className="underline">{t('بديل بلو دي شانيل')}</Link>{' · '}
+          <Link to="/بديل-أمواج-ريفليكشن" className="underline">{t('بديل أمواج ريفليكشن')}</Link>
+        </p>
       </section>
 
       {/* ══════════════ Section 5: FAQ ══════════════ */}
