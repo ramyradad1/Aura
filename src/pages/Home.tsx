@@ -118,35 +118,19 @@ export default function Home() {
     logo: 'https://www.aura-perfumes.online/icon.png',
     image: 'https://www.aura-perfumes.online/og-image.jpg',
     telephone: '+201030769960',
-    email: 'info@aura-perfumes.online',
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'EG',
-      addressLocality: 'Cairo',
-      addressRegion: 'Cairo',
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '30.0444',
-      longitude: '31.2357',
-    },
-    priceRange: '85-300 EGP',
+    priceRange: '85-150 EGP',
     currenciesAccepted: 'EGP',
-    paymentAccepted: 'Cash, Credit Card',
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
-      closes: '23:59',
-    },
+    paymentAccepted: 'Cash on Delivery',
     areaServed: {
       '@type': 'Country',
       name: 'Egypt',
     },
     sameAs: [
-      'https://www.facebook.com/AuraPerfumesEG',
-      'https://www.instagram.com/AuraPerfumesEG',
-      'https://wa.me/201234567890',
+      'https://wa.me/201030769960',
     ],
   };
 
