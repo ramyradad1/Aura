@@ -220,7 +220,7 @@ export default function PerfumeDetails() {
       '@type': 'Offer',
       'price': perfume.price,
       'priceCurrency': 'EGP',
-      'availability': 'https://schema.org/InStock',
+      'availability': isOutOfStock ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
       'seller': { '@type': 'Organization', 'name': 'Aura Perfumes' },
       'url': `https://www.aura-perfumes.online/perfume/${generateProductSlug(perfume.name, perfume.id)}`,
     },
