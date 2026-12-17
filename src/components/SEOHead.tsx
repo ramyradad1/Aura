@@ -48,7 +48,7 @@ export default function SEOHead({
     : translatedTitle
       ? `${translatedTitle} | ${SITE_NAME}`
       : `${SITE_NAME} | ${defaultTitleSuffix}`;
-  const fullUrl = ogUrl ? `${BASE_URL}${ogUrl}` : `${BASE_URL}/`;
+  const fullUrl = canonicalUrl ? `${BASE_URL}${canonicalUrl}` : ogUrl ? `${BASE_URL}${ogUrl}` : `${BASE_URL}/`;
   const canonical = canonicalUrl ? `${BASE_URL}${canonicalUrl}` : fullUrl;
   const image = absoluteUrl(ogImage, DEFAULT_IMAGE);
 
