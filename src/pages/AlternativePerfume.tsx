@@ -42,7 +42,6 @@ export default function AlternativePerfume({ data }: { data: AlternativeData }) 
         '@type': 'Offer',
         priceCurrency: 'EGP',
         price: data.price.toFixed(2),
-        availability: 'https://schema.org/InStock',
         url: `${SITE_URL}${data.path}`,
       },
     },
@@ -126,6 +125,23 @@ export default function AlternativePerfume({ data }: { data: AlternativeData }) 
             أو <Link to="/عرض-عطور-أورا" className="underline">عرض عطور أورا والباقات</Link> أو{' '}
             <Link to={data.productPath} className="underline">صفحة {data.arabicName}</Link>.
           </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-2xl font-serif font-bold text-primary">محتار بين عائلتين؟ شوف الباقات</h2>
+          <p className="text-on-surface-variant leading-relaxed">
+            باقة الاثنين (Aura Noir + Aura Rose) بـ215 جنيهًا، وباقة الثلاثة (Aura Noir + Aura Rose +
+            Aura Oud) بـ365 جنيهًا، والطقم الكامل (الستة عطور) بـ690 جنيهًا. دي مجموع أسعار العطور
+            منفردة قبل الشحن، من غير خصم موعود. الطلب على واتساب والدفع عند الاستلام، والتوصيل من 2
+            إلى 5 أيام عمل داخل مصر والشحن 90 جنيهًا، والإرجاع خلال 14 يومًا من الاستلام لغير المفتوح
+            بعلبته الأصلية مع الفاتورة.
+          </p>
+          <Link
+            to="/عرض-عطور-أورا"
+            className="inline-block px-8 py-3 rounded-full font-bold border border-primary text-primary hover:opacity-80 transition-opacity"
+          >
+            شوف الباقات في صفحة العرض
+          </Link>
         </section>
 
         <section className="space-y-3">
