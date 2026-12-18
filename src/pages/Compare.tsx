@@ -50,7 +50,7 @@ export default function Compare() {
 
   return (
     <div className="min-h-screen bg-surface py-12 px-4" dir={dir}>
-      <SEOHead title={t("مقارنة عطور أورا المستوحاة بالأسعار")} description={t("قارن عطور أورا المستوحاة جنبًا إلى جنب: النوتات والفئة والسعر، وسعر العطر الأصلي في مصر بمصدره. رائحة من نفس العائلة، ليست مطابقة للأصلي. أسعار أورا من 85 إلى 150 جنيهًا.")} keywords={t("مقارنة عطور, مقارنة العطور, عطور مستوحاة, بدائل العطور, Aura Perfumes")} ogUrl="/compare" />
+      <SEOHead title={t("مقارنة عطور أورا المستوحاة بالأسعار")} description={t("قارن عطور أورا المستوحاة: النوتات والسعر، وسعر العطر الأصلي في مصر بمصدره. رائحة من نفس العائلة، ليست مطابقة للأصلي. أسعار أورا من 85 إلى 150 جنيهًا.")} keywords={t("مقارنة عطور, مقارنة العطور, عطور مستوحاة, بدائل العطور, Aura Perfumes")} ogUrl="/compare" />
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-4">
