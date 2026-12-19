@@ -12,7 +12,7 @@ function orderUrl(data: AlternativeData): string {
 
 export default function AlternativePerfume({ data }: { data: AlternativeData }) {
   const title = `بديل ${data.originalArabic} في مصر: ${data.arabicName} بـ${data.price} جنيهًا`;
-  const description = `${data.arabicName} (${data.productName}) عطر ${data.category} مستوحى من ${data.originalName} بسعر ${data.price} جنيهًا، وسعر الأصل في مصر ${data.originalPriceText}. رائحة من نفس العائلة، ليست مطابقة للأصلي.`;
+  const description = data.metaDescription || `${data.arabicName} (${data.productName}) عطر ${data.category} مستوحى من ${data.originalName} بسعر ${data.price} جنيهًا، وسعر الأصل في مصر ${data.originalPriceText}. رائحة من نفس العائلة، ليست مطابقة للأصلي.`;
   const faqs = [
     {
       q: `هل ${data.arabicName} هو نفس عطر ${data.originalArabic}؟`,
